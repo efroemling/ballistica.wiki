@@ -1,7 +1,7 @@
 This repository contains not only sources for the game, but also an environment for automatically downloading and running game binaries, type-checking and formatting code, and other handy functionality.
 
-# Environment Prep
-You will need an up-to-date Mac, PC, or Linux machine to use these tools. You will also need a basic understanding of the unix command line. Per-platform details as follows:
+# Prepping Your Environment
+You will need an up-to-date Mac, PC, or Linux machine to work with ballistica. You will also need a basic understanding of the unix command line. Per-platform details as follows:
 
 ### Mac
 * You should be running the latest macOS, since that's what test binaries are built on.
@@ -23,6 +23,13 @@ You will need an up-to-date Mac, PC, or Linux machine to use these tools. You wi
 * At this point, no matter the platform, you should be able to run `which python3.7` and see a valid path.
 * Install a few python modules used by the game and tools: `python3.7 -m pip install pylint mypy typing-extensions pytz yapf`
 * Clone this repo: `git clone https://github.com/efroemling/ballistica.git`
-* You should now be ready to work with the game!
+* Run `cd ballistica` to jump into the project root. You should now be ready to go.
+
+# Basics
+* Most high level functionality is contained in the Makefile at the top of the project. Run `make help` to print a list of available targets that can be run along with short descriptions for them.
 
 # Running
+* To run the game, do `make prefab-debug`. This should download any required asset files and prebuilt binaries and then launch the game.
+* You can edit game scripts under assets/src/data/scripts and then run the same command again to see your changes.
+* You can use targets such as 'prefab-debug-build' to build the game without running it.
+* Debug builds contain extra code to check for errors, so it is a good idea to use them while editing scripts. If you want the game to run full speed, however, you can use release builds: `make prefab-release`.
