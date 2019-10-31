@@ -1,16 +1,28 @@
 This repository contains not only sources for the game, but also an environment for automatically downloading and running game binaries, type-checking and formatting code, and other handy functionality.
 
-# Environment Setup
-You will need an up-to-date Mac, PC, or Linux machine to use these tools. Per-platform details as follows:
+# Environment Prep
+You will need an up-to-date Mac, PC, or Linux machine to use these tools. You will also need a basic understanding of the unix command line. Per-platform details as follows:
 
 ### Mac
 * You should be running the latest macOS, since that's what test binaries are built on.
 * Test binaries are built against libraries from [Homebrew](https://brew.sh), so you will probably need that too.
 * To get the necessary dependencies, run `brew install libogg libvorbis sdl2`
-* You will also need Python 3.7 (run `which python3.7` to see if you have it). Homebrew's 'python' may give you a newer version so you may need to explicitly download an installer from [python.org](https://www.python.org) or use something like [pyenv](https://github.com/pyenv/pyenv)
+* You will also need Python 3.7 (run `which python3.7` to see if you have it). Homebrew's 'python' may give you a newer version so you may need to explicitly download an older installer from [python.org](https://www.python.org) or use something like [pyenv](https://github.com/pyenv/pyenv)
 
 ### Linux
+* Linux test builds are built on ubuntu 19.04 for x86-64, so you will need that or something similar. In the future I plan to keep the game in sync with the latest Ubuntu LTS releases, starting with the next one.
+* You will need Python 3.7 (run `which python3.7` to make sure you have it). This should be the default version on the Ubuntu distro mentioned above. Or you can try [deadsnakes](https://github.com/deadsnakes) or [pyenv](https://github.com/pyenv/pyenv) to get the right version.
+* To get the necessary dependencies, run `sudo apt install python3-dev libopenal-dev libsdl2-dev libvorbis-dev cmake`
 
 ### Windows
+* Windows uses the same unix tools as Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about). Follow the instructions to install WSL, and then install the Ubuntu 18.04 LTS distro. You should now be able to bring up a linux terminal from windows.
+* You will need Python 3.7 (Ubuntu 18.04 only includes 3.6). You can install it by running the following in your linux terminal: `sudo apt-add-repository ppa:deadsnakes/ppa && sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools`
+* All dependencies for the windows binaries are bundled with the test binaries, so there is no need to install sdl, vorbis, or other libraries as there is on Mac/linux.
+
+### Wrapping Up
+* At this point, no matter the platform, you should be able to run `which python3.7` and see a valid path.
+* Install a few python modules used by the game and tools: `python3.7 -m pip install pylint mypy typing-extensions pytz yapf`
+* Clone this repo: `git clone https://github.com/efroemling/ballistica.git`
+* You should now be ready to work with the game!
 
 # Running
