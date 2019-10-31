@@ -6,12 +6,12 @@ You will need an up-to-date Mac, PC, or Linux machine to work with ballistica. Y
 ### Mac
 * You should be running the latest macOS, since that's what test binaries are built on.
 * Test binaries are built against libraries from [Homebrew](https://brew.sh), so you will probably need that too.
-* To get the necessary dependencies, run `brew install libogg libvorbis sdl2`
-* You will also need Python 3.7 (run `which python3.7` to see if you have it). Homebrew's 'python' may give you a newer version so you may need to explicitly download an older installer from [python.org](https://www.python.org) or use something like [pyenv](https://github.com/pyenv/pyenv)
+* To get necessary dependencies, run `brew install libogg libvorbis sdl2`
+* You will also need Python version 3.7. Run `which python3.7` to see if you have it. Homebrew's 'python' formula may give you a newer version so you may need to explicitly download an older installer from [python.org](https://www.python.org) or use something like [pyenv](https://github.com/pyenv/pyenv)
 
 ### Linux
-* Linux test builds are built on ubuntu 19.04 for x86-64, so you will need that or something similar. In the future I plan to keep the game in sync with the latest Ubuntu LTS releases, starting with the next one.
-* You will need Python 3.7 (run `which python3.7` to make sure you have it). This should be the default version on the Ubuntu distro mentioned above. Or you can try [deadsnakes](https://github.com/deadsnakes) or [pyenv](https://github.com/pyenv/pyenv) to get the right version.
+* Linux test binaries are built on ubuntu 19.04 for x86-64, so you will need that or something similar. In the future I plan to always use the latest Ubuntu LTS release, starting with the next one.
+* You will need Python version 3.7. Run `which python3.7` to make sure you have it. This should be the default version on the Ubuntu distro mentioned above. If you have another version, you can try [deadsnakes](https://github.com/deadsnakes) or [pyenv](https://github.com/pyenv/pyenv) to get the right one.
 * To get the necessary dependencies, run `sudo apt install python3-dev libopenal-dev libsdl2-dev libvorbis-dev cmake`
 
 ### Windows
