@@ -16,8 +16,8 @@ You will need an up-to-date Mac, PC, or Linux machine to work with ballistica. Y
 
 ### Windows
 * The workflow in Windows involves the game unix tools as Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about). Follow the instructions to install WSL, and then install the Ubuntu 18.04 LTS distro. You should now be able to bring up a linux terminal from windows and run unix commands such as `ls`.
-* You will need Python 3.7 (Ubuntu 18.04 only includes 3.6). You can install it by running the following in your linux terminal: `sudo apt-add-repository ppa:deadsnakes/ppa && sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools`
-* All dependencies for the windows binaries are bundled with the test binaries, so there is no need to install sdl, vorbis, or other libraries as there is on Mac/linux.
+* You will need Python 3.7, but Ubuntu 18.04 only includes 3.6. You can install 3.7 by running the following in your linux terminal: `sudo apt-add-repository ppa:deadsnakes/ppa && sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools`
+* All dependencies for the windows binaries are bundled with the binaries themselves, so there is no need to install SDL, Vorbis, or OpenAL libraries as there is on Mac/linux.
 
 ### Wrapping Up
 * At this point, no matter the platform, you should be able to run `which python3.7` and see a valid path.
@@ -35,3 +35,10 @@ You will need an up-to-date Mac, PC, or Linux machine to work with ballistica. Y
 * You can use targets such as 'prefab-debug-build' to build the game without running it.
 * To build for a platform different than the one you are running on, you can use targets such as 'prefab-windows-debug-build'. Run `make help` or look at the Makefile to see all the options under the 'Prefab' section.
 * Debug builds contain extra code to check for errors, so it is a good idea to use them while editing scripts. Debug builds run significantly slower than release builds, however. To run the game as fast as possible, do: `make prefab-release`.
+
+# Type-Checking
+* Do `make check` to run all type-checks and lint-checks on your code. This may take a while the first time you run it but should be faster on subsequent runs. You can also run checks individually (run `make help` and look at the Formatting / Checking section)
+* Ballistica is set up to use [Mypy](http://mypy-lang.org), which adds type-checking to Python code. Type checking is completely optional and you are free to ignore it for your own mods, but any code submitted to the Ballistica project must be type checked. I have found it makes the Ballistica codebase much more maintainable overall.
+
+# Formatting
+* Run `make format` to run auto-formatting on all code in the project. This takes a while the first time you run it but should be much faster on subsequent runs.
