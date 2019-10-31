@@ -15,7 +15,7 @@ You will need an up-to-date Mac, PC, or Linux machine to use these tools. You wi
 * To get the necessary dependencies, run `sudo apt install python3-dev libopenal-dev libsdl2-dev libvorbis-dev cmake`
 
 ### Windows
-* Windows uses the same unix tools as Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about). Follow the instructions to install WSL, and then install the Ubuntu 18.04 LTS distro. You should now be able to bring up a linux terminal from windows.
+* The workflow in Windows involves the game unix tools as Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about). Follow the instructions to install WSL, and then install the Ubuntu 18.04 LTS distro. You should now be able to bring up a linux terminal from windows and run unix commands such as `ls`.
 * You will need Python 3.7 (Ubuntu 18.04 only includes 3.6). You can install it by running the following in your linux terminal: `sudo apt-add-repository ppa:deadsnakes/ppa && sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools`
 * All dependencies for the windows binaries are bundled with the test binaries, so there is no need to install sdl, vorbis, or other libraries as there is on Mac/linux.
 
