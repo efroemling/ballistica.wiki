@@ -37,7 +37,7 @@ You will need an up-to-date Mac, PC, or Linux machine to work with ballistica. Y
 * Debug builds contain extra code to check for errors, so it is a good idea to use them while editing scripts. Debug builds run significantly slower than release builds, however. To run the game as fast as possible, do: `make prefab-release`.
 
 # Type-Checking
-* Do `make check` to run all type-checks and lint-checks on your code. This may take a while the first time you run it but should be faster on subsequent runs. You can also run checks individually (run `make help` and look at the Formatting / Checking section)
+* Do `make check` to run all type-checks and lint-checks on your code. This may take a while the first time you run it but should be faster on subsequent runs. You can also run checks individually (run `make help` and look at the Formatting / Checking section to see what is available)
 * Ballistica is set up to use [Mypy](http://mypy-lang.org), which adds type-checking to Python code. Type checking is completely optional and you are free to ignore it for your own mods, but any code submitted to the Ballistica project must be type checked. I have found it makes the Ballistica codebase much more maintainable overall.
 
 # Formatting
