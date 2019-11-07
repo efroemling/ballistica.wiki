@@ -53,3 +53,4 @@ class MyMiniGame(ba.TeamGameActivity):
     sound = self.sound_actor_factory()
 ```
 
+In a way, this is not too different from old code, since some classes such as Spaz and Bomb used factory objects already; it is just standardized for all Actors now.
