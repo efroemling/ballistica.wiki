@@ -22,10 +22,10 @@ With the new dependency system, individual classes declare dependencies on uniqu
 ```python
 class SoundActor(ba.Actor):
 
-  assets = ba.AssetPackage('my_awesome_assets@1')  # <- Create a dependency at the type level.
+  assets = ba.AssetPackage('my_awesome_assets@1')  # <- Create a dependency.
 
   def __init__(self) -> None:
-    sound = self.assets.getsound('sound1')  # <- Use the dependency at the instance level.
+    sound = self.assets.getsound('sound1')  # <- Use the dependency.
     ba.playsound(sound)
 ```
 
@@ -48,10 +48,10 @@ In the new dependency-based world it looks like this:
 
 class MyMiniGame(ba.TeamGameActivity):
   
-  sound_actor_factory = mymod.SoundActorFactory()  # <- Create a dependency at the type level.
+  sound_actor_factory = mymod.SoundActorFactory()  # <- Create a dependency.
 
   def on_begin(self) -> None:
-    sound = self.sound_actor_factory()  # <- Use the dependency at the instance level.
+    sound = self.sound_actor_factory()  # <- Use the dependency.
 ```
 
 In a way, this is not too different from old code, since some classes such as Spaz and Bomb used factory objects already; it is just standardized now for all dependency-using classes (which includes Actors, Games, Sessions, etc.).
