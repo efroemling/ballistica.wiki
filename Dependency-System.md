@@ -10,22 +10,46 @@ In the old system, it would look something like this:
 ```python
 class SoundActor(bs.Actor):
   def __init__(self):
-    sound = bs.getSound('someSpecificSoundAssetName')
+    sound = bs.getSound('myAwesomeAssetsSound1')
     bs.playSound(sound)
 ```
 
-This code is simple, but if any client in the game had not explicitly installed a 'someSpecificSoundAssetName.ogg' file, they would simply error out of the game. That's no fun.
+This code is simple, but if any client in the game had not explicitly installed a 'myAwesomeAssetsSound1.ogg' file, they would simply error out of the game. That's no fun.
 
 With the new dependency system, individual classes declare dependencies on unique globally-registered 'packages' to tell the engine what they will need, and then those dependencies (and the dependencies of those dependencies, etc.) are automatically loaded by the engine before the game is allowed to run. So the same Actor might look something like this under the new system:
 
 ```python
 class SoundActor(ba.Actor):
 
-  assets = ba.Dependency(ba.AssetPackage, 'myassetpackage@1')
+  assets = ba.AssetPackage('my_awesome_assets@1')
 
   def __init__(self):
     sound = self.assets.getsound('sound1')
     ba.playsound(sound)
 ```
 
+Here we declare a *type* variable called 'assets' that is pointing to a globally-registered package name ('my_awesome_assets@1' in this case). When our SoundActor is instantiated, it can assume that everything in 'assets' has already been downloaded if needed and is available for loading. Any clients joining our game will do the same, downloading all missing assets before actually joining. This allows us to host modded games using custom assets without requiring all joiners to manually install our mod files and keep them in sync.
+
+The one big side effect of the dependency system is that all classes that use dependencies are also dependencies themselves, and must be instantiated in a similar manner to 'assets' above.
+
+So, to continue the above example, the code to create a SoundActor in a game under the old system would look something like:
+
+```python
+class MyMiniGame(bs.TeamGameActivity):
+
+  def onBegin(self):
+    s = myMod.SoundActor()
+```
+
+In the new dependency-based world it looks like this:
+
+```python
+
+class MyMiniGame(ba.TeamGameActivity):
+  
+  sound_actor_factory = mymod.SoundActorFactory()
+
+  def onBegin(self):
+    s = self.sound_actor_factory()
+```
 
