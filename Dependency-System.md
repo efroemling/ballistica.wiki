@@ -22,14 +22,14 @@ With the new dependency system, individual classes declare dependencies to tell 
 ```python
 class SoundActor(ba.Actor):
 
-  assets = ba.AssetPackage('my_awesome_assets@1')  # <- Create a dependency.
+  my_assets = ba.AssetPackage('my_awesome_assets@1')  # <- Create a dependency.
 
   def __init__(self) -> None:
-    sound = self.assets.getsound('sound1')  # <- Use the dependency.
+    sound = self.my_assets.getsound('sound1')  # <- Use the dependency.
     ba.playsound(sound)
 ```
 
-Here we declare a *type* variable called 'assets' which is pointing to a globally registered package name ('my_awesome_assets@1' in this case). When our SoundActor is instantiated, it can assume that everything in 'my_awesome_assets@1' has been made available locally and can be accessed through the *instance* variable self.assets. Any clients joining our game will be made aware of these asset requirements as well and will download any missing ones before actually joining. This allows us to host modded games using custom assets that *anyone* running the game can join.
+Here we declare a *type* variable called 'my_assets' which is pointing to a globally registered package name ('my_awesome_assets@1' in this case). When our SoundActor is instantiated, it can assume that everything in 'my_awesome_assets@1' has been made available locally and can be accessed through the *instance* variable self.my_assets. Any clients joining our game will be made aware of these asset requirements as well and will download any missing ones before actually joining. This allows us to host modded games using custom assets that *anyone* running the game can join with no extra work.
 
 The one big side effect of the dependency system is that all classes that use dependencies are also dependencies themselves, and must be instantiated in a similar manner to 'assets' above.
 
