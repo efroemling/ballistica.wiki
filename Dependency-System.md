@@ -2,9 +2,9 @@
 
 One of the biggest changes in Ballistica as compared to earlier versions of the BombSquad engine is the dependency system. In the old system, game assets such as models and textures were bundled as simple files with the game and loaded by Python code at arbitrary times. This required all devices connected to a game to have all necessary assets present or else the game would error out. This made the distribution of mods tedious and error-prone, especially considering different platforms can use different formats for textures or other assets.
 
-To fix this situation, Ballistica introduces a dependency system which allows individual game components to declare the exact assets they require, and the game will take care of calculating and downloading all missing assets before entering a game. Texture formats or other platform-specific differences are handled automatically.
+To fix this situation, Ballistica introduces a dependency system which allows individual game components to declare the exact assets they require, and the engine itself then takes care of calculating and downloading all missing assets before entering a game. Texture formats or other platform-specific differences are handled automatically.
 
-This does, however, introduce some additional complexity when writing code. To demonstrate, the following is an example of an Actor that simply plays a sound when created.
+This does, however, introduce some new concepts when writing code. To demonstrate, the following is an example of an Actor that simply plays a sound when created.
 
 In the old system, it would look something like this:
 ```python
