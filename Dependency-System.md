@@ -4,7 +4,7 @@ One of the biggest changes in Ballistica as compared to earlier versions of the 
 
 To fix this situation, Ballistica introduces a dependency system which allows individual game components to declare the exact assets they require, and the engine itself then takes care of calculating and downloading all missing assets before entering a game. Texture formats or other platform-specific differences are handled automatically.
 
-This does, however, introduce some new concepts when writing code. To demonstrate, the following is an example of an Actor that simply plays a sound when created.
+This does, however, require some changes to asset-handling code. To demonstrate, the following is an example of an Actor that simply plays a sound when created.
 
 In the old system, it would look something like this:
 ```python
