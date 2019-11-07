@@ -36,9 +36,16 @@ You will need an up-to-date Mac, PC, or Linux machine to work with ballistica. Y
 * To build for a platform other than the one you are running on, you can use targets such as 'prefab-windows-debug-build'. Run `make help` or look at the Makefile to see all the options under the 'Prefab' section.
 * Debug builds contain extra code to check for errors, so it is a good idea to use them while editing scripts. They run significantly slower than release builds, however. To run the game as fast as possible, do: `make prefab-release`.
 
-# Type-Checking
-* Do `make check` to run all type-checks and lint-checks on your code. This may take a while the first time you run it but should be faster on subsequent runs. You can also run checks individually (run `make help` and look at the Formatting / Checking section to see what is available)
-* Ballistica is set up to use [Mypy](http://mypy-lang.org), which adds type-checking to Python code. Type checking is completely optional and you are free to ignore it for your own mods, but any code submitted to the Ballistica project must be type checked. I have found it makes the Ballistica codebase much more maintainable overall.
-
 # Formatting
-* Run `make format` to run auto-formatting on all code in the project. This takes a while the first time you run it but should be much faster on subsequent runs.
+* Run `make format` to run auto-formatting on all code in the project. This can take a while the first time you run it but should be much faster on subsequent runs (only visiting files that have changed since the last run).
+
+# Checking
+* Do `make check` to run all type-checks and lint-checks on your code. This may take a while the first time you run it but should be faster on subsequent runs. You can also run checks individually via commands such as `make mypy` or `make pylint` (run `make help` and look at the Formatting / Checking section to see what is available)
+* All Python code in Ballistica is set up to use [Mypy](http://mypy-lang.org), which adds type-checking to Python code. Type checking is completely optional and you are free to ignore it for your own mods, but any code submitted to the Ballistica project must be type checked. I have found it makes the codebase much more maintainable overall.
+* All Python code in Ballistica is also set to use [Pylint](https://www.pylint.org), which helps enforce good coding standards and provides some additional type safety via its own introspection. Like Mypy, this is completely optional for your own mods but is required for any code being submitted back upstream.
+
+# Updating
+* Do `make update` to update the project structure for any changes you have made. This includes updating asset lists, Makefiles, and other project files for the current state of the project tree. It is a good idea to do this any time you add, remove, or rename game scripts or other assets so they are properly included in subsequent builds. If you can't figure out why importing your shiny new Python module from within the game is failing, you probably forgot to do this.
+
+# Preflighting
+* Run `make preflight` to preflight the project. This essentially is the same as formatting, updating, and then checking. This is a good last step to perform before pushing any code to the master repo.
