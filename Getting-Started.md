@@ -1,7 +1,7 @@
 This repository contains not only sources for the game, but also an environment for automatically downloading and running game binaries, type-checking and formatting code, and other handy functionality.
 
 # Prepping Your Environment
-You will need an up-to-date Mac, PC, or Linux machine to work with ballistica. You will also need a basic understanding of the unix command line. Per-platform details as follows:
+You will need an up-to-date Mac, PC, or Linux machine to work with ballistica. You will also need a basic understanding of the Unix command line. Per-platform details as follows:
 
 ### Mac
 * You should be running the latest macOS, since that's what test binaries are built on.
