@@ -15,7 +15,7 @@ class SoundActor(bs.Actor):
     bs.playSound(sound)
 ```
 
-This code is simple, but if any client in the game had not explicitly installed a 'myAwesomeAssetsSound1.ogg' file, they would simply error out of the game. That's no fun.
+This code is simple, but if any client in the game had not explicitly installed a 'myAwesomeAssetsSound1.ogg' file, they would error out of the game. That's no fun.
 
 With the new dependency system, individual classes declare dependencies to tell the engine which assets they will need, and then those dependencies (and the dependencies of those dependencies, etc.) are automatically downloaded by the engine before the game is allowed to run. So the same Actor might look something like this under the new system:
 
