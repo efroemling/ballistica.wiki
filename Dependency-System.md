@@ -9,6 +9,7 @@ This does, however, introduce some additional complexity when writing code. To d
 In the old system, it would look something like this:
 ```python
 class SoundActor(bs.Actor):
+
   def __init__(self):
     sound = bs.getSound('myAwesomeAssetsSound1')
     bs.playSound(sound)
