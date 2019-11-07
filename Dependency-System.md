@@ -38,7 +38,7 @@ So, to continue the above example, the code to create a SoundActor in a game und
 class MyMiniGame(bs.TeamGameActivity):
 
   def onBegin(self):
-    soundActor = myMod.SoundActor()
+    sound = myMod.SoundActor()
 ```
 
 In the new dependency-based world it looks like this:
@@ -50,6 +50,6 @@ class MyMiniGame(ba.TeamGameActivity):
   sound_actor_factory = mymod.SoundActorFactory()
 
   def onBegin(self):
-    soundactor = self.sound_actor_factory()
+    sound = self.sound_actor_factory()
 ```
 
