@@ -7,24 +7,24 @@ You will need an up-to-date Mac, PC, or Linux machine to work with ballistica. Y
 * You should be running the latest macOS, since that's what test binaries are built on.
 * Test binaries are built against libraries from [Homebrew](https://brew.sh), so you will probably need that too.
 * To get necessary dependencies, run `brew install libogg libvorbis sdl2`
-* You will also need Python version 3.7. Run `which python3.7` to see if you have it. Homebrew's 'python' formula may give you a newer version so you may need to explicitly download an older installer from [python.org](https://www.python.org) or use something like [pyenv](https://github.com/pyenv/pyenv)
+* You will also need Python version 3.7. Run `which python3.7` to see if you have it. Homebrew's 'python' formula will likely give you a newer version so you may need to explicitly download an older installer from [python.org](https://www.python.org) or use something like [pyenv](https://github.com/pyenv/pyenv).
 
 ### Linux
-* Linux test binaries are built on ubuntu 19.04 for x86-64, so you will need that or something similar. In the future I plan to always use the latest Ubuntu LTS release, starting with the next one.
+* Linux test binaries are built on ubuntu 19.04 for x86-64, so you will need that or something similar. In the future I plan to always be using the latest Ubuntu LTS release, starting with 20.04 LTS when that is released.
 * You will need Python version 3.7. Run `which python3.7` to make sure you have it. This should be the default version on the Ubuntu distro mentioned above. If you have another version, you can try [deadsnakes](https://github.com/deadsnakes) or [pyenv](https://github.com/pyenv/pyenv) to get the right one.
-* To get the necessary dependencies, run `sudo apt install python3-dev libopenal-dev libsdl2-dev libvorbis-dev cmake`
+* To get other necessary dependencies, try `sudo apt install python3-dev libopenal-dev libsdl2-dev libvorbis-dev cmake`
 
 ### Windows
-* The workflow in Windows involves the game unix tools as Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about). Follow the instructions to install WSL, and then install the Ubuntu 18.04 LTS distro. You should now be able to bring up a linux terminal from windows and run unix commands such as `ls`.
-* You will need Python 3.7, but Ubuntu 18.04 only includes 3.6. You can install 3.7 by running the following in your linux terminal: `sudo apt-add-repository ppa:deadsnakes/ppa && sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools`
-* All dependencies for the windows binaries are bundled with the binaries themselves, so there is no need to install SDL, Vorbis, or OpenAL libraries as there is on Mac/linux.
+* The workflow in Windows involves the game Unix tools as Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about). Follow the instructions to install WSL, and then install the Ubuntu 18.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
+* You will need Python 3.7, but Ubuntu 18.04 only includes 3.6. You can install 3.7 by running the following in your Linux terminal: `sudo apt-add-repository ppa:deadsnakes/ppa && sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools`
+* All dependencies for the pre-built Windows binaries are bundled with the binaries themselves, so there is no need to install SDL, Vorbis, or OpenAL libraries like there is on Mac/Linux.
 
 ### Wrapping Up
-* At this point, no matter the platform, you should be able to run `which python3.7` and see a valid path.
-* Install a few python modules used by the game and tools: `python3.7 -m pip install pylint mypy typing-extensions pytz yapf`
+* At this point, no matter the platform, you should have a working Unix terminal from which you can run `which python3.7` and see a valid path.
+* You'll need to install a few Python modules used by the game and tools: `python3.7 -m pip install pylint mypy typing-extensions pytz yapf`
 * Clone this repo: `git clone https://github.com/efroemling/ballistica.git`
-* Run `cd ballistica` to jump into the project root. Tools and commands should always be run from the project root unless they state otherwise.
-* You should now be ready to go.
+* Now do `cd ballistica` to jump into the project root. Tools and commands should always be run from the project root unless they state otherwise.
+* You should now be ready to go 👍.
 
 # Basics
 * Most high level functionality is contained in the Makefile at the top of the project. Run `make help` to print a list of available targets that can be run along with short descriptions for them.
