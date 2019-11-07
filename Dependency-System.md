@@ -24,7 +24,7 @@ class SoundActor(ba.Actor):
 
   assets = ba.AssetPackage('my_awesome_assets@1')
 
-  def __init__(self):
+  def __init__(self) -> None:
     sound = self.assets.getsound('sound1')
     ba.playsound(sound)
 ```
@@ -50,7 +50,7 @@ class MyMiniGame(ba.TeamGameActivity):
   
   sound_actor_factory = mymod.SoundActorFactory()
 
-  def onBegin(self):
+  def on_begin(self) -> None:
     sound = self.sound_actor_factory()
 ```
 
