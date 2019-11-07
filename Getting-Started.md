@@ -1,17 +1,17 @@
 This repository contains not only sources for the game, but also an environment for automatically downloading and running game binaries, type-checking and formatting code, and other handy functionality.
 
 # Prepping Your Environment
-You will need an up-to-date Mac, PC, or Linux machine to work with ballistica. You will also need a basic understanding of the Unix command line. Per-platform details as follows:
+You will need an up-to-date Mac, PC, or Linux machine to work with Ballistica. You will also need a basic understanding of the Unix command line. Per-platform details as follows:
 
 ### Mac
 * You should be running the latest macOS, since that's what test binaries are built on.
 * Test binaries are built against libraries from [Homebrew](https://brew.sh), so you will probably need that too.
 * To get necessary dependencies, run `brew install libogg libvorbis sdl2`
-* You will also need Python version 3.7. Run `which python3.7` to see if you have it. Homebrew's 'python' formula will likely give you a newer version so you may need to explicitly download an older installer from [python.org](https://www.python.org) or use something like [pyenv](https://github.com/pyenv/pyenv).
+* You will also need to have Python 3.7 available. Run `which python3.7` to see if you have it. Homebrew's 'python' formula will likely give you a newer version so you may need to explicitly download an older installer from [python.org](https://www.python.org) or use something like [pyenv](https://github.com/pyenv/pyenv).
 
 ### Linux
-* Linux test binaries are built on ubuntu 19.04 for x86-64, so you will need that or something similar. In the future I plan to always be using the latest Ubuntu LTS release, starting with 20.04 LTS when that is released.
-* You will need Python version 3.7. Run `which python3.7` to make sure you have it. This should be the default version on the Ubuntu distro mentioned above. If you have another version, you can try [deadsnakes](https://github.com/deadsnakes) or [pyenv](https://github.com/pyenv/pyenv) to get the right one.
+* Linux test binaries are built on Ubuntu 19.04 for x86-64, so you will need that or something similar. In the future I plan to always use the latest Ubuntu LTS release, starting with 20.04 LTS when that is released.
+* You will need to have Python 3.7 available. Run `which python3.7` to make sure you have it. This should be the default version on the Ubuntu distro mentioned above. If you have another version, you can try [deadsnakes](https://github.com/deadsnakes) or [pyenv](https://github.com/pyenv/pyenv) to add this one.
 * To get other necessary dependencies, try `sudo apt install python3-dev libopenal-dev libsdl2-dev libvorbis-dev cmake`
 
 ### Windows
