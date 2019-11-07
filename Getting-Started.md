@@ -11,7 +11,7 @@ You will need an up-to-date Mac, PC, or Linux machine to work with Ballistica. Y
 
 ### Linux
 * Linux test binaries are built on Ubuntu 19.04 for x86-64, so you will need that or something similar. In the future I plan to always use the latest Ubuntu LTS release, starting with 20.04 LTS when that is released.
-* You will need to have Python 3.7 available. Run `which python3.7` to see if you have it. This should be the default version on the Ubuntu distro mentioned above. If you have another version, you can try [deadsnakes](https://github.com/deadsnakes) or [pyenv](https://github.com/pyenv/pyenv) to add this one.
+* You will need to have Python 3.7 available. Run `which python3.7` to see if you have it. This should be the default version on the Ubuntu distro mentioned above. If you don't have it or have a different version, you can try [deadsnakes](https://github.com/deadsnakes) or [pyenv](https://github.com/pyenv/pyenv) to get it.
 * To get other necessary dependencies, try `sudo apt install python3-dev libopenal-dev libsdl2-dev libvorbis-dev cmake`
 
 ### Windows
