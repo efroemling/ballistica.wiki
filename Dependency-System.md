@@ -29,7 +29,7 @@ class SoundActor(ba.Actor):
     ba.playsound(sound)
 ```
 
-Here we declare a *type* variable called 'assets' that is pointing to a globally-registered package name ('my_awesome_assets@1' in this case). When our SoundActor is instantiated, it can assume that everything in 'my_awesome_assets@1' has already been downloaded if needed and can be accessed through the *instance* variable self.assets. Any clients joining our game will do the same, downloading all missing assets before actually joining. This allows us to host modded games using custom assets without requiring all joiners to manually install our mod files and keep them in sync.
+Here we declare a *type* variable called 'assets' that is pointing to a globally-registered package name ('my_awesome_assets@1' in this case). When our SoundActor is instantiated, it can assume that everything in 'my_awesome_assets@1' has already been downloaded if needed and can be accessed through the *instance* variable self.assets. Any clients joining our game will be made aware of these asset requirements and will download all missing assets before actually joining. This allows us to host modded games using custom assets that *anyone* running the game can join with no extra work.
 
 The one big side effect of the dependency system is that all classes that use dependencies are also dependencies themselves, and must be instantiated in a similar manner to 'assets' above.
 
