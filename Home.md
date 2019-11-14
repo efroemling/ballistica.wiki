@@ -7,7 +7,7 @@ I'm going to attempt to keep this pretty freeform and open to the public, so ple
 
 ## Design Documentation
 
-[[Gameplay Design|Gameplay-Design]]
+[[Core Design Principles]]
 
 
 ## Technical Documentation
