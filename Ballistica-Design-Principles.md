@@ -1,0 +1,1 @@
+Although Ballistica is technically an engine, it is unique in its scope compared to other game engines. Most engines provide low level building blocks to facilitate creating any type of game
