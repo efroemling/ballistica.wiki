@@ -7,4 +7,4 @@ Although Ballistica is technically an engine, it is unique in its scope compared
 
 ## Visual Style
 - A 'hand-crafted', 'stop-motion' look. To achieve this, it is important to build objects in real life out of clay, building blocks, or common household items and recreate them as 3d models using photogramettry. Any tools and workflows should be built keeping this target in mind.
-- While realism is important, the designs themselves should feel simple and unpolished; like a diorama built by a child for use with their action figures or handmade clay characters. The look should evoke a feeling of playtime and silly fun.
+- While realism and visual quality is important, the designs themselves should feel simple and unpolished; like a diorama built by a child for use with their action figures or handmade clay characters. The look should evoke a feeling of playtime and silly fun.
