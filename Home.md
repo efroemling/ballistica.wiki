@@ -4,8 +4,9 @@ I'm going to attempt to keep this pretty freeform and open to the public, so ple
 
 [[Getting Started|Getting-Started]]
 
+## Design Documentation
+[[Gameplay Design|Gameplay-Design]]
+
 ## Technical Documentation
-
 [[Dependency System|Dependency-System]]
-
 [Python API](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md)
