@@ -26,10 +26,12 @@ class SoundActor(ba.Actor):
 
 class SoundActorFactory(ba.DependencyComponent):
 
-  my_assets = ba.AssetPackageDependency('my_awesome_assets@1')  # <- Create a dependency.
+  # Create a dependency.
+  my_assets = ba.AssetPackageDependency('my_awesome_assets@1')
 
   def __init__(self) -> None:
-    self.sound = self.my_assets.getsound('sound1')  # <- Use the dependency.
+    # Use the dependency:
+    self.sound = self.my_assets.getsound('sound1')
 
   def newsound(self) -> SoundActor:
     return SoundActor(sound=self.sound)
@@ -54,10 +56,12 @@ In the new dependency-based world it looks like this:
 
 class MyMiniGame(ba.TeamGameActivity):
   
-  soundfactory = ba.Dependency(mymod.SoundActorFactory)  # <- Create a dependency.
+  # Create a dependency.
+  soundfactory = ba.Dependency(mymod.SoundActorFactory)
 
   def on_begin(self) -> None:
-    sound = self.soundfactory.newsound()  # <- Use the dependency.
+    # Use the dependency.
+    sound = self.soundfactory.newsound()
 ```
 
 In a way, this is not too different from old code, since some classes such as Spaz and Bomb incorporated factory objects already; it is just more standardized and universal now.
