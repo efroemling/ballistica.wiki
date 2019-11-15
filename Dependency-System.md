@@ -35,7 +35,7 @@ class SoundActorFactory(ba.Dependency):
     return SoundActor(sound=self.sound)
 ```
 
-Here we define the Actor class as well as a 'factory' class which is a ba.Dependency containing its own sub-dependencies (a specific cloud-defined set of assets in this case). Note that we declare dependencies at the *class* level but use them at the *instance* level (via self.my_assets). The engine will ensure all sub-dependencies of a ba.Dependency have been made available before it can be instantiated.
+Here we define the Actor class as well as a 'factory' class which is a ba.Dependency containing its own sub-dependencies (a specific cloud-defined set of assets in this case). Note that we *declare* a dependency at the class level (my_assets = XXX) but *use* it at the instance level (XXX = self.my_assets.YYY). The engine will ensure all sub-dependencies of a ba.Dependency have been made available before it can be instantiated.
 
 The one big side effect of the dependency system is that all classes that use ba.Dependencies are also ba.Dependencies themselves, and must be instantiated in a similar manner to 'my_assets' above.
 
