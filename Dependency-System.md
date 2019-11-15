@@ -26,11 +26,11 @@ class SoundActor(ba.Actor):
 
 class SoundActorFactory(ba.DependencyComponent):
 
-  # Create a dependency.
+  # Add a dependency to our class.
   my_assets = ba.AssetPackageDependency('my_awesome_assets@1')
 
   def __init__(self) -> None:
-    # Use the dependency:
+    # Use the dependency on an instance of our class.
     self.sound = self.my_assets.getsound('sound1')
 
   def newsound(self) -> SoundActor:
@@ -56,11 +56,11 @@ In the new dependency-based world it looks like this:
 
 class MyMiniGame(ba.TeamGameActivity):
   
-  # Create a dependency.
+  # Add a dependency to our class.
   soundfactory = ba.Dependency(mymod.SoundActorFactory)
 
   def on_begin(self) -> None:
-    # Use the dependency.
+    # Use the dependency on an instance of our class.
     sound = self.soundfactory.newsound()
 ```
 
