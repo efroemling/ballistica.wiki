@@ -1,6 +1,6 @@
 One of the biggest changes in Ballistica as compared to the old BombSquad engine is the dependency system. In the old engine, game assets such as models and textures were bundled as simple files with the game and loaded by Python code at arbitrary times. This required every client connected to a game to have all necessary assets present or else the client would error out. This made the distribution of mods tedious and error-prone, especially considering different platforms can use different formats for textures or other assets.
 
-To fix this situation, Ballistica introduces a dependency system which allows individual game components to declare the exact assets they require, and the engine itself then takes care of resolving and downloading all missing assets before entering a game. Texture formats or other platform-specific differences are handled automatically.
+To fix this situation, Ballistica introduces a dependency system which allows individual game components to declare the exact assets they require, with the engine itself then taking care of resolving and downloading all missing assets before entering a game. Texture formats or other platform-specific differences are handled automatically.
 
 This does, however, require some changes to asset related code. To demonstrate, the following is an example of an Actor that simply plays a sound when created.
 
@@ -15,21 +15,27 @@ class SoundActor(bs.Actor):
 
 This code is simple, but if any connected player had not explicitly installed a 'myAwesomeAssetsSound1.ogg' file, their client would error out of the game. That's no fun.
 
-With the new dependency system, individual classes declare dependencies to tell the engine which assets they will need, and then those dependencies (and the dependencies of those dependencies, etc.) are automatically downloaded by the engine before the game is allowed to run. So the same Actor might look something like this under the new system:
+With the new dependency system, the 'ba.Dependency' class can be used to define dynamic asset dependencies. So the same Actor might look something like this under the new system:
 
 ```python
-class SoundActor(ba.Actor):
+class SoundActor(bs.Actor):
+
+  def __init__(self, sound: ba.Sound):
+    ba.playsound(sound)
+
+
+class SoundActorFactory(ba.Dependency):
 
   my_assets = ba.AssetPackage('my_awesome_assets@1')  # <- Create a dependency.
 
-  def __init__(self) -> None:
+  def newsound(self) -> SoundActor:
     sound = self.my_assets.getsound('sound1')  # <- Use the dependency.
-    ba.playsound(sound)
+    return SoundActor(sound)
 ```
 
-Here we declare a *class variable* called 'my_assets' which is pointing to a cloud-registered package name ('my_awesome_assets@1' in this case). When our SoundActor is instantiated, it can assume that everything in this dependency has been fetched and made available locally and can be accessed through the *instance attribute* self.my_assets. Any clients joining our game will automatically download these assets as well before entering the game. This allows us to host modded games using custom assets that *anyone* can join.
+Here we define the Actor class as well as a 'factory' class which is a ba.Dependency containing its own sub-dependencies (a specific cloud-defined set of assets in this case). Note that we declare dependencies at the *class* level but use them at the *instance* level (via self.my_assets). The engine will ensure all sub-dependencies of a ba.Dependency have been made available before it can be instantiated.
 
-The one big side effect of the dependency system is that all classes that use dependencies are also dependencies themselves, and must be instantiated in a similar manner to 'assets' above.
+The one big side effect of the dependency system is that all classes that use ba.Dependencies are also ba.Dependencies themselves, and must be instantiated in a similar manner to 'my_assets' above.
 
 So, to continue the above example, the code to create a SoundActor in a game under the old system would look something like:
 
@@ -46,10 +52,10 @@ In the new dependency-based world it looks like this:
 
 class MyMiniGame(ba.TeamGameActivity):
   
-  sound_actor_factory = mymod.SoundActorFactory()  # <- Create a dependency.
+  soundfactory = mymod.SoundActorFactory()  # <- Create a dependency.
 
   def on_begin(self) -> None:
-    sound = self.sound_actor_factory()  # <- Use the dependency.
+    sound = self.soundfactory.newsound()  # <- Use the dependency.
 ```
 
-In a way, this is not too different from old code, since some classes such as Spaz and Bomb used factory objects already; it is just standardized now for all dependency-using classes (which includes Actors, Games, Sessions, etc.).
+In a way, this is not too different from old code, since some classes such as Spaz and Bomb used factory objects already; it is just more standardized and flexible now.
