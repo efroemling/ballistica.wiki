@@ -39,7 +39,7 @@ Here we define the Actor class as well as a 'factory' class which is a ba.Depend
 
 The one big side effect of the dependency system is that all classes that use ba.Dependencies are also ba.Dependencies themselves, and must be instantiated in a similar manner to 'my_assets' above.
 
-So, to continue the above example, the code to create a SoundActor in a game under the old system would look something like:
+So, to continue the above example, the code to create SoundActors in a game under the old system would look something like:
 
 ```python
 class MyMiniGame(bs.TeamGameActivity):
