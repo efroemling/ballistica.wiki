@@ -15,7 +15,7 @@ class SoundActor(bs.Actor):
 
 This code is simple, but if any connected player had not explicitly installed a 'myAwesomeAssetsSound1.ogg' file, their client would error out of the game. That's no fun.
 
-With the new dependency system, the 'ba.Dependency' class can be used to define dynamic asset dependencies. So the same Actor might look something like this under the new system:
+With the new dependency system, 'ba.DependencyComponent' classes can be used to define dynamic asset dependencies. So the same Actor might look something like this under the new system:
 
 ```python
 class SoundActor(ba.Actor):
@@ -24,9 +24,9 @@ class SoundActor(ba.Actor):
     ba.playsound(sound)
 
 
-class SoundActorFactory(ba.Dependency):
+class SoundActorFactory(ba.DependencyComponent):
 
-  my_assets = ba.AssetPackage('my_awesome_assets@1')  # <- Create a dependency.
+  my_assets = ba.AssetPackageDependency('my_awesome_assets@1')  # <- Create a dependency.
 
   def __init__(self) -> None:
     self.sound = self.my_assets.getsound('sound1')  # <- Use the dependency.
@@ -35,9 +35,9 @@ class SoundActorFactory(ba.Dependency):
     return SoundActor(sound=self.sound)
 ```
 
-Here we define the Actor class as well as a 'factory' class which is a ba.Dependency containing its own sub-dependencies (a specific cloud-defined set of assets in this case). Note that we *declare* dependencies at the class level (my_assets = XXX) but *use* them at the instance level (YYY = self.my_assets.ZZZ). The engine will ensure all sub-dependencies of a ba.Dependency have been made available before it can be instantiated.
+Here we define the Actor class as well as a 'factory' class which is a ba.DependencyComponent containing its own sub-dependencies (a specific cloud-defined set of assets in this case). Note that we *declare* dependencies at the class level (my_assets = XXX) but *use* them at the instance level (YYY = self.my_assets.ZZZ). The engine will ensure all sub-dependencies of a ba.DependencyComponent have been made available before it can be instantiated.
 
-The one big side effect of the dependency system is that all classes that use ba.Dependencies are also ba.Dependencies themselves, and must be instantiated in a similar manner to 'my_assets' above.
+The one big side effect of the dependency system is that all classes that use dependencies are also dependencies themselves, and must be instantiated in a particular manner similar to 'my_assets' above.
 
 So, to continue the above example, the code to create SoundActors in a game under the old system would look something like:
 
@@ -54,7 +54,7 @@ In the new dependency-based world it looks like this:
 
 class MyMiniGame(ba.TeamGameActivity):
   
-  soundfactory = mymod.SoundActorFactory()  # <- Create a dependency.
+  soundfactory = ba.Dependency(mymod.SoundActorFactory)  # <- Create a dependency.
 
   def on_begin(self) -> None:
     sound = self.soundfactory.newsound()  # <- Use the dependency.
