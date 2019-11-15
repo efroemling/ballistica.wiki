@@ -27,7 +27,7 @@ class SoundActor(ba.Actor):
 class SoundActorFactory(ba.DependencyComponent):
 
   # Add a dependency to our class.
-  my_assets = ba.AssetPackageDependency('my_awesome_assets@1')
+  my_assets = ba.Dependency(ba.AssetPackage, 'my_awesome_assets@1')
 
   def __init__(self) -> None:
     # Use the dependency on an instance of our class.
