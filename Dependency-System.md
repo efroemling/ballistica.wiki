@@ -18,7 +18,7 @@ This code is simple, but if any connected player had not explicitly installed a 
 With the new dependency system, the 'ba.Dependency' class can be used to define dynamic asset dependencies. So the same Actor might look something like this under the new system:
 
 ```python
-class SoundActor(bs.Actor):
+class SoundActor(ba.Actor):
 
   def __init__(self, sound: ba.Sound):
     ba.playsound(sound)
@@ -28,9 +28,11 @@ class SoundActorFactory(ba.Dependency):
 
   my_assets = ba.AssetPackage('my_awesome_assets@1')  # <- Create a dependency.
 
+  def __init__(self) -> None:
+    self.sound = self.my_assets.getsound('sound1')  # <- Use the dependency.
+
   def newsound(self) -> SoundActor:
-    sound = self.my_assets.getsound('sound1')  # <- Use the dependency.
-    return SoundActor(sound)
+    return SoundActor(sound=self.sound)
 ```
 
 Here we define the Actor class as well as a 'factory' class which is a ba.Dependency containing its own sub-dependencies (a specific cloud-defined set of assets in this case). Note that we declare dependencies at the *class* level but use them at the *instance* level (via self.my_assets). The engine will ensure all sub-dependencies of a ba.Dependency have been made available before it can be instantiated.
