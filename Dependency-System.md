@@ -60,4 +60,4 @@ class MyMiniGame(ba.TeamGameActivity):
     sound = self.soundfactory.newsound()  # <- Use the dependency.
 ```
 
-In a way, this is not too different from old code, since some classes such as Spaz and Bomb used factory objects already; it is just more standardized and flexible now.
+In a way, this is not too different from old code, since some classes such as Spaz and Bomb incorporated factory objects already; it is just more standardized and universal now.
