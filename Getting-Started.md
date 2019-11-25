@@ -15,8 +15,8 @@ You will need an up-to-date Mac, PC, or Linux machine to work with Ballistica. Y
 * To get other necessary dependencies, try `sudo apt install python3-dev libopenal-dev libsdl2-dev libvorbis-dev cmake`
 
 ### Windows
-* The workflow in Windows involves the same Unix tools as on Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about). Follow the instructions to install WSL, and then install the Ubuntu 18.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
-* You will need Python 3.7, but Ubuntu 18.04 only includes 3.6. You can install 3.7 by running the following in your Linux terminal: `sudo apt-add-repository ppa:deadsnakes/ppa && sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools`
+* The workflow in Windows involves the same Unix tools as on Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) which is available in Windows 10. Follow the instructions to install WSL, and then install the Ubuntu 18.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
+* You will need Python 3.7, but Ubuntu 18.04 includes 3.6 by default. You can install 3.7 by running the following in your Linux terminal: `sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools`
 * All dependencies for the pre-built Windows binaries are bundled with the binaries themselves, so there is no need to install SDL, Vorbis, or OpenAL libraries like there is on Mac/Linux.
 
 ### Wrapping Up
