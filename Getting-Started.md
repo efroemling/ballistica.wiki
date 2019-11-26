@@ -10,14 +10,12 @@ You will need an up-to-date Mac, PC, or Linux machine to work with Ballistica. Y
 * You will also need to have Python 3.7 available. Run `which python3.7` to see if you have it. Homebrew's 'python' formula will likely give you a newer version so you may need to explicitly download an older installer from [python.org](https://www.python.org) or use something like [pyenv](https://github.com/pyenv/pyenv).
 
 ### Linux
-* Linux test binaries are built on Ubuntu 19.04 for x86-64, so you will need that or something similar. In the future I plan to always use the latest Ubuntu LTS release, starting once 20.04 LTS is released.
-* You will need to have Python 3.7 available. Run `which python3.7` to see if you have it. This should be the default version on the Ubuntu distro mentioned above. If you don't have it or have a different version, you can use something like [deadsnakes](https://github.com/deadsnakes) or [pyenv](https://github.com/pyenv/pyenv) to get it.
-* To get other necessary dependencies, try `sudo apt install python3-dev libopenal-dev libsdl2-dev libvorbis-dev cmake`
+* Linux test binaries are built on Ubuntu 18.04 for x86-64, so you will need that or something newer. My plan is to always build the game on the latest Ubuntu LTS release.
+* To install necessary dependencies, run `sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools libopenal-dev libsdl2-dev libvorbis-dev cmake`
 
 ### Windows
 * The workflow in Windows involves the same Unix tools as on Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) which is available in Windows 10. Follow the instructions to install WSL, and then install the Ubuntu 18.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
-* You will need Python 3.7, but Ubuntu 18.04 includes 3.6 by default. You can install 3.7 by running the following in your Linux terminal: `sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools`
-* All dependencies for the pre-built Windows binaries are bundled with the binaries themselves, so there is no need to install SDL, Vorbis, or OpenAL libraries like there is on Mac/Linux.
+* To install necessary dependencies, run `sudo apt install python3.7 python3-pip python3-setuptools`
 
 ### Wrapping Up
 * At this point, no matter the platform, you should have a working Unix terminal from which you can run `which python3.7` and see a valid path.
