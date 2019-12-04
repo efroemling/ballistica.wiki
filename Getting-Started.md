@@ -19,7 +19,7 @@ You will need an up-to-date Mac, PC, or Linux machine to work with Ballistica. Y
 
 ### Wrapping Up
 * At this point, no matter the platform, you should have a working Unix terminal from which you can run `which python3.7` and see a valid path.
-* You'll need to install a few Python modules used by the game and tools: `python3.7 -m pip install pylint mypy typing-extensions pytz yapf PyYAML`
+* You'll need to install a few Python modules used by the game and tools. To do so, run: `python3.7 -m pip install pylint mypy typing-extensions pytz yapf PyYAML`
 * Clone the Ballistica repo: `git clone https://github.com/efroemling/ballistica.git`
 * Now `cd ballistica` to jump into the project root. Tools and commands should always be run from the project root unless they state otherwise.
 * You should now be ready to go 👍.
