@@ -10,7 +10,7 @@ You will need an up-to-date Mac, PC, or Linux machine to work with Ballistica. Y
 * You will also need to have Python 3.7 available. Run `which python3.7` to see if you have it. Homebrew's 'python' formula will likely give you a newer version so you may need to explicitly download an older installer from [python.org](https://www.python.org) or use something like [pyenv](https://github.com/pyenv/pyenv).
 
 ### Linux
-* Linux test binaries are built on Ubuntu 18.04 for x86-64, so you will need that or something newer. My plan is to always build the game on the latest Ubuntu LTS release.
+* Linux test binaries are built on Ubuntu 18.04 for x86-64, so you will need that or something newer. My plan is to always build the game on the latest Ubuntu LTS release and the newest version of Python available on that release.
 * To install necessary dependencies, run `sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools libopenal-dev libsdl2-dev libvorbis-dev cmake`
 
 ### Windows
