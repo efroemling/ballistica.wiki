@@ -40,7 +40,7 @@ class SoundActorFactory(ba.DependencyComponent):
 
 Here we define the Actor class as well as a 'factory' class which is a ba.DependencyComponent containing its own sub-dependencies (a specific cloud-defined set of assets in this case). Note that we *declare* dependencies at the class level (my_assets = XXX) but *use* them at the instance level (YYY = self.my_assets.ZZZ). The engine will ensure all sub-dependencies of a ba.DependencyComponent have been made available before it can be instantiated.
 
-The one big side effect of the dependency system is that all classes that use dependency-components must also be dependency-components themselves, and must be instantiated in a particular manner similar to 'my_assets' above.
+The one big side effect of the dependency system is that all classes that use dependency-components must also be dependency-components themselves, and must be instantiated in a particular manner similar to 'my_assets' above (by referring to them in a ba.Dependency() in another class)
 
 So, to continue the above example, the code to create SoundActors in a game under the old system would look something like:
 
