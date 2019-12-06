@@ -25,6 +25,7 @@ class SoundActor(ba.Actor):
 
 
 class SoundActorFactory(ba.DependencyComponent):
+  """A class we use to create SoundActors."""
 
   # Add a dependency to our class.
   my_assets = ba.Dependency(ba.AssetPackage, 'my_awesome_assets@1')
