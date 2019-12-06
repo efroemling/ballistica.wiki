@@ -27,7 +27,7 @@ class SoundActor(ba.Actor):
 class SoundActorFactory(ba.DependencyComponent):
   """A class we use to create SoundActors."""
 
-  # Add a dependency to our class.
+  # Add a dependency at the class level.
   my_assets = ba.Dependency(ba.AssetPackage, 'my_awesome_assets@1')
 
   def __init__(self) -> None:
@@ -57,7 +57,7 @@ In the new dependency-based world it looks like this:
 
 class MyMiniGame(ba.TeamGameActivity):
   
-  # Add a dependency to our class.
+  # Add a dependency at the class level.
   soundfactory = ba.Dependency(mymod.SoundActorFactory)
 
   def on_begin(self) -> None:
