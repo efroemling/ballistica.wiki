@@ -18,8 +18,8 @@ You will need an up-to-date Mac, PC, or Linux machine to work with Ballistica. Y
 * To install necessary dependencies, run `sudo apt install python3.7 python3-pip python3-setuptools`
 
 ### Wrapping Up
-* At this point, no matter the platform, you should have a working Unix terminal from which you can run `which python3.7` and see a valid path.
-* You'll need to install a few Python modules used by the game and tools. To list them, run: `tools/snippets pip_req_list `. To install them, run ``python3.7 -m pip `tools/snippets pip_req_list` ``
+* At this point, no matter the platform, you should have a working Unix terminal from which you can run `python3.7` and get an interpreter.
+* You'll need to install a few Python modules used by the game and tools. To list them, run: `tools/snippets pip_req_list`. To install them, run ``python3.7 -m pip `tools/snippets pip_req_list` ``
 * Clone the Ballistica repo: `git clone https://github.com/efroemling/ballistica.git`
 * Now `cd ballistica` to jump into the project root. Tools and commands should always be run from the project root unless they state otherwise.
 * You should now be ready to go 👍.
