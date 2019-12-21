@@ -4,7 +4,7 @@ To fix this situation, Ballistica introduces a cloud based dependency system whi
 
 This does, however, require some changes to asset related code. To demonstrate, the following is an example of an Actor that simply plays a sound when created.
 
-In the old system, it would look something like this:
+In the old system, it might look something like this:
 ```python
 class SoundActor(bs.Actor):
 
