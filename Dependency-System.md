@@ -2,26 +2,36 @@ One of the biggest changes in Ballistica as compared to the old BombSquad engine
 
 To fix this situation, Ballistica introduces a cloud based dependency system which allows individual game components to declare the exact assets they require, and the engine itself will then take care of resolving and downloading all missing assets before using that component. Texture formats or other platform-specific differences are handled automatically.
 
-This does, however, require some changes to asset related code. To demonstrate, the following is an example of an Actor that simply plays a sound when created.
+This does, however, require some changes to asset related code. To demonstrate, the following is an example of an Actor that simply plays a sound when created and another when destroyed.
 
 In the old system, it might look something like this:
 ```python
 class SoundActor(bs.Actor):
 
   def __init__(self):
-    sound = bs.getSound('myAwesomeAssetsSound1')
-    bs.playSound(sound)
+    self.birthsound = bs.getSound('myAwesomeAssetsSound1')
+    self.deathsound = bs.getSound('myAwesomeAssetsSound2')
+    bs.playSound(self.birthsound)
+
+  def handlemessage(self, msg):
+    if is instance(msg, bs.DieMessage):
+      bs.playSound(self.deathsound)
 ```
 
-This code is simple, but if any connected player had not explicitly installed a 'myAwesomeAssetsSound1.ogg' file, their client would error out of the game. That's no fun.
+This code is simple, but if any connected player had not explicitly installed the 'myAwesomeAssetsSound1.ogg' and 'myAwesomeAssetsSound2.ogg' files, their client would error out of the game. That's no fun.
 
 With the new dependency system, 'ba.DependencyComponent' classes can be used to define dynamic asset dependencies. So the same Actor might look something like this under the new system:
 
 ```python
 class SoundActor(ba.Actor):
 
-  def __init__(self, sound: ba.Sound):
-    ba.playsound(sound)
+  def __init__(self, factory: SoundActorFactory):
+    self.factory = factory
+    ba.playsound(self.factory.birthsound)
+
+  def handlemessage(self, msg: Any) -> Any:
+    if is instance(msg, ba.DieMessage):
+      ba.playsound(self.factory.deathsound)
 
 
 class SoundActorFactory(ba.DependencyComponent):
@@ -32,10 +42,11 @@ class SoundActorFactory(ba.DependencyComponent):
 
   def __init__(self) -> None:
     # Access the loaded dependency on an instance of our class.
-    self.sound = self.my_assets.getsound('sound1')
+    self.birthsound = self.my_assets.getsound('sound1')
+    self.deathsound = self.my_assets.getsound('sound2')
 
   def newsound(self) -> SoundActor:
-    return SoundActor(sound=self.sound)
+    return SoundActor(factory=self)
 ```
 
 Here we define the Actor class as well as a 'factory' class which is a ba.DependencyComponent containing its own sub-dependencies (a specific cloud-defined set of assets in this case). Note that we *declare* dependencies at the class level (my_assets = XXX) but *use* them at the instance level (YYY = self.my_assets.ZZZ). The engine will ensure all sub-dependencies of a ba.DependencyComponent have been made available before it can be instantiated.
