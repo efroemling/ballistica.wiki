@@ -56,6 +56,8 @@ The one big side effect of the dependency system is that all classes that use de
 So, to continue the above example, the code to create SoundActors in a game under the old system would look something like:
 
 ```python
+import myMod
+
 class MyMiniGame(bs.TeamGameActivity):
 
   def onBegin(self):
@@ -65,6 +67,7 @@ class MyMiniGame(bs.TeamGameActivity):
 In the new dependency-based world it looks like this:
 
 ```python
+import mymod
 
 class MyMiniGame(ba.TeamGameActivity):
   
