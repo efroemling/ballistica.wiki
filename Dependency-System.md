@@ -9,13 +9,13 @@ In the old system, it might look something like this:
 class SoundActor(bs.Actor):
 
   def __init__(self):
-    self.birthsound = bs.getSound('myAwesomeAssetsSound1')
-    self.deathsound = bs.getSound('myAwesomeAssetsSound2')
-    bs.playSound(self.birthsound)
+    self.birthSound = bs.getSound('myAwesomeAssetsSound1')
+    self.deathSound = bs.getSound('myAwesomeAssetsSound2')
+    bs.playSound(self.birthSound)
 
-  def handlemessage(self, msg):
+  def handleMessage(self, msg):
     if is instance(msg, bs.DieMessage):
-      bs.playSound(self.deathsound)
+      bs.playSound(self.deathSound)
 ```
 
 This code is simple, but if any connected player had not explicitly installed the 'myAwesomeAssetsSound1.ogg' and 'myAwesomeAssetsSound2.ogg' files, their client would error out of the game. That's no fun.
