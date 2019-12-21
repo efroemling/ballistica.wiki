@@ -31,7 +31,7 @@ class SoundActorFactory(ba.DependencyComponent):
   my_assets = ba.Dependency(ba.AssetPackage, 'my_awesome_assets@1')
 
   def __init__(self) -> None:
-    # Use the dependency on an instance of our class.
+    # Access the loaded dependency on an instance of our class.
     self.sound = self.my_assets.getsound('sound1')
 
   def newsound(self) -> SoundActor:
@@ -61,7 +61,7 @@ class MyMiniGame(ba.TeamGameActivity):
   soundfactory = ba.Dependency(mymod.SoundActorFactory)
 
   def on_begin(self) -> None:
-    # Use the dependency on an instance of our class.
+    # Access the loaded dependency on an instance of our class.
     sound = self.soundfactory.newsound()
 ```
 
