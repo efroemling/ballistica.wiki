@@ -11,11 +11,11 @@ You will need an up-to-date Mac, PC, or Linux machine to work with Ballistica. Y
 
 ### Linux
 * Linux test binaries are built on Ubuntu 18.04 for x86-64, so you will need that or something newer. My plan is to always build the game on the latest Ubuntu LTS release and the newest version of Python available on that release.
-* To install necessary dependencies, run `sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools libopenal-dev libsdl2-dev libvorbis-dev cmake`
+* To install necessary dependencies, run `sudo apt update && sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools libopenal-dev libsdl2-dev libvorbis-dev cmake`
 
 ### Windows
 * The workflow in Windows involves the same Unix tools as on Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) which is available in Windows 10. Follow the instructions to install WSL, and then install the Ubuntu 18.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
-* To install necessary dependencies, run `sudo apt install make python3.7 python3-pip python3-setuptools`
+* To install necessary dependencies, run `sudo apt update && sudo apt install make python3.7 python3-pip python3-setuptools`
 
 ### Wrapping Up
 * At this point, no matter the platform, you should have a working Unix terminal from which you can type `python3.7` and get an interpreter.
