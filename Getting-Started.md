@@ -25,7 +25,7 @@ You will need an up-to-date Mac, PC, or Linux machine to work with Ballistica. Y
 * You should now be ready to go 👍.
 
 # Basics
-* Most high level functionality is contained in the Makefile at the top of the project. Run `make help` to print a list of available targets that can be run along with short descriptions for them.
+* Most high level functionality is contained in the Makefile at the project root. Run `make help` to print a list of available targets that can be run along with short descriptions for them.
 
 # Running
 * To run the game, do `make prefab-debug`. This should download any required asset files and prebuilt binaries for the current platform and then build and launch the game.
