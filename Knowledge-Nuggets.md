@@ -1,5 +1,5 @@
 This page contains snippets of useful knowledge and tips related to Ballistica development.
-Feel free to add your own here or upvote existing ones by incrementing the 👍🏻 count next to them (just once per tip please). I will use upvote counts to help organize the tips by usefulness.
+Feel free to add your own here or upvote existing ones by incrementing the 👍 count next to them (just once per tip please). I will use upvote counts to help organize the tips by usefulness.
 
 ## Makefile Autocompletion
 Ballistica's main Makefile is set up to list info about its available targets when you simply type `make` or `make help`.
@@ -22,5 +22,5 @@ prefab-mac-debug-build        prefab-windows-release-build
 ```
 The same functionality should be available on other shells such as bash, but I will leave that as an exercise for the user (feel free to expand this tip)
 
-👍🏻0
+👍0
 
