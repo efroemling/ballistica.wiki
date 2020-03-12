@@ -10,7 +10,7 @@ compinit
 ```
 Once you restart your shell, you should be able to type something like `make prefab-` and hit tab to see a list of all matching targets.
 ```
-ericf@MacBook-Fro ballistica-internal % make prefab-
+ericf@MacBook-Fro ballistica % make prefab-
 prefab-debug                  prefab-mac-release
 prefab-debug-build            prefab-mac-release-build
 prefab-linux-debug            prefab-release
