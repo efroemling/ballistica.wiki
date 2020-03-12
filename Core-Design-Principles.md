@@ -2,7 +2,7 @@ Although Ballistica is technically an engine, it is unique in its scope compared
 
 ## Gameplay
 - Should be playable by up to 8 players simultaneously on a single device connected to a large TV. Other form factors such as smart phones, desktop computers, etc. are secondary and this 'couch multiplayer' form factor should always be kept in mind. This means UI elements should be designed to gracefully display info for up to 8 players at once, maps should be designed small enough to allow all players to remain visible at reasonable sizes on a single screen, etc.
-- Should be built around the concept of 'squads' of players joining together to compete in activities which may include taking on other squads or competing amongst themselves in free-for-all or cooperative styles of play. A squad may consist of any combination of people on any number of devices. (so 6 on a single TV, or 4 on a TV and 2 more on a tablet, or 8 on individual phones, etc.)
+- Should be built around the concept of 'squads' of players joining together to compete in activities which may include taking on other squads or competing amongst themselves in free-for-all or cooperative styles of play. A squad may consist of any combination of people on any number of devices. (so 8 on a single TV, or 4 on a TV and 4 more on a tablet, or 8 on individual phones, etc.)
 
 ## Visual Style
 - A 'hand-crafted', 'stop-motion' look. To achieve this, it is important to build objects in real life out of clay, building blocks, or common household items and recreate them as 3d models using photogramettry. Any tools and workflows should be built keeping this target in mind.
