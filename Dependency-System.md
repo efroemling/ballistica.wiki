@@ -7,7 +7,7 @@ This does, however, require some changes to asset related code. To demonstrate, 
 In the old system, it might look something like this:
 ```python
 class SoundActor(bs.Actor):
-  """An Actor that makes a sound when created."""
+  """An Actor that makes a sound at birth and death."""
 
   def __init__(self):
     self.birthSound = bs.getSound('myAwesomeAssetsSound1')
@@ -25,7 +25,7 @@ With the new dependency system, 'ba.DependencyComponent' classes can be used to 
 
 ```python
 class SoundActor(ba.Actor):
-  """An Actor that makes a sound when created."""
+  """An Actor that makes a sound at birth and death."""
 
   def __init__(self, factory: SoundActorFactory):
     self.factory = factory
