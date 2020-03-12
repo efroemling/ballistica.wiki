@@ -1,5 +1,5 @@
 This page contains snippets of useful knowledge and tips related to Ballistica development.
-Feel free to add your own here or upvote existing ones by incrementing the 👍🏻 count next to them (just once per tip please).
+Feel free to add your own here or upvote existing ones by incrementing the 👍🏻 count next to them (just once per tip please). I will use upvote counts to help organize the tips by usefulness.
 
 ## Makefile Autocompletion
 Ballistica's main Makefile is set up to list info about its available targets when you simply type `make` or `make help`.
