@@ -4,6 +4,10 @@ I'm going to attempt to keep this pretty freeform and open to the public, so ple
 
 [[Getting Started]]
 
+## News
+
+Preparing for public launch...
+
 
 ## Design Documentation
 
