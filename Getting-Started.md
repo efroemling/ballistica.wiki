@@ -29,7 +29,7 @@ You will need an up-to-date Mac, PC, or Linux machine to work with Ballistica. Y
 
 # Running
 * To run the game, do `make prefab-debug`. This should download any required asset files and prebuilt binaries for the current platform and then build and launch the game.
-* You can edit game scripts under assets/src/data/scripts and then run the same command again to see your changes.
+* You can edit game scripts under assets/src/ba_data/python and then run the same command again to see your changes.
 * You can use targets such as 'prefab-debug-build' to build the game without running it.
 * To build for a platform other than the one you are running on, you can use targets such as 'prefab-windows-debug-build'. Run `make help` or look at the Makefile to see all the options under the 'Prefab' section.
 * Debug builds contain extra code to check for errors, so it is a good idea to use them while editing scripts. They run significantly slower than release builds, however. To run the game as fast as possible, do: `make prefab-release`.
