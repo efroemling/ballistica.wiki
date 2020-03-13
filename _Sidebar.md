@@ -1,9 +1,9 @@
-## Design Documentation
+### Design Documentation
 
 [[Core Design Principles]]
 
 
-## Technical Documentation
+### Technical Documentation
 
 [Changelog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md)
 
