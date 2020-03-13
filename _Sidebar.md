@@ -1,3 +1,7 @@
+[[Home]]
+
+[[Getting Started]]
+
 ### Design Docs
 
 [[Core Design Principles]]
