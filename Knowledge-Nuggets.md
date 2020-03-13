@@ -20,7 +20,7 @@ prefab-linux-release-build    prefab-windows-debug-build
 prefab-mac-debug              prefab-windows-release
 prefab-mac-debug-build        prefab-windows-release-build
 ```
-The same functionality should be available on other shells such as bash, but I will leave that as an exercise for the user (feel free to expand this tip)
+The same functionality should be possible with other shells such as bash, but I will leave that as an exercise for the user (feel free to expand this tip).
 
 👍0
 
