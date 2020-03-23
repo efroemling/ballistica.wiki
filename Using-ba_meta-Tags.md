@@ -2,7 +2,7 @@ In pre-1.5 BombSquad, the engine would locate available games by importing every
 
 In Ballistica, a comment-based tag system is used instead to inform the engine what a module provides without requiring it to actually be imported. This means modules will only be imported if and when they are needed. This should help launch times and memory usage and generally make errors easier to isolate.
 
-This difference is also an important consideration when modding; you can no longer rely on your module always being imported when the game launches. If your module needs this sort of functionality, we can discuss adding additional ba_meta hooks to call your code at particular times and places in the game.
+This difference is also an important consideration when modding; you can no longer rely on your module always being imported when the game launches. If you have a mod that depends on this sort of functionality, we can discuss adding additional ba_meta hooks to allow your code to be called at relevant times and places in the game.
 
 ### API Version
 
