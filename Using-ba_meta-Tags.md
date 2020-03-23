@@ -1,12 +1,36 @@
-In pre-1.5 BombSquad, the engine would locate available game scripts by importing every module it found in the game script directories and searching for bsGetAPIVersion() and bsGetGames() functions in each, which it would call to determine what the script provides. While this worked, it was a bit wasteful and could lead to problems when trying to import out-of-date scripts.
+In pre-1.5 BombSquad, the engine would locate available game scripts by importing every module present in the game script directories and searching for bsGetAPIVersion() and bsGetGames() functions in each, which it would call to determine what the script provides. While this worked, it was a bit wasteful and could lead to problems when trying to import out-of-date scripts.
 
 Ballistica uses a comment-based tag system to determine what a module provides. This means only the modules that get used will be imported. This should help launch times and memory usage and generally make errors easier to isolate.
 
 This difference is also an important consideration when modding; you can no longer rely on your module always being imported when the game launches. If your module needs this sort of functionality, we can discuss adding additional ba_meta hooks to call your code at particular times and places in the game.
 
+### API Version
+
+Ballistica contains a numeric api-version value which is incremented whenever backwards-incompatible changes are introduced in its APIs. Python modules and packages must declare which api-version they were written against, and will only be discovered by the engine if this value matches that of the running engine. Whenever the engine's api changes, these modules should be updated to take these changes into account and their target api-version set to the engine's new api-version.
+
+To see the api-version of the running game, get the value fo `ba.app.api_version`.
+ 
+To specify which api-version your code targets, add the following line somewhere in your module (or in the top level \_\_init\_\_.py of a package):
+
+```python
+# ba_meta require api 6
+```
+
+To determine what changed between api-versions, look up version/build numbers listed below in the [changelog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md):
+
+* api 6: Corresponds to Ballistica 1.5 (build 20001)
+
+### Game Exports
+
+To inform ballistica that your module/package contains a game type, insert this line above where you declare your GameActivity subclass:
 ```python
 # ba_meta export game
-
-class MyGame(ba.Game):
+class MyGame(ba.GameActivity):
   """My super awesome game type."""
 ```
+
+### Debugging
+
+To see the complete set of metadata that was discovered at launch, look at the value of `ba.app.metascan`.
+Also, check the game's output for any notices of incorrectly formatted ba_meta lines, etc.
+
