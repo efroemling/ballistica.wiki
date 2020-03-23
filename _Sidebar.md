@@ -17,4 +17,4 @@
 
 [[Knowledge Nuggets]]
 
-[[Using ba_meta Tags]]
+[[Meta Tags]]
