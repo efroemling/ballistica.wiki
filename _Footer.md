@@ -1,2 +1,2 @@
-[froemling.net blog](https://www.froemling.net) • [support email](support@froemling.net)
+[froemling.net blog](https://www.froemling.net) • [support email](mailto:support@froemling.net)
 
