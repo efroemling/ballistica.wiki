@@ -1,1 +1,1 @@
-Questions, comments, or complaints? Contact me at support@froemling.net
+My blog site: https://www.froemling.net Ballistica/BombSquad support: support@froemling.net
