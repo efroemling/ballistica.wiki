@@ -1,1 +1,2 @@
-My blog site: https://www.froemling.net Ballistica/BombSquad support: support@froemling.net
+[blog](https://www.froemling.net) • [support](support@froemling.net)
+
