@@ -31,6 +31,7 @@ Some Exceptions, Clarifications, and Additions:
   checkbox = ConfigCheckBox()
   ```
 - In line with the previous note, try to keep public class names significantly descriptive on their own without relying on the package hierarchy to clarify their meaning, even if this results in a bit of redundancy. For instance, the class name 'bastd.ui.appinvite.AppInviteWindow' is preferable to 'bastd.ui.appinvite.Window'. This way the class can be imported directly without resulting in an ambiguous 'Window' name. This also enables a design pattern where all public names are imported into the top level package module and the package hierarchy is essentially just for internal organization (see the 'ba' package as an example of this).
+- Section 2.17 of Google's style guide states to avoid @staticmethod and instead use module-level functions for such purposes. Because Ballistica encourages importing classes directly, @staticmethod is acceptable too as it can keep functionality organized with its relevant classes and avoid the need for additional imports.
 
 ## C++ Guidelines
 (will fill this out when c++ code starts to appear in this project)
