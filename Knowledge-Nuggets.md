@@ -26,6 +26,29 @@ Be sure to remove the reveal_type() line when you are done with it, otherwise th
 
 👍0
 
+## Debug-Only Python Code
+
+With the Ballistica project it is now easy to switch between debug and release builds of the game. (`make prefab-debug` vs `make prefab-release`). Debug builds perform much more error checking than release builds; this makes them very useful during development, but it also means they can be significantly slower or less efficient than release builds.
+
+You can take advantage of having two build types by adding extra safety checks that run only in debug builds. There are a few ways to do this.
+
+The first is the Python's 'assert' statement. These will be evaluated in debug builds and completely stripped out of release builds, so think of them as 'free'. They are a great way to make sure things are as you expect them to be.
+
+```python
+my_thingie = make_a_thingie()
+assert my_thingie is not None. # <-- Throws an AssertionError if this statement does not evaluate to True.
+```
+
+As a nice side-effect, these statements are also quite useful for [Mypy](https://mypy-lang.org) type-checking.
+```python
+val = eval('123')  # <-- Dynamically evaluate a string to create an object (in this case an int).
+reveal_type(val)  # <-- Mypy will tell us val is 'Any' here because eval() can return anything.
+assert isinstance(val, int). # <-- We expect val to be an int; let's make sure that's the case.
+reveal_type(val). # <-- Because of the assert above, Mypy will tell us val is an int here.
+```
+
+👍0
+
 ## Makefile Autocompletion
 Ballistica's main Makefile is set up to list info about its available targets when you simply type `make` or `make help`.
 However, it can also be handy to set up your shell to allow autocompleting target names. If you are using zsh (the default on Mac as of 10.15 Catalina), you can add this to your .zshrc file to enable it:
@@ -51,7 +74,7 @@ The same functionality should be possible with other shells such as bash, but I 
 
 ## Python Cache Files and Release Builds
 
-**TLDR: In some specific cases you may need to blow away .pyc files so .py edits take effect.**
+**TLDR: In some specific cases you may need to blow away .pyc files if you are editing .py files.**
 
 When Python imports a module, it attempts to first create an intermediate 'compiled' .pyc file from the raw .py script file. This compiled version can then be reused to import the module more efficiently the next time it is used. In old 2.x versions of Python these .pyc files were created alongside the .py files, and in modern 3.x versions they are placed in a \_\_pycache\_\_ directory alongside the .py files.
 
