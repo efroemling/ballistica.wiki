@@ -34,6 +34,8 @@ The root project Makefile contains several targets used to check code. You can r
   ```
 - In line with the previous note, try to keep public class names significantly descriptive on their own without relying on the package hierarchy to clarify their meaning, even if this results in a bit of redundancy. For instance, the class name 'bastd.ui.appinvite.AppInviteWindow' is preferable to 'bastd.ui.appinvite.Window'. This way the class can be imported directly without resulting in an ambiguous 'Window' name. This also enables a design pattern where all public names are imported into the top level package module and the package hierarchy is essentially just for internal organization (see the 'ba' package as an example of this).
 - Section 2.17 of Google's style guide states to avoid @staticmethod and instead use module-level functions for such purposes. Because Ballistica encourages importing classes directly, @staticmethod is acceptable too as it can keep functionality organized with its relevant classes and avoid the need for additional imports.
+- Section 3.9 of Google's style guide says to always have classes inherit from 'object' if they do not inherit from other classes. This is unnecessary in Ballistica since we are Python 3+ only.
+- Section 3.10 of Google's style guide says to use the `format` method or `%` operator for formatting strings. Since Ballistica is using a very new version of Python, [f-strings](https://www.python.org/dev/peps/pep-0498/#how-to-denote-f-strings) are available and preferred, as they are generally more efficient and more readable. 
 - Whenever possible, avoid the use of backslash \ for line continuation. In many cases parentheses can be used instead, which will allow automatic formatting to work much better.
   ```python
   # Don't do this:
@@ -57,13 +59,13 @@ The root project Makefile contains several targets used to check code. You can r
   ```python
   # Running 'make format' will give the following results with and without a trailing comma:
 
-  mylist = ['first', 'second', 'third', 'forth']
+  mylist = ['first', 'second', 'third', 'fourth']
 
   mylist = [
       'first',
       'second',
       'third',
-      'forth',
+      'fourth',
   ]
   ```
 
