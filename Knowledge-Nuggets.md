@@ -20,7 +20,7 @@ path/to/this/python_script.py:45: note: Revealed type is 'builtins.int'
 Mypy: fail.
 make: *** [mypy] Error 255
 ```
-Ok, Mypy says 'value' is an int. Good to know! So if we add a statement such as `value += 'foo'` Mypy will kindly inform us that ints and strings cannot be added; otherwise an error such as this go unnoticed until the next time the code is run, and who knows when that might be. Hooray for static type checking!
+Ok, Mypy says 'value' is an int. Good to know! So if we were to add a statement such as `value += 'foo'`, then Mypy would kindly inform us that ints and strings cannot be added. Without type checking, an error such as that could go unnoticed until the next time the code is run, and who knows when that might be. Hooray for static type checking!
 
 Be sure to remove the reveal_type() line when you are done with it, otherwise the code will error at runtime due to that not being an actual Python function.
 
