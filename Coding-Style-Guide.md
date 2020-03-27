@@ -30,7 +30,7 @@ Some Exceptions, Clarifications, and Additions:
   from bastd.ui.config import ConfigCheckBox
   checkbox = ConfigCheckBox()
   ```
-- In line with the previous note, try to keep public class names significantly descriptive on their own without relying on the package hierarchy to clarify their meaning, even if this results in a bit of redundancy. For instance, the class name 'bastd.ui.appinvite.AppInviteWindow' is preferable to 'bastd.ui.appinvite.Window'. This way the class can be imported directly without resulting in an ambiguous 'Window' name.
+- In line with the previous note, try to keep public class names significantly descriptive on their own without relying on the package hierarchy to clarify their meaning, even if this results in a bit of redundancy. For instance, the class name 'bastd.ui.appinvite.AppInviteWindow' is preferable to 'bastd.ui.appinvite.Window'. This way the class can be imported directly without resulting in an ambiguous 'Window' name. This also encourages a design pattern where all public names are imported into the top level package module and the package hierarchy is essentially just for organization (seethe 'ba' package as an example).
 
 ## C++ Guidelines
 (will fill this out when c++ code starts to appear in this project)
