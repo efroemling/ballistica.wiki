@@ -8,7 +8,7 @@ Say we have the following code:
 ```python
 value = some_mysterious_function()
 ```
-How do we know what type Mypy thinks 'value' is? We could guess this ourself by looking up the definition of some_mysterious_function(), but it is often better to be sure and just ask Mypy directly. We can do that by adding the following 'fake' function call to our code which is understood by Mypy:
+How do we know what type Mypy thinks 'value' is? We could guess this ourself by looking up the definition of some_mysterious_function(), but it is often better to be sure and just ask Mypy directly. We can do that by adding the following special fake function call to our code which is understood by Mypy:
 ```python
 value = some_mysterious_function()
 reveal_type(value)
