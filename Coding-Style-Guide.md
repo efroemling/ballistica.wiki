@@ -25,8 +25,8 @@ The root project Makefile contains several targets used to check code. You can r
   checkbox = config.ConfigCheckBox()
 
   # More descriptive but adds extra names to keep track of:
-  import bastd.ui.config as uiconfig
-  checkbox = uiconfig.ConfigCheckBox()
+  import bastd.ui.config as config_ui
+  checkbox = config_ui.ConfigCheckBox()
 
   # Feels cleanest as long as the class name is sufficiently descriptive:
   from bastd.ui.config import ConfigCheckBox
