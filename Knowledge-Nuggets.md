@@ -49,3 +49,20 @@ The same functionality should be possible with other shells such as bash, but I 
 
 👍0
 
+## Python Cache Files and Release Builds
+
+**TLDR: In some specific cases you may need to blow away .pyc files so .py edits take effect.**
+
+When Python imports a module, it attempts to first create an intermediate 'compiled' .pyc file from the raw .py script file. This compiled version can then be reused to import the module more efficiently the next time it is used. In old 2.x versions of Python these .pyc files were created alongside the .py files, and in modern 3.x versions they are placed in a \_\_pycache\_\_ directory alongside the .py files.
+
+Traditionally, Python either recreates a .pyc file or ignores it whenever the timestamp on the corresponding .py file differs from it. This generally does the right thing as long as Python has write access to the .pyc file, but in cases such as game distributions this is not always the case and can lead to inefficiencies if these timestamps differ in any way after the install, leading to inefficiencies and repeated failed attempts to recreate .pyc files. See [PEP 552](https://www.python.org/dev/peps/pep-0552/) for more details.
+
+Ballistica now avoids these inefficiencies by creating 'unchecked hash' .pyc files as part of the build process. In release builds of the game, this means that if a .pyc file is present, it will *always* be used, even if the .py file is subsequently changed. This means .pyc files must be explicitly updated instead of relying on Python to do so.
+
+You don't need to worry about this if you are using Ballistica Makefile targets such as `make prefab-release`; .pyc files will be automatically regenerated as part of these builds. But if you are hacking on scripts directly in an installed copy of the game, be aware that you will need to blow away the script's existing .pyc file before your edits will be seen by the game.
+
+Note that this only applies to the 'optimized' .opt-1.pyc files used by the release build. Debug builds still use plain old timestamp-based .pyc files so this does not apply to them.
+
+👍0
+
+
