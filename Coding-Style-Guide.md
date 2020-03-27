@@ -5,10 +5,12 @@ One principle in the Ballistica project as compared to the original BombSquad co
 The root project Makefile contains several targets used to check code. You can run `make check` to run them all, or run `make help` and look under the 'Checking' section for individual ones, which can be more efficient. For instance, `make pylint` will run only PyLint checks, which encompasses most style-related checks. Note that in order for code to be accepted into the project it will need to pass all of these tests. (if `make preflight` passes, you can be pretty certain your code is acceptable).
 
 ## Python Guidelines
+
+### Base Guidelines
 - Follow all rules in [Pep-8](https://www.python.org/dev/peps/pep-0008/), Python's official style guide. This includes things such as capitalization and naming conventions.
 - In general, follow the [Google Python Style Guide](http://google.github.io/styleguide/pyguide.html) when possible (minus the exceptions listed below).
 
-Some Exceptions, Clarifications, and Additions:
+### Some Exceptions, Clarifications, and Additions:
 - Line lengths should be 79, as per PEP-8.
 - Use spaces, not tabs, and 4 spaces per indentation level.
 - Avoid wildcard imports (from foo import *) because it makes it unclear which names are present and where names came from.
@@ -50,6 +52,19 @@ Some Exceptions, Clarifications, and Additions:
   my_val = (first_value + second_value + third_value + fourth_value
             + fifth_value + sixth_value + seventh_value + eighth_value)
 
+  ```
+- Ballistica's auto-formatting is set up so trailing commas can be used to hint at code layout. Use your best judgement on what is more readable for your particular set of data, function call, etc.
+  ```python
+  # Running 'make format' will give the following results with and without a trailing comma:
+
+  mylist = ['first', 'second', 'third', 'forth']
+
+  mylist = [
+      'first',
+      'second',
+      'third',
+      'forth',
+  ]
   ```
 
 ## C++ Guidelines
