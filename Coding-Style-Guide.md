@@ -39,6 +39,7 @@ The root project Makefile contains several targets used to check code. You can r
 - Whenever possible, avoid the use of backslash \ for line continuation. In many cases parentheses can be used instead, which will allow automatic formatting to work much better.
   ```python
   # Don't do this:
+  # (running 'make format' will ignore these lines)
 
   from typing import Any, Optional, Dict, Union, Iterable, ClassVar, \
        List, Set, Mapping, Tuple
@@ -47,6 +48,7 @@ The root project Makefile contains several targets used to check code. You can r
        + fifth_value + sixth_value + seventh_value + eighth_value
 
   # Do this:
+  # (running 'make format' will keep these lines nice and pretty for you)
   
   from typing import (Any, Optional, Dict, Union, Iterable, ClassVar,
                       List, Set, Mapping, Tuple)
