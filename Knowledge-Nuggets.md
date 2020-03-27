@@ -28,7 +28,7 @@ Be sure to remove the reveal_type() line when you are done with it, otherwise th
 
 ## Debug-Only Python Code
 
-With the Ballistica project it is now easy to switch between debug and release builds of the game. (`make prefab-debug` vs `make prefab-release`). Debug builds perform much more error checking than release builds; this makes them very useful during development, but it also means they can be significantly slower and less efficient than release builds.
+With the Ballistica project it is now easy to switch between debug and release builds of the game. (`make prefab-debug` vs `make prefab-release`). Debug builds perform much more error checking than release builds; this makes them very useful during development, with the tradeoff that they can be significantly slower and less efficient than release builds.
 
 You can take advantage of having two build types by adding extra safety checks that run only in debug builds. There are a few ways to do this.
 
