@@ -36,7 +36,7 @@ The first is the Python's 'assert' statement. These will be evaluated in debug b
 
 ```python
 my_thingie = make_a_thingie()
-assert my_thingie is not None. # <-- Throws an AssertionError if this statement does not evaluate to True.
+assert my_thingie is not None. # <-- Throws an AssertionError if not True.
 ```
 
 As a nice side-effect, these statements are also quite useful for [Mypy](https://mypy-lang.org) type-checking.
@@ -46,6 +46,16 @@ reveal_type(val)  # <-- Mypy will tell us val is 'Any' here because eval() can r
 assert isinstance(val, int). # <-- We expect val to be an int; let's make sure that's the case.
 reveal_type(val). # <-- Because of the assert above, Mypy will tell us val is an int here.
 ```
+
+Another way to generate debug-only code is with Python's special \_\_debug\_\_ variable.
+Code such as this will run in debug builds of the game but will be completely stripped out of release builds, again making it 'free'.
+```python
+if __debug__:
+    for node in all_my_nodes:
+        do_some_expensive_sanity_checks(node)
+```
+
+With any code such as this, it is extremely important that no actual logic be affected as a side-effect of these expressions since they will not be run at all in release builds.
 
 👍0
 
@@ -82,7 +92,7 @@ Traditionally, Python either recreates a .pyc file or ignores it whenever the ti
 
 Ballistica now avoids these inefficiencies by creating optimized 'unchecked hash' .pyc files as part of its build process. 'Release' builds of the game will look for .opt-1.pyc files for any loaded module, and if one is found, it will *always* be used, even if the corresponding .py file is subsequently changed. This means these .opt-1.pyc files must be explicitly updated instead of relying on Python to do so.
 
-You don't need to worry about this if you are using Ballistica Makefile targets such as `make prefab-release`; .opt-1.pyc files will be automatically regenerated as part of these builds. But if you are hacking on scripts directly in an installed copy of the game, be aware that you will need to blow away the script's existing .opt-1.pyc file or your edits will never be seen by the game. (though you should only need to do this once; the .opt-1.pyc file recreated by the game should be timestamp based)
+You don't need to worry about this if you are using Ballistica Makefile targets such as `make prefab-release`; .opt-1.pyc files will be automatically regenerated as part of these builds. But if you are hacking on scripts directly in an installed copy of the game, be aware that you will need to blow away the script's existing .opt-1.pyc file or your edits will never be seen by the game. (though you should only need to do this once; the new .opt-1.pyc file recreated by the game should be timestamp based)
 
 Note that this only applies to the release build of the game. Debug builds still use plain old timestamp-based .pyc files and so this does not apply to them.
 
