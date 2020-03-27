@@ -9,8 +9,6 @@
 
 ### Tech Docs
 
-[Changelog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md)
-
 [[Python Overview]]
 
 [Python API](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md)
@@ -20,5 +18,7 @@
 [[Dependency System]]
 
 [[Knowledge Nuggets]]
+
+[Changelog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md)
 
 [[Meta Tags]]
