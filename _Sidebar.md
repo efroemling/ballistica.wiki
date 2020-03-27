@@ -11,7 +11,7 @@
 
 [Changelog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md)
 
-[[Coding Conventions]]
+[[Coding Style Guide]]
 
 [[Dependency System]]
 
