@@ -26,7 +26,8 @@ Some Exceptions, Clarifications, and Additions:
   import bastd.ui.config as uiconfig
   checkbox = uiconfig.ConfigCheckBox()
 
-  # Feels cleanest to me as long as the class name itself is sufficiently descriptive:
+  # Feels cleanest as long as the class name itself
+  # is sufficiently descriptive:
   from bastd.ui.config import ConfigCheckBox
   checkbox = ConfigCheckBox()
   ```
