@@ -2,7 +2,7 @@ This page contains snippets of useful knowledge and tips related to Ballistica d
 Feel free to add your own here or upvote existing ones by incrementing the 👍 count next to them (just once per tip please). I will use upvote counts to help organize the tips by usefulness.
 
 ## Mypy: Getting a Variable's Type
-When using [Mypy](https://mypy-lang.org) to perform static type-checking on Python code, one of the most basic and important things to be able to do is determine what type Mypy understands a variable to be.
+When using [Mypy](https://mypy-lang.org) to perform static type-checking on Python code, one of the most basic and important things to be able to do is determine the static type of a variable as Mypy sees it.
 
 Say we have the following code:
 ```python
