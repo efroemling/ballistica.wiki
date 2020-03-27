@@ -39,7 +39,7 @@ my_thingie = make_a_thingie()
 assert my_thingie is not None. # <-- Throws an AssertionError if not True.
 ```
 
-As a nice side-effect, these statements are also quite useful for [Mypy](https://mypy-lang.org) type-checking.
+As a nice side-effect, assert statements are also quite useful for [Mypy](https://mypy-lang.org) type-checking.
 ```python
 # Dynamically evaluate a string to create an object (in this case an int).
 val = eval('123')
