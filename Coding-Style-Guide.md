@@ -14,7 +14,7 @@ Some Exceptions, Clarifications, and Additions:
 - Avoid wildcard imports (from foo import *) because it makes it unclear which names are present and where names came from.
 - Section 2.2 of Google's style guide states to never import classes or functions directly, but this is allowed in Ballistica, as I feel it is often the cleanest looking option.
   ```python
-  # Too verbose:
+  # Too wordy:
   import bastd.ui.config
   checkbox = bastd.ui.config.ConfigCheckBox()
 
@@ -22,7 +22,7 @@ Some Exceptions, Clarifications, and Additions:
   from bastd.ui import config
   checkbox = config.ConfigCheckBox()
 
-  # More descriptive but adds extra names:
+  # More descriptive but adds extra names to wrangle:
   import bastd.ui.config as uiconfig
   checkbox = uiconfig.ConfigCheckBox()
 
@@ -30,7 +30,7 @@ Some Exceptions, Clarifications, and Additions:
   from bastd.ui.config import ConfigCheckBox
   checkbox = ConfigCheckBox()
   ```
-- I feel that `from bastd.ui.config import ConfigCheckBox` is cleaner than `from bastd.ui.config` or `from bastd.ui import config`
+- In line with the previous note, try to keep public class names significantly descriptive on their own without relying on the package hierarchy to clarify their meaning, even if this results in a bit of redundancy. For instance, the class name 'bastd.ui.appinvite.AppInviteWindow' is preferable to 'bastd.ui.appinvite.Window'. This way the class can be imported directly without resulting in ambiguity.
 
 ## C++ Guidelines
 (will fill this out when c++ code starts to appear in this project)
