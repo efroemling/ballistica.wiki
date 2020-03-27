@@ -4,4 +4,14 @@ One principle in the Ballistica project as compared to the original BombSquad co
 ## Lint Checks
 The root project Makefile contains several targets used to check code. You can run `make check` to run them all, or run `make help` and look under the 'Checking' section for individual ones, which can be more efficient. For instance, `make pylint` will run only PyLint checks, which encompasses most style-related checks. Note that in order for code to be accepted into the project it will need to pass all of these tests. (if `make preflight` passes, you can be pretty certain your code is acceptable).
 
-## Python Style
+## Python Guidelines
+- Follow all rules in [Pep-8](https://www.python.org/dev/peps/pep-0008/), Python's official style guide. This includes things such as capitalization and naming conventions.
+- In general, follow the [Google Python Style Guide](http://google.github.io/styleguide/pyguide.html) when possible.
+
+Some Exceptions and Clarifications:
+- Line lengths should be 79, as per PEP-8.
+- Use spaces, not tabs, and 4 spaces per indentation level.
+- Section 2.2 of Google's style guide states to never import classes or functions directly, but this is allowed in Ballistica. 
+
+## C++ Guidelines
+(will fill this out when c++ code starts to appear in this project)
