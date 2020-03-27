@@ -44,13 +44,14 @@ As a nice side-effect, these statements are also quite useful for [Mypy](https:/
 # Dynamically evaluate a string to create an object (in this case an int).
 val = eval('123')
 
-# Mypy will tell us val is 'Any' here because eval() can return anything.
+# If we run 'make mypy' from the project root, Mypy will tell
+# us that val is 'Any' here because eval() can return anything.
 reveal_type(val)  
 
 # We expect val to be an int; let's make sure that's the case.
 assert isinstance(val, int). 
 
-# Because of the above assert statement, Mypy knows val is an int here.
+# Because of the above assert statement, Mypy will know val is an int here.
 reveal_type(val). 
 ```
 
