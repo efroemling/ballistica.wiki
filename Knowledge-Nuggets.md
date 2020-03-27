@@ -41,10 +41,17 @@ assert my_thingie is not None. # <-- Throws an AssertionError if not True.
 
 As a nice side-effect, these statements are also quite useful for [Mypy](https://mypy-lang.org) type-checking.
 ```python
-val = eval('123')  # <-- Dynamically evaluate a string to create an object (in this case an int).
-reveal_type(val)  # <-- Mypy will tell us val is 'Any' here because eval() can return anything.
-assert isinstance(val, int). # <-- We expect val to be an int; let's make sure that's the case.
-reveal_type(val). # <-- Because of the assert above, Mypy will tell us val is an int here.
+# Dynamically evaluate a string to create an object (in this case an int).
+val = eval('123')
+
+# Mypy will tell us val is 'Any' here because eval() can return anything.
+reveal_type(val)  
+
+# We expect val to be an int; let's make sure that's the case.
+assert isinstance(val, int). 
+
+# Because of the above assert statement, Mypy will tell us val is an int here.
+reveal_type(val). 
 ```
 
 Another way to generate debug-only code is with Python's special \_\_debug\_\_ variable.
