@@ -38,7 +38,7 @@ The root project Makefile contains several targets used to check code. You can r
 - Section 3.10 of Google's style guide says to use the `format` method or `%` operator for formatting strings. Since Ballistica is using a very new version of Python, [f-strings](https://www.python.org/dev/peps/pep-0498/#how-to-denote-f-strings) are available and preferred, as they are generally more efficient and more readable. 
 - Whenever possible, avoid the use of backslash \ for line continuation. In many cases parentheses can be used instead, which will allow automatic formatting to work much better.
   ```python
-  # Don't do this:
+  # Don't do this.
   # (running 'make format' will ignore these lines)
 
   from typing import Any, Optional, Dict, Union, Iterable, ClassVar, \
@@ -47,7 +47,7 @@ The root project Makefile contains several targets used to check code. You can r
   my_val = first_value + second_value + third_value + fourth_value \
        + fifth_value + sixth_value + seventh_value + eighth_value
 
-  # Do this:
+  # Do this.
   # (running 'make format' will keep these lines nice and pretty for you)
   
   from typing import (Any, Optional, Dict, Union, Iterable, ClassVar,
