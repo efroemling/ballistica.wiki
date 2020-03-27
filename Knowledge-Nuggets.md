@@ -51,8 +51,8 @@ reveal_type(val)
 # We expect val to be an int; let's make sure that's the case.
 assert isinstance(val, int). 
 
-# Because of the above assert statement, Mypy knows val must be an
-# int at this point, so it will tell us type is 'builtins.int' here.
+# Because of the above assert statement, Mypy knows val must be an int
+# at this point, so 'make mypy' will show 'builtins.int' here.
 reveal_type(val). 
 ```
 
