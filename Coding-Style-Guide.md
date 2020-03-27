@@ -22,7 +22,7 @@ Some Exceptions, Clarifications, and Additions:
   from bastd.ui import config
   checkbox = config.ConfigCheckBox()
 
-  # More descriptive but adds extra names to wrangle:
+  # More descriptive but adds extra names to keep track of:
   import bastd.ui.config as uiconfig
   checkbox = uiconfig.ConfigCheckBox()
 
