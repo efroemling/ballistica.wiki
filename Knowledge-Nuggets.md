@@ -13,7 +13,7 @@ How do we know what type Mypy thinks 'value' is? We can guess this ourself by lo
 value = some_mysterious_function()
 reveal_type(value)
 ```
-Now we can run `make mypy` from the project root, and we should see output such as this:
+Now we can run `make mypy` in a terminal from the project root, and we should see output such as this:
 ```
 Running Mypy (incremental)...
 path/to/this/python_script.py:45: note: Revealed type is 'builtins.int'
