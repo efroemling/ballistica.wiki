@@ -50,7 +50,7 @@ reveal_type(val)
 # We expect val to be an int; let's make sure that's the case.
 assert isinstance(val, int). 
 
-# Because of the above assert statement, Mypy will tell us val is an int here.
+# Because of the above assert statement, Mypy knows val is an int here.
 reveal_type(val). 
 ```
 
