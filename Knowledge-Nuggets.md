@@ -51,7 +51,7 @@ The same functionality should be possible with other shells such as bash, but I 
 
 ## Python Cache Files and Release Builds
 
-**TLDR: In some specific cases you may need to blow away .pyc files so .py edits take effect.**
+**TLDR: In some specific cases you may need to blow away .opt-1.pyc files so .py edits take effect.**
 
 When Python imports a module, it attempts to first create an intermediate 'compiled' .pyc file from the raw .py script file. This compiled version can then be reused to import the module more efficiently the next time it is used. In old 2.x versions of Python these .pyc files were created alongside the .py files, and in modern 3.x versions they are placed in a \_\_pycache\_\_ directory alongside the .py files.
 
