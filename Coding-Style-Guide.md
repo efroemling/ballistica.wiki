@@ -13,7 +13,7 @@ The root project Makefile contains several targets used to check code. You can r
 ### Some Exceptions, Clarifications, and Additions:
 - Line lengths should be 79, as per PEP-8.
 - Use spaces, not tabs, and 4 spaces per indentation level.
-- Avoid wildcard imports (from foo import *) because it makes it unclear which names are present and where names came from.
+- Avoid wildcard imports (`from foo import *`) because it makes it unclear which names are present and where names came from.
 - [Section 2.2](http://google.github.io/styleguide/pyguide.html#22-imports) of Google's style guide states to never import classes or functions directly, but this is allowed in Ballistica, as I feel it is often the cleanest looking option considering the game's package hierarchies.
   ```python
   # Too wordy:
