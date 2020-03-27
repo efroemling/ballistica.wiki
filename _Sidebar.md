@@ -11,6 +11,8 @@
 
 [Changelog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md)
 
+[[Coding Conventions]]
+
 [[Dependency System]]
 
 [Python API](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md)
