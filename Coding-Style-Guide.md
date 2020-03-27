@@ -8,10 +8,29 @@ The root project Makefile contains several targets used to check code. You can r
 - Follow all rules in [Pep-8](https://www.python.org/dev/peps/pep-0008/), Python's official style guide. This includes things such as capitalization and naming conventions.
 - In general, follow the [Google Python Style Guide](http://google.github.io/styleguide/pyguide.html) when possible (minus the exceptions listed below).
 
-Some Exceptions and Clarifications:
+Some Exceptions, Clarifications, and Additions:
 - Line lengths should be 79, as per PEP-8.
 - Use spaces, not tabs, and 4 spaces per indentation level.
-- Section 2.2 of Google's style guide states to never import classes or functions directly, but this is allowed in Ballistica. 
+- Avoid wildcard imports (from foo import *) because it makes it unclear which names are present and where names came from.
+- Section 2.2 of Google's style guide states to never import classes or functions directly, but this is allowed in Ballistica, as I feel it is often the cleanest looking option.
+  ```python
+  # Too verbose:
+  import bastd.ui.config
+  checkbox = bastd.ui.config.ConfigCheckBox()
+
+  # Less wordy, but 'config' is not very descriptive by itself:
+  from bastd.ui import config
+  checkbox = config.ConfigCheckBox()
+
+  # More descriptive but adds extra names:
+  import bastd.ui.config as uiconfig
+  checkbox = uiconfig.ConfigCheckBox()
+
+  # Feels cleanest to me as long as the class name itself is sufficiently descriptive:
+  from bastd.ui.config import ConfigCheckBox
+  checkbox = ConfigCheckBox()
+  ```
+- I feel that `from bastd.ui.config import ConfigCheckBox` is cleaner than `from bastd.ui.config` or `from bastd.ui import config`
 
 ## C++ Guidelines
 (will fill this out when c++ code starts to appear in this project)
