@@ -60,7 +60,7 @@ The root project Makefile contains several targets used to check code. You can r
 - Ballistica's auto-formatting is set up so trailing commas can be used to hint at code layout. Use your best judgement on what is more readable for your particular set of data, function call, etc.
   ```python
   # Running 'make format' will give the following results
-  # with and without a trailing comma:
+  # without an with a trailing comma, respectively:
 
   mylist = ['first', 'second', 'third', 'fourth']
 
