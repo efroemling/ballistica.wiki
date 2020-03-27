@@ -1,6 +1,14 @@
 This page contains snippets of useful knowledge and tips related to Ballistica development.
 Feel free to add your own here or upvote existing ones by incrementing the 👍 count next to them (just once per tip please). I will use upvote counts to help organize the tips by usefulness.
 
+Index:
+- [Mypy: Getting a Variable's Type](#mypy-getting-a-variables-type)
+- [Debug-Only Python Code](#debug-only-python-code)
+- [Makefile Autocompletion](#makefile-autocompletion)
+- [Python Cache Files and Release Builds](#python-cache-files-and-release-builds)
+
+***
+
 ## Mypy: Getting a Variable's Type
 When using [Mypy](https://mypy-lang.org) to perform static type-checking on Python code, one of the most basic and important things to be able to do is determine the static type of a variable as Mypy sees it.
 
@@ -39,7 +47,7 @@ my_thingie = make_a_thingie()
 assert my_thingie is not None. # <-- Throws an AssertionError if not True.
 ```
 
-As a nice side-effect, assert statements are also quite useful for [Mypy](https://mypy-lang.org) type-checking.
+As a nice side-effect, assert statements are also quite useful for [Mypy](https://mypy-lang.org) type-checking. (see [Mypy: Getting a Variable's Type](#mypy-getting-a-variables-type))
 ```python
 # Dynamically evaluate a string to create an object (in this case an int).
 val = eval('123')
@@ -97,9 +105,9 @@ The same functionality should be possible with other shells such as bash, but I 
 
 When Python imports a module, it attempts to first create an intermediate 'compiled' .pyc file from the raw .py script file. This compiled version can then be reused to import the module more efficiently the next time it is used. In old 2.x versions of Python these .pyc files were created alongside the .py files, and in modern 3.x versions they are placed in a \_\_pycache\_\_ directory alongside the .py files.
 
-Traditionally, Python either recreates a .pyc file or ignores it whenever the timestamp on the corresponding .py file differs from it. This generally does the right thing as long as Python has write access to the .pyc file, but in cases such as game distributions this is not always the case and can lead to inefficiencies if these timestamps differ in any way after the install, leading to inefficiencies and repeated failed attempts to recreate .pyc files. See [PEP 552](https://www.python.org/dev/peps/pep-0552/) for more details.
+Traditionally, Python either recreates a .pyc file or ignores it whenever the timestamp on the corresponding .py file differs from it. This generally does the right thing as long as Python has write access to the .pyc file, keeping the .pyc up to date whenever the .py changes. However, in cases such as game distributions, Python might not have write access to the .pyc files, and bundled .pyc files may have timestamps that differ from their .py files as a result of the install process. This can lead to inefficiencies as Python repeatedly tries (and fails) to recreate these .pyc files. See [PEP 552](https://www.python.org/dev/peps/pep-0552/) for more details.
 
-Ballistica now avoids these inefficiencies by creating optimized 'unchecked hash' .pyc files as part of its build process. 'Release' builds of the game will look for .opt-1.pyc files for any loaded module, and if one is found, it will *always* be used, even if the corresponding .py file is subsequently changed. This means these .opt-1.pyc files must be explicitly updated instead of relying on Python to do so.
+Ballistica now resolves this problem by creating optimized 'unchecked hash' .pyc files as part of its build process. 'Release' builds of the game will look for .opt-1.pyc files for any loaded module, and if one is found, it will *always* be used, even if the corresponding .py file is subsequently changed. This means these .opt-1.pyc files must be explicitly updated instead of relying on Python to do so.
 
 You don't need to worry about this if you are using Ballistica Makefile targets such as `make prefab-release`; .opt-1.pyc files will be automatically regenerated as part of these builds. But if you are hacking on scripts directly in an installed copy of the game, be aware that you will need to blow away the script's existing .opt-1.pyc file or your edits will never be seen by the game. (though you should only need to do this once; the new .opt-1.pyc file recreated by the game should be timestamp based)
 
