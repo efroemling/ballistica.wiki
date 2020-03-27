@@ -6,7 +6,7 @@ The root project Makefile contains several targets used to check code. You can r
 
 ## Python Guidelines
 - Follow all rules in [Pep-8](https://www.python.org/dev/peps/pep-0008/), Python's official style guide. This includes things such as capitalization and naming conventions.
-- In general, follow the [Google Python Style Guide](http://google.github.io/styleguide/pyguide.html) when possible.
+- In general, follow the [Google Python Style Guide](http://google.github.io/styleguide/pyguide.html) when possible (minus the exceptions listed below).
 
 Some Exceptions and Clarifications:
 - Line lengths should be 79, as per PEP-8.
