@@ -2,7 +2,7 @@
 
 In pre-1.5 BombSquad, the engine would locate available games by importing every module present in the game script directories and searching for functions in each such as bsGetAPIVersion() and bsGetGames(). While this worked, it was a bit wasteful and could lead to problems when trying to import out-of-date modules.
 
-In Ballistica, a comment-based tag system is used instead to inform the engine what a Python module provides without requiring it to actually be imported. This means modules will only be imported if and when they are needed. This should help launch times and memory usage and generally make errors easier to isolate.
+In Ballistica, a comment-based tag system is used instead to inform the engine what a Python module contains without requiring it to actually be imported. This means modules will only be imported if and when they are needed. This should help launch times and memory usage and generally make errors easier to isolate.
 
 This difference, however, is an important consideration when modding. You can no longer rely on your module always being imported when the game launches. If you have a mod that depends on this sort of functionality, we can discuss adding additional ba_meta hooks to allow your code to be called at relevant times and places in the game.
 
