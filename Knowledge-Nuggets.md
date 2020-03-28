@@ -110,7 +110,7 @@ class Thingie:
 ```
 If we run this code, it will fail, saying 'Thingie' is not defined on the line where we create my_thingie. Which is true because it won't exist until Python executes the code 2 lines down.
 
-Python type annotations work around this by allowing [forward declarations](https://www.python.org/dev/peps/pep-0484/#id28) using strings:
+[Python type annotations](https://www.python.org/dev/peps/pep-0484/) work around this by allowing [forward declarations](https://www.python.org/dev/peps/pep-0484/#id28) using strings:
 ```python
 from typing import Optional
 
@@ -119,7 +119,7 @@ my_thingie: "Optional[Thingie]" = None
 class Thingie:
     pass
 ```
-This code will work, but it makes the annotations look a little ugly. Luckily, because we're using new versions of Python, we can make this cleaner by using [Postponed Evaluation of Annotations](https://www.python.org/dev/peps/pep-0563/). This essentially makes **all** annotations strings under-the-hood, so we can write more natural looking code but still forward-declare things. This also makes things more efficient since Python doesn't have to evaluate complex annotation code such as `List[Dict[str, Optional[Thingie]]` at runtime; it simply sees that whole thing as a string. This behavior will be default in a future version of Python, but for now we have to use a [\_\_future\_\_ import](https://docs.python.org/3/library/__future__.html) to get it.
+This code will work, but it makes the annotations look a little ugly. Luckily, because we're using new versions of Python, we can make this cleaner by using [Postponed Evaluation of Annotations](https://www.python.org/dev/peps/pep-0563/). This essentially turns **all** annotations into strings under-the-hood, so we can write more natural looking code but still forward-declare things. This also makes things more efficient since Python doesn't have to evaluate complex annotation code such as `List[Dict[str, Optional[Thingie]]` at runtime; it simply sees that whole thing as a string. This behavior will be default in a future version of Python, but for now we have to use a [\_\_future\_\_ import](https://docs.python.org/3/library/__future__.html) to get it.
 
 So now our code looks like:
 ```python
