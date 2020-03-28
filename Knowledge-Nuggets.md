@@ -152,7 +152,7 @@ my_thingie: Optional[Thingie] = None
 class Thingie:
     pass
 ```
-So that's it. We've wound up with a few lines of boilerplate code, but it gives us a good type-checking setup. This lets us isolate imports and other code that is only used for type-checking, keeps forward-declarations clean and readable, and minimizes the impact of type-checking on runtime performance.
+So now everyone is happy; we're not importing things we don't use at runtime, but the type-checker still gets everything it needs. We've wound up with a few lines of boilerplate code, but it gives us a good type-checking setup. This lets us isolate imports and other code that is only used for type-checking, keeps forward-declarations clean and readable, and minimizes the impact of type-checking on runtime performance.
 
 👍0
 
