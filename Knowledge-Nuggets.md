@@ -4,6 +4,7 @@ Feel free to add your own here or upvote existing ones by incrementing the 👍 
 Index:
 - [Mypy: Getting a Variable's Type](#mypy-getting-a-variables-type)
 - [Debug-Only Python Code](#debug-only-python-code)
+- [Python Module Boilerplate](#python-module-boilerplate)
 - [Makefile Autocompletion](#makefile-autocompletion)
 - [Python Cache Files and Release Builds](#python-cache-files-and-release-builds)
 
@@ -75,6 +76,49 @@ if __debug__:
 With any code such as this, it is extremely important that no actual logic be affected as a side-effect of these expressions since they will not be run at all in release builds.
 
 👍0
+
+## Python Module Boilerplate
+You may notice certain things at the top of most Ballistica Python modules; namely this code:
+```python
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import xxx
+```
+The following is an explanation of why that code exists.
+
+Ballistica uses [Mypy](https://mypy-lang.org) for static typing. Static typing lets us catch a large number of issues in our code without having to run it. But for this to work, we need to add [type annotations](https://www.python.org/dev/peps/pep-0484/) to our functions and variables.
+```python
+# So instead of this:
+def get_next_number(input):
+    return input + 1
+
+# We need this:
+def get_next_number(input: int) -> int:
+    return input + 1
+```
+Pretty simple so far. However, sometimes we can't annotate things because the names we want to use don't exist yet. Consider the following:
+```python
+my_thingie: Optional[Thingie] = None
+
+class Thingie:
+    pass
+```
+If we run this code, it will fail, saying 'Thingie' is not defined at the first line.
+
+Python type annotations [work around](https://www.python.org/dev/peps/pep-0484/#id28) this by allowing 'forward declarations' using strings:
+```python
+my_thingie: "Optional[Thingie]" = None
+
+class Thingie:
+    pass
+```
+This works but it is a little bit ugly. Luckily, because we're using new versions of Python, we can make this cleaner by using [Postponed Evaluation of Annotations](https://www.python.org/dev/peps/pep-0563/)
+
+👍0
+
 
 ## Makefile Autocompletion
 Ballistica's main Makefile is set up to list info about its available targets when you simply type `make` or `make help`.
