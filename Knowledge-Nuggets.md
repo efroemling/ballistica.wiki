@@ -99,24 +99,55 @@ def get_next_number(input):
 def get_next_number(input: int) -> int:
     return input + 1
 ```
-Pretty simple so far. However, sometimes we can't annotate things because the names we want to use don't exist yet. Consider the following:
+Pretty simple so far. However, sometimes we can't annotate things because the names we want to use don't exist yet. Consider the following where we want to create a 'my_thingie' variable that can either point to None or a Thingie instance:
 ```python
+from typing import Optional
+
 my_thingie: Optional[Thingie] = None
 
 class Thingie:
     pass
 ```
-If we run this code, it will fail, saying 'Thingie' is not defined at the first line.
+If we run this code, it will fail, saying 'Thingie' is not defined on the line where we create my_thingie. Which is true because it won't exist until Python executes the code 2 lines down.
 
-Python type annotations [work around](https://www.python.org/dev/peps/pep-0484/#id28) this by allowing 'forward declarations' using strings:
+Python type annotations work around this by allowing [forward declarations](https://www.python.org/dev/peps/pep-0484/#id28) using strings:
 ```python
+from typing import Optional
+
 my_thingie: "Optional[Thingie]" = None
 
 class Thingie:
     pass
 ```
-This works but it is a little bit ugly. Luckily, because we're using new versions of Python, we can make this cleaner by using [Postponed Evaluation of Annotations](https://www.python.org/dev/peps/pep-0563/)
+This code will work but is a little bit ugly. Luckily, because we're using new versions of Python, we can make this cleaner by using [Postponed Evaluation of Annotations](https://www.python.org/dev/peps/pep-0563/). This essentially makes **all** annotations strings under-the-hood, so we can write more natural looking code but still forward-declare things. This also makes things more efficient since Python doesn't have to evaluate complex annotation code such as `List[Dict[str, Optional[Thingie]]` at runtime; it simply sees that as a string. This behavior will be default in a future version of Python, but for now we have to use a [\_\_future\_\_ import](https://docs.python.org/3/library/__future__.html) to get it.
 
+So now our code looks like:
+```python
+from __future__ import annotations
+
+from typing import Optional
+
+my_thingie: Optional[Thingie] = None
+
+class Thingie:
+    pass
+```
+This code runs and isn't too ugly (aside from the \_\_future\_\_ bit which we will eventually be able to get rid of). But there is one final issue. If we run lint-checks on this code, we will be told that 'Optional' is unused here. Which is technically true because my_thingie's annotation is really just a string; no actual code is using Optional. However it **is** being used by the type-checker; if we remove that line and run Mypy it will fail because Optional is not defined. So what do we do here?
+
+The answer is to define such things **only** for the type checker. We can do that using a special TYPE_CHECKING bool in the typing module. So the final form of our code is this:
+```python
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+   from typing import Optional
+
+my_thingie: Optional[Thingie] = None
+
+class Thingie:
+    pass
+```
 👍0
 
 
