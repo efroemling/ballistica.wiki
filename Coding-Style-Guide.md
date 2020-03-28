@@ -10,7 +10,7 @@ The root project Makefile contains several targets used to check code. You can r
 
 ### Base Guidelines
 - Follow all rules in [Pep-8](https://www.python.org/dev/peps/pep-0008/), Python's official style guide. This covers many areas such as capitalization, spacing, and naming conventions.
-- In addition, follow the [Google Python Style Guide](http://google.github.io/styleguide/pyguide.html) when possible (minus the exceptions listed below).
+- In addition, follow the [Google Python Style Guide](http://google.github.io/styleguide/pyguide.html) when possible (minus the exceptions listed below). This includes many smart coding practices which help keep things readable and maintainable by others.
 
 ### Some Exceptions, Clarifications, and Additions:
 - Note that our auto-formatting will handle a large amount of PEP-8 compliance. Run 'make format' in a terminal in the root of the project to auto-format everything. This will take a little longer the first time you run it but should be very fast afterwards. Depending on your editor, you may need to reload any files you are editing.
