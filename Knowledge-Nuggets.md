@@ -112,7 +112,7 @@ my_thingie: Optional[Thingie] = None
 class Thingie:
     pass
 ```
-If we run this code, it will fail, saying 'Thingie' is not defined on the line where we create my_thingie. Which is true because it won't exist until Python executes the code 2 lines down.
+If we run this code, it will fail, saying 'Thingie' is not defined on the line where we create my_thingie. Which is true because it won't exist until Python executes the code 2 lines down. (Yes, in this case we could just move the class definition above the variable definition, but that is not always possible)
 
 [Python type annotations](https://www.python.org/dev/peps/pep-0484/) work around this by allowing [forward declarations](https://www.python.org/dev/peps/pep-0484/#id28) using strings:
 ```python
