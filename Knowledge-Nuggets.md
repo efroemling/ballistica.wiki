@@ -112,7 +112,7 @@ my_thingie: Optional[Thingie] = None
 class Thingie:
     pass
 ```
-If we run this code, it will fail, saying 'Thingie' is not defined on the line where we create my_thingie. Which is true because it won't exist until Python executes the code 2 lines down. And yes, in this case we could simply move the class definition above the variable definition, but ignore that for the sake of this exercise.
+If we run this code, it will fail, saying 'Thingie' is not defined on the line where we create my_thingie. This is true; it won't exist until Python executes the code 2 lines down. And yes, in this case we could simply move the class definition above the variable definition, but ignore that for the sake of this exercise.
 
 [Python type annotations](https://www.python.org/dev/peps/pep-0484/) work around problems like this by allowing [forward declarations](https://www.python.org/dev/peps/pep-0484/#id28) using strings:
 ```python
@@ -136,7 +136,7 @@ my_thingie: Optional[Thingie] = None
 class Thingie:
     pass
 ```
-This code runs and isn't too ugly (aside from the \_\_future\_\_ bit which we will eventually be able to get rid of). But there is one final issue. Running `make check` on this code will give us an error, with Pylint telling us that 'Optional' is unused here. Which is technically true because my_thingie's annotation is really just a string now; no actual runtime code is using Optional. However it **is** being used by the type-checker; if we remove that line and run `make check` again, then Mypy type checking will fail because Optional is not defined. So how do we make everyone happy here?
+This code runs and isn't too ugly (aside from the \_\_future\_\_ bit which we will eventually be able to get rid of). But there is one final issue. Running `make check` on this code will give us an error, with Pylint telling us that 'Optional' is unused here. This is technically true because my_thingie's annotation is really just a string now; no actual runtime code is using Optional. However it **is** being used by the type-checker; if we remove that line and run `make check` again, then Mypy type checking will fail because Optional is not defined. So how do we make everyone happy here?
 
 The answer is to define such things **only** for the type checker. We can do that using a special TYPE_CHECKING bool in the typing module. So the final form of our code is this:
 ```python
