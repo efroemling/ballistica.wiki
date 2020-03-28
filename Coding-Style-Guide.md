@@ -9,11 +9,12 @@ The root project Makefile contains several targets used to check code. You can r
 ## Python Guidelines
 
 ### Base Guidelines
-- Follow all rules in [Pep-8](https://www.python.org/dev/peps/pep-0008/), Python's official style guide. This includes things such as capitalization and naming conventions.
-- In general, follow the [Google Python Style Guide](http://google.github.io/styleguide/pyguide.html) when possible (minus the exceptions listed below).
+- Follow all rules in [Pep-8](https://www.python.org/dev/peps/pep-0008/), Python's official style guide. This covers many areas such as capitalization, spacing, and naming conventions.
+- In addition, follow the [Google Python Style Guide](http://google.github.io/styleguide/pyguide.html) when possible (minus the exceptions listed below).
 
 ### Some Exceptions, Clarifications, and Additions:
-- Maximum line lengths should be 79, as per PEP-8. I used to be against the idea of limiting line lengths based on arbitrary technical limitations of long-obsolete equipment, but I've come to see it as more of an agreed-upon standard allowing multiple editors to be set up side by side while ensuring that all code is visible. And I think it subtly encourages some good coding practices such as avoiding excessive nested conditionals since that results in very cramped looking code.
+- Note that our auto-formatting will handle a large amount of PEP-8 compliance. Run 'make format' in a terminal in the root of the project to auto-format everything. This will take a little longer the first time you run it but should be very fast afterwards. Depending on your editor, you may need to reload any files you are editing.
+- Maximum line length is 79, as per PEP-8. I used to be against the idea of limiting line lengths based on arbitrary technical limitations of long-obsolete equipment, but I've come to see it as more of an agreed-upon standard allowing multiple editors to be set up side by side while ensuring that all code is visible. And I think it subtly encourages some good coding practices such as avoiding excessive nested conditionals since that results in very cramped looking code.
 - Use spaces, not tabs, and 4 spaces per indentation level.
 - Avoid wildcard imports (`from foo import *`) because it makes it unclear which names are present and where names came from.
 - [Section 2.2](http://google.github.io/styleguide/pyguide.html#22-imports) of Google's style guide states to never import classes or functions directly, but this is allowed in Ballistica, as I feel it is often the cleanest looking option for working with the game's package hierarchies.
