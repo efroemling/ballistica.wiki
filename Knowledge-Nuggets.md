@@ -91,7 +91,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     import xxx
 ```
-The following is an explanation of why that code exists.
+The following is an explanation of why that code exists:
 
 Ballistica uses [Mypy](https://mypy-lang.org) for static typing. Static typing lets us catch a large number of issues in our code without having to run it. But for this to work, we need to add [type annotations](https://www.python.org/dev/peps/pep-0484/) to our functions and variables.
 ```python
