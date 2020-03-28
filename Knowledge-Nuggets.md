@@ -4,7 +4,7 @@ Feel free to add your own here or upvote existing ones by incrementing the 👍 
 Index:
 - [Mypy: Getting a Variable's Type](#mypy-getting-a-variables-type)
 - [Debug-Only Python Code](#debug-only-python-code)
-- [Python Module Boilerplate](#python-module-boilerplate)
+- [Python Type-Checking Boilerplate](#python-type-checking-boilerplate)
 - [Makefile Autocompletion](#makefile-autocompletion)
 - [Python Cache Files and Release Builds](#python-cache-files-and-release-builds)
 
@@ -77,7 +77,7 @@ With any code such as this, it is extremely important that no actual logic be af
 
 👍0
 
-## Python Module Boilerplate
+## Python Type-Checking Boilerplate
 You may notice certain things at the top of most Ballistica Python modules; namely this code:
 ```python
 from __future__ import annotations
@@ -119,7 +119,7 @@ my_thingie: "Optional[Thingie]" = None
 class Thingie:
     pass
 ```
-This code will work but is a little bit ugly. Luckily, because we're using new versions of Python, we can make this cleaner by using [Postponed Evaluation of Annotations](https://www.python.org/dev/peps/pep-0563/). This essentially makes **all** annotations strings under-the-hood, so we can write more natural looking code but still forward-declare things. This also makes things more efficient since Python doesn't have to evaluate complex annotation code such as `List[Dict[str, Optional[Thingie]]` at runtime; it simply sees that as a string. This behavior will be default in a future version of Python, but for now we have to use a [\_\_future\_\_ import](https://docs.python.org/3/library/__future__.html) to get it.
+This code will work, but it makes the annotations look a little ugly. Luckily, because we're using new versions of Python, we can make this cleaner by using [Postponed Evaluation of Annotations](https://www.python.org/dev/peps/pep-0563/). This essentially makes **all** annotations strings under-the-hood, so we can write more natural looking code but still forward-declare things. This also makes things more efficient since Python doesn't have to evaluate complex annotation code such as `List[Dict[str, Optional[Thingie]]` at runtime; it simply sees that whole thing as a string. This behavior will be default in a future version of Python, but for now we have to use a [\_\_future\_\_ import](https://docs.python.org/3/library/__future__.html) to get it.
 
 So now our code looks like:
 ```python
@@ -148,6 +148,8 @@ my_thingie: Optional[Thingie] = None
 class Thingie:
     pass
 ```
+So that's it. We've wound up with a few lines of boilerplate code, but it gives us a good type-checking setup. This lets us isolate imports and other code that is only used for type-checking, keeps forward-declarations clean and readable, and minimizes the impact of type-checking on runtime performance.
+
 👍0
 
 
