@@ -114,7 +114,7 @@ class Thingie:
 ```
 If we run this code, it will fail, saying 'Thingie' is not defined on the line where we create my_thingie. Which is true because it won't exist until Python executes the code 2 lines down. And yes, in this case we could simply move the class definition above the variable definition, but ignore that for the sake of this exercise.
 
-[Python type annotations](https://www.python.org/dev/peps/pep-0484/) work around this by allowing [forward declarations](https://www.python.org/dev/peps/pep-0484/#id28) using strings:
+[Python type annotations](https://www.python.org/dev/peps/pep-0484/) work around problems like this by allowing [forward declarations](https://www.python.org/dev/peps/pep-0484/#id28) using strings:
 ```python
 from typing import Optional
 
