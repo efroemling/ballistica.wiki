@@ -1,12 +1,16 @@
 This page contains snippets of useful knowledge and tips related to Ballistica development.
 Feel free to add your own here or upvote existing ones by incrementing the 👍 count next to them (just once per tip please). I will use upvote counts to help organize the tips by usefulness.
 
-Index:
+### Index:
 - [Mypy: Getting a Variable's Type](#mypy-getting-a-variables-type)
 - [Debug-Only Python Code](#debug-only-python-code)
 - [Python Type-Checking Boilerplate](#python-type-checking-boilerplate)
 - [Makefile Autocompletion](#makefile-autocompletion)
 - [Python Cache Files and Release Builds](#python-cache-files-and-release-builds)
+
+### Wish List:
+Is there something you'd like to see here? Add it to this list or increment the 👍 count on an existing one.
+- How do I create my own Spaz type? 👍 0
 
 ***
 
