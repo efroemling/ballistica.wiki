@@ -192,7 +192,7 @@ Ballistica now avoids this problem by creating optimized 'unchecked hash' .pyc f
 
 You don't need to worry about this if you are using Ballistica Makefile targets such as `make prefab-release`; .opt-1.pyc files will be automatically regenerated as part of these builds. But if you are hacking on scripts directly in an installed copy of the game, be aware that you will need to blow away the script's existing .opt-1.pyc file or your edits will never be seen by the game. (though you should only need to do this once; any new .opt-1.pyc files written by the game should be timestamp based)
 
-Note that this only applies to the release build of the game. Debug builds still use plain old timestamp-based .pyc files and so this does not apply to them.
+Note that this only applies to the release build of the game. Debug builds still use plain old timestamp-based .pyc files and will continue to exhibit the classic behavior.
 
 👍0
 
