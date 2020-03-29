@@ -6,7 +6,9 @@ Although Ballistica is technically an engine, it is unique in its scope compared
 
 ## Controls
 - Should be playable with a single analog stick and 4 buttons in the standard diamond shape. Note that other controls such shoulder buttons and triggers may be given unique functions, but those functions should either be alternately available via the 4 base buttons, or else used for functions not necessary for gameplay (such as taunts). An example of this is running: triggers and shoulder buttons can be useful for this purpose, but players lacking those buttons can fall back to holding any button to run. The 'BombSquad Remote' app available for android and iOS provides a convenient way to test against this minimum control set.
-- Support for non-analog d-pads is considered nice-to-have, but game design should not limited by this, as d-pad-only controllers are very rare these days. So maps should feel free to require players to move at arbitrary angles and not increments of 90 degrees, etc.
+- Support for non-analog d-pads is considered nice-to-have, but game design should not limited by this, as d-pad-only controllers are very rare these days. So game designs should feel free to require players to move at arbitrary angles and speeds and not increments of 90 degrees, etc.
+- Visual representations of buttons on screen should depict them solely based on position (top, left, bottom, right) and only include button names if it is reasonably certain that they match the labels on all controllers present (for instance on a console).
+
 
 ## Visual Style
 - A 'hand-crafted', 'stop-motion' look. To achieve this, it is important to build objects in real life out of clay, building blocks, or common household items and recreate them as 3d models using photogrammetry. Any tools and workflows should be built keeping this style target in mind.
