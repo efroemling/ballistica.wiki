@@ -17,7 +17,7 @@
 
 [[Dependency System]]
 
-[[Meta Tags]]
+[[Meta Tag System]]
 
 [[Knowledge Nuggets]]
 
