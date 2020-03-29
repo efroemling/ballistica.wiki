@@ -4,7 +4,11 @@
 
 [[Contributing]]
 
+### Design Docs
+
 [[Core Design Principles]]
+
+### Tech Docs
 
 [[Python Overview]]
 
