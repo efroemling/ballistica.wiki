@@ -158,7 +158,7 @@ So now everyone is happy; we're not being wasteful at runtime by importing thing
 👍0
 
 ## Data Classes are Handy
-Since Ballistica is using Python3.7+, we have access to [data classes](https://docs.python.org/3/library/dataclasses.html). These work very well with our type-checking setup, allowing us to cleanly define little bits of data that get passed around.
+Since Ballistica is using Python3.7+, we have access to [data classes](https://docs.python.org/3/library/dataclasses.html). These work very well with our type-checking setup, allowing us to easily define little bits of data that get passed around. We could also write full classes for these purposes, but that is often overkill and requires extra boilerplate code.
 
 Here is how we might have done some things before using simple dicts and values:
 ```python
@@ -168,11 +168,17 @@ spawn_points.append({'position':(0.0, 0.0, 0.0), 'team':1, 'color':(1.0, 0.0, 0.
 
 # This works, but it can be easy to introduce subtle errors that won't be
 # noticed until runtime.
-spawn_at_pos(spawn_points[0]['pos'])  # Oops; wrong name for the dict entry.
-flash_at_pos(spawn_points[0]['position'],
-             color=spawn_points[0]['color'])  # Oops; no 'color' in our first entry.
+
+# Oops; wrong name for the dict entry.
+spawn_at_pos(spawn_points[0]['pos'])
+
+# Oops; our first spawn point doesn't specify a color; we'd need to
+# cover that case here.
+flash_at_pos(spawn_points[0]['position'], color=spawn_points[0]['color'])
 ```
+
 Using data classes, we can write this code in a much safer manner:
+
 ```python
 from dataclasses import dataclass
 from typing import Tuple, List
