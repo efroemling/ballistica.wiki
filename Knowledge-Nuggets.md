@@ -158,7 +158,47 @@ So now everyone is happy; we're not being wasteful at runtime by importing thing
 👍0
 
 ## Data Classes are Handy
-Stuff about data classes here.
+Since Ballistica is using Python3.7+, we have access to [data classes](https://docs.python.org/3/library/dataclasses.html). These work very well with our type-checking setup, allowing us to cleanly define little bits of data that get passed around.
+```python
+
+# How we might have done something before using simple dicts and values:
+spawn_points = []
+spawn_points.append({'position':(0.0, 0.0, 0.0), 'team':1})
+
+# This works, but it can be easy to introduce subtle errors that won't be
+# noticed until runtime.
+spawn_at_pos(spawn_points[0]['pos'])  # Oops; wrong name for the dict entry.
+flash_at_pos(spawn_points[0]['position'],
+             color=spawn_points[0]['color'])  # Oops; no 'color' in our dict.
+```
+# Using data classes, we can write this code in a much safer manner:
+```python
+from dataclasses import dataclass
+from typing import Tuple, List
+
+@dataclass
+class SpawnPoint:
+    position: Tuple[float, float, float]
+    team: int
+    color: Tuple[float, float, float] = (1.0, 0.0, 0.0)
+
+spawn_points: List[SpawnPoint] = []
+
+# Now running `make check` will catch all sorts of errors for us without
+# having to run the code:
+
+# Error: required 'team' arg not provided.
+spawn_points.append(SpawnPoint(position=(0.0, 0.0, 0.0))
+
+# Error: SpawnPoint has no 'pos' attr.
+spawn_at_pos(spawn_points[0].pos)
+
+# And this now WILL work because SpawnPoint gets a color by default
+# even if it wasn't passed in the contractor.
+flash_at_pos(spawn_points[0].position,
+             color=spawn_points[0].color)
+```
+Hopefully this shows how much safer code is when defined in this way. It makes it possible to add, remove, or rename attributes from SpawnPoint later and instantly see exactly which places in the code need to be changed.
 
 👍0
 
