@@ -5,6 +5,7 @@ Feel free to add your own here or upvote existing ones by incrementing the 👍 
 - [Mypy: Getting a Variable's Type](#mypy-getting-a-variables-type)
 - [Debug-Only Python Code](#debug-only-python-code)
 - [Python Type-Checking Boilerplate](#python-type-checking-boilerplate)
+- [Data Classes are Handy](#data-classes-are-handy)
 - [Makefile Autocompletion](#makefile-autocompletion)
 - [Python Cache Files and Release Builds](#python-cache-files-and-release-builds)
 
@@ -123,7 +124,7 @@ my_thingie: "Optional[Thingie]" = None
 class Thingie:
     pass
 ```
-This code will work, but it makes the annotation look ugly. Luckily, because we're using new versions of Python, we can make this cleaner by using [Postponed Evaluation of Annotations](https://www.python.org/dev/peps/pep-0563/). This essentially turns **all** annotations into strings under-the-hood, so we can write more natural looking code but still forward-declare things. This also makes things more efficient since Python doesn't have to evaluate complex annotation code such as `List[Dict[str, Optional[Thingie]]` at runtime; it simply sees that whole thing as a string. This behavior will be default in a future version of Python, but for now we have to use a [\_\_future\_\_ import](https://docs.python.org/3/library/__future__.html) to get it.
+This code will work, but it makes the annotation look ugly. Luckily, because Ballistica uses Python 3.7+, we can make this cleaner by using [Postponed Evaluation of Annotations](https://www.python.org/dev/peps/pep-0563/). This essentially turns **all** annotations into strings under-the-hood, so we can write more natural looking code but still forward-declare things. This also makes things more efficient since Python doesn't have to evaluate complex annotation code such as `List[Dict[str, Optional[Thingie]]` at runtime; it simply sees that whole thing as a string. This behavior will be default in a future version of Python, but for now we have to use a [\_\_future\_\_ import](https://docs.python.org/3/library/__future__.html) to get it.
 
 So now our code looks like:
 ```python
@@ -156,6 +157,10 @@ So now everyone is happy; we're not being wasteful at runtime by importing thing
 
 👍0
 
+## Data Classes are Handy
+Stuff about data classes here.
+
+👍0
 
 ## Makefile Autocompletion
 Ballistica's main Makefile is set up to list info about its available targets when you simply type `make` or `make help`.
