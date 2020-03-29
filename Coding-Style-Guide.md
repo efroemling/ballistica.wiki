@@ -7,6 +7,7 @@ One principle in the Ballistica project as compared to the original BombSquad co
 The root project Makefile contains several targets used to check code. You can run `make check` to run them all, or run `make help` and look under the 'Checking' section for individual ones, which can be more efficient. For instance, `make pylint` will run only PyLint checks, which encompasses most style-related checks. Note that in order for code to be accepted into the project it will need to pass all of these tests. (if `make preflight` passes, you can be pretty certain your code is acceptable).
 
 ## Python Guidelines
+If you plan on contributing code to the project, please familiarize yourself with these guidelines, as I may ask you to rework code that does not conform to them. If you are simply hacking around for fun, feel free to ignore all of this, though I do feel that many of these guidelines are good to be aware of for Python coding in general.
 
 ### Base Guidelines
 - Follow all rules in [Pep-8](https://www.python.org/dev/peps/pep-0008/), Python's official style guide. This covers many areas such as capitalization, spacing, and naming conventions.
