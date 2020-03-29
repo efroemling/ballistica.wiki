@@ -163,8 +163,8 @@ Since Ballistica is using Python3.7+, we have access to [data classes](https://d
 Here is how we might have done some things before using simple dicts and values:
 ```python
 spawn_points = []
-spawn_points.append({'position':(0.0, 0.0, 0.0), 'team':1})
-spawn_points.append({'position':(0.0, 0.0, 0.0), 'team':2, 'color':(1.0, 0.0, 0.0)})
+spawn_points.append({'position':(0.0, 0.0, 0.0), 'team':0})
+spawn_points.append({'position':(0.0, 0.0, 0.0), 'team':1, 'color':(1.0, 0.0, 0.0)})
 
 # This works, but it can be easy to introduce subtle errors that won't be
 # noticed until runtime.
