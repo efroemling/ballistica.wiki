@@ -2,6 +2,8 @@
 
 [[Getting Started]]
 
+[[Contributing]]
+
 ### Design Docs
 
 [[Core Design Principles]]
