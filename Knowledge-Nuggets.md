@@ -159,19 +159,20 @@ So now everyone is happy; we're not being wasteful at runtime by importing thing
 
 ## Data Classes are Handy
 Since Ballistica is using Python3.7+, we have access to [data classes](https://docs.python.org/3/library/dataclasses.html). These work very well with our type-checking setup, allowing us to cleanly define little bits of data that get passed around.
-```python
 
-# How we might have done something before using simple dicts and values:
+Here is how we might have done some things before using simple dicts and values:
+```python
 spawn_points = []
 spawn_points.append({'position':(0.0, 0.0, 0.0), 'team':1})
+spawn_points.append({'position':(0.0, 0.0, 0.0), 'team':2, 'color':(1.0, 0.0, 0.0)})
 
 # This works, but it can be easy to introduce subtle errors that won't be
 # noticed until runtime.
 spawn_at_pos(spawn_points[0]['pos'])  # Oops; wrong name for the dict entry.
 flash_at_pos(spawn_points[0]['position'],
-             color=spawn_points[0]['color'])  # Oops; no 'color' in our dict.
+             color=spawn_points[0]['color'])  # Oops; no 'color' in our first entry.
 ```
-# Using data classes, we can write this code in a much safer manner:
+Using data classes, we can write this code in a much safer manner:
 ```python
 from dataclasses import dataclass
 from typing import Tuple, List
@@ -183,6 +184,7 @@ class SpawnPoint:
     color: Tuple[float, float, float] = (1.0, 0.0, 0.0)
 
 spawn_points: List[SpawnPoint] = []
+spawn_points.append(SpawnPoint(position=(0.0, 0.0, 0.0), team=0)
 
 # Now running `make check` will catch all sorts of errors for us without
 # having to run the code:
@@ -193,8 +195,8 @@ spawn_points.append(SpawnPoint(position=(0.0, 0.0, 0.0))
 # Error: SpawnPoint has no 'pos' attr.
 spawn_at_pos(spawn_points[0].pos)
 
-# And this now WILL work because SpawnPoint gets a color by default
-# even if it wasn't passed in the contractor.
+# And this WILL work now because SpawnPoint gets a 'color' value by default
+# even if it wasn't passed in the constructor.
 flash_at_pos(spawn_points[0].position,
              color=spawn_points[0].color)
 ```
