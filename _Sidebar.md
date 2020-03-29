@@ -17,8 +17,8 @@
 
 [[Dependency System]]
 
+[[Meta Tags]]
+
 [[Knowledge Nuggets]]
 
 [Changelog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md)
-
-[[Meta Tags]]
