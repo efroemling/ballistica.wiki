@@ -61,7 +61,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
             + fifth_value + sixth_value + seventh_value + eighth_value)
 
   ```
-- Ballistica's auto-formatting is set up so trailing commas can be used to hint at code layout. Use your best judgement on what is more readable for your particular set of data, function call, etc.
+- Ballistica's auto-formatting is set up so trailing commas can be used to hint at code layout. Use your best judgement on what is more readable for your particular set of data, function call, etc. Remember, however, that in certain cases a trailing comma can change the meaning of code: `(1)` is simply an int within (unnecessary) parentheses while `(1,)` is a tuple containing a single int.
   ```python
   # Running 'make format' will give the following results
   # without and with a trailing comma, respectively:
