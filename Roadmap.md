@@ -6,7 +6,7 @@ Goals:
 - [New dependency system with asset-packages](https://github.com/efroemling/ballistica/wiki/Dependency-System), allowing modders to distribute their work automatically.
 
 ## Ballistica 2.0
-Once 1.5 has stabilized and has been distributed to all existing platforms, the focus will shift to 2.0, which introduces more significant changes built on this new foundation. Significant progress has already been made on some of these goals (cloud server code, net play code) but it has been set aside for the moment in the interest of getting 1.5 out the door. 
+Once 1.5 has stabilized and has been distributed to all existing platforms, the focus will shift to 2.0, which introduces more user-facing changes built on this new foundation. Significant progress has already been made on some of these goals (cloud server code, net play code) but it has been set aside for the moment in the interest of getting 1.5 out the door. 
 
 Goals:
 - New online-centric play mode with secure cloud based servers, squads, matchmaking, ranked multiplayer, etc. (while still keeping classic modes intact)
