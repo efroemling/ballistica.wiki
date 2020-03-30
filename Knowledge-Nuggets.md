@@ -273,8 +273,8 @@ Now `make check` should ensure that all calls to spawn_bomb() are getting passed
 The values associated with enums can have basic types such as int, str, etc. and can be useful when storing the enum as JSON, passing it over the network, etc.
 ```python
 enumval = SpawnPos.TOP_LEFT  # This is an enum object.
-rawval = spawnpos.value  # This is the string value 'tl'.
-enumval2 = SpawnPos(rawval)  # Create SpawnPos.TOP_LEFT from 'tl'.
+rawval = spawnpos.value  # This gives us the string value 'tl'.
+enumval2 = SpawnPos(rawval)  # Recreate SpawnPos.TOP_LEFT from 'tl'.
 ```
 See the [enumerations docs](https://docs.python.org/3/library/enum.html) for more tricks.
 
