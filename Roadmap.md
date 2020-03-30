@@ -1,5 +1,5 @@
 ## Ballistica 1.5
-Currently in-progress. It will be released as soon as it is all working and bug-free...
+Currently in-progress. It will be released as soon as it is all working and (mostly) bug-free...
 
 Goals:
 - Transitioning all existing BombSquad 1.4 functionality to the Ballistica codebase, and squishing the inevitable bugs.
