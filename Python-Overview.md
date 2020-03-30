@@ -21,7 +21,7 @@ In original BombSquad, game scripts were contained in a single flat directory of
   This package contains types and values shared between the Ballistica client app and various server components. Modders generally should not need to touch this.
 
 - ### efro
-  This package contains core functionality that is shared among all of my own projects. It is noteworthy in that it is made available not only to the built game, but also to the project build tools. Any code in here should be well hardened and covered by unit-testing since a lot depends on it.
+  This package contains core functionality that is shared among all of my own projects. It is noteworthy in that it is made available not only to the built game, but also to the project build tools. Any code in here should be well hardened and covered by unit-testing since a lot depends on it. Please consult me before making changes or additions here.
 
 - ### efrotools
    This package contains functionality shared among build tools in all of my projects. It is only used for tools and not available from the game itself, so not as much care needs to be taken with it compared to the 'efro' package.
