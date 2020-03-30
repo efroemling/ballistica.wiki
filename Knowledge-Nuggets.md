@@ -6,6 +6,7 @@ Feel free to add your own here or upvote existing ones by incrementing the 👍 
 - [Debug-Only Python Code](#debug-only-python-code)
 - [Python Type-Checking Boilerplate](#python-type-checking-boilerplate)
 - [Data Classes are Handy](#data-classes-are-handy)
+- [Enums are Handy](#enums-are-handy)
 - [Makefile Autocompletion](#makefile-autocompletion)
 - [Python Cache Files and Release Builds](#python-cache-files-and-release-builds)
 
@@ -212,6 +213,70 @@ flash_at_position(spawn_points[0].position,
                   color=spawn_points[0].color)
 ```
 Hopefully this shows how much safer code is when defined in this way. It makes it possible to add, remove, or rename attributes from SpawnPoint later and instantly see exactly which places in the code need to be changed.
+
+👍0
+
+## Enums are Handy
+Python 3.4 introduced [enumerations](https://docs.python.org/3/library/enum.html) to Python, so they are available to use in Ballistica. These work well with our type-checking setup, allowing us to write safer code.
+
+Consider the following situation: we might want to write a mini-game that involves spawning bombs at particular places in a map. In the old system we may have written something like this:
+```python
+def spawn_bomb(where: str) -> None:
+    if where == 'top_left':
+        pos = (-10, 0, 10)
+    elif where == 'top_right':
+        pos = (10, 0, 10)
+    elif where == 'bottom_left':
+        pos = (-10, 0, -10)
+    elif where == 'bottom_right':
+        pos = (-10, 0, 10)
+    else:
+        raise ValueError(f'Invalid where: {where}')
+    do_spawn_bomb_at_position(pos)
+
+# This first line will work, but the second will error at runtime.
+spawn_bomb('top_left')
+spawn_bomb('center_left')  # OOPS; not a valid value.
+```
+That works, but if we want to modify our mini-game with a different set of 'where' options then we have to carefully go through any code that calls spawn_bomb() to make sure none are passing no-longer-valid string values. This is exactly the sort of thing that type-checking can do for us.
+
+Rewriting this using enums looks like:
+```python
+from enum import Enum
+
+class SpawnPos(Enum):
+    TOP_LEFT = 'tl'
+    TOP_RIGHT = 'tr'
+    BOTTOM_LEFT = 'bl'
+    BOTTOM_RIGHT = 'br'
+
+def spawn_bomb(where: SpawnPos) -> None:
+    if where is SpawnPos.TOP_LEFT:
+        pos = (-10, 0, 10)
+    elif where is SpawnPos.TOP_RIGHT:
+        pos = (10, 0, 10)
+    elif where is SpawnPos.BOTTOM_LEFT:
+        pos = (-10, 0, -10)
+    elif where is SpawnPos.BOTTOM_RIGHT:
+        pos = (-10, 0, 10)
+    else:
+        raise ValueError(f'Invalid where: {where}')
+    do_spawn_bomb_at_position(pos)
+
+# This time around, the error on the second line gets picked up
+# by type-checking; no need to run the code.
+spawn_bomb(SpawnPos.TOP_LEFT)
+spawn_bomb(SpawnPos.CENTER_LEFT)  # OOPS; not a valid value.
+```
+Now `make check` will ensure that all calls to spawn_bomb() are passed a valid SpawnPos value, so if we add or remove values from SpawnPos we can instantly see which code needs to be updated.
+
+The values associated with each enum values can have basic types such as int, str, etc. and can be useful when storing the enum as JSON, passing it over the network, etc.
+```python
+enumval = SpawnPos.TOP_LEFT  # This is an enum object
+rawval = spawnpos.value  # This is the string value 'tl'
+enumval2 = SpawnPos(spawnposval)  # Create SpawnPos.TOP_LEFT from 'tl'
+```
+See the [enumerations docs](https://docs.python.org/3/library/enum.html) for more tricks.
 
 👍0
 
