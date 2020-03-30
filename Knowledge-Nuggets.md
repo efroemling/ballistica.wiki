@@ -274,7 +274,7 @@ The values associated with enums can have basic types such as int, str, etc. and
 ```python
 enumval = SpawnPos.TOP_LEFT  # This is an enum object.
 rawval = spawnpos.value  # This is the string value 'tl'.
-enumval2 = SpawnPos(spawnposval)  # Create SpawnPos.TOP_LEFT from 'tl'.
+enumval2 = SpawnPos(rawval)  # Create SpawnPos.TOP_LEFT from 'tl'.
 ```
 See the [enumerations docs](https://docs.python.org/3/library/enum.html) for more tricks.
 
