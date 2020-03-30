@@ -175,8 +175,8 @@ spawn_points.append({'position':(0.0, 0.0, 0.0),
 # Oops; wrong name for the dict entry.
 spawn_at_pos(spawn_points[0]['pos'])
 
-# Oops; our first spawn point doesn't specify a color; we'd need to
-# check for that and specify a fallback default here.
+# Oops; our first spawn point doesn't contain 'color'; we'd need to
+# check for that case and substitute a fallback default here.
 flash_at_pos(spawn_points[0]['position'],
              color=spawn_points[0]['color'])
 ```
