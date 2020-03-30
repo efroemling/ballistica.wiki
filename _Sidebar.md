@@ -4,6 +4,8 @@
 
 [[Contributing]]
 
+[[Roadmap]]
+
 ### Design Docs
 
 [[Core Design Principles]]
