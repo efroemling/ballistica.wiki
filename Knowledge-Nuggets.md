@@ -205,8 +205,8 @@ spawn_points.append(SpawnPoint(position=(0.0, 0.0, 0.0))
 # Error: SpawnPoint has no 'pos' attr.
 spawn_at_pos(spawn_points[0].pos)
 
-# And this WILL work now because SpawnPoint gets a 'color' value by default
-# even if it wasn't passed in the constructor.
+# And this WILL work now because SpawnPoint gets a 'color' value
+# by default even if it wasn't passed in the constructor.
 flash_at_pos(spawn_points[0].position,
              color=spawn_points[0].color)
 ```
