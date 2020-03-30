@@ -160,7 +160,7 @@ So now everyone is happy; we're not being wasteful at runtime by importing thing
 ## Data Classes are Handy
 Since Ballistica is using Python3.7+, we have access to [data classes](https://docs.python.org/3/library/dataclasses.html). These work very well with our type-checking setup, allowing us to easily define little bits of data that get passed around. We could also write full classes for these purposes, but that is often overkill and requires extra boilerplate code.
 
-Here is how we might have done some things before using simple dicts and values:
+Here is how we might have done some things before, using simple dicts and values:
 ```python
 spawn_points = []
 spawn_points.append({'position':(0.0, 0.0, 0.0),
