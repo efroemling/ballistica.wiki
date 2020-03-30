@@ -8,6 +8,7 @@ Once 1.5 has stabilized and has been distributed to all existing platforms, the 
 
 Goals:
 - New online-centric play mode with secure cloud based servers, squads, matchmaking, ranked multiplayer, etc. (while still keeping classic modes intact)
+- Functionality allowing mod scripts to be uploaded and easily used by anyone in cloud games.
 - Additional official platform support such as iOS, Steam, and Switch.
 - Netplay code improvements to reduce perceived lag and bandwidth usage.
 
