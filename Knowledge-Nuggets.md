@@ -170,7 +170,7 @@ spawn_points.append({'position':(0.0, 0.0, 0.0),
                      'color':(1.0, 0.0, 0.0)})
 
 # This works, but it can be easy to introduce subtle errors that
-# won't be noticed until runtime.
+# won't be noticed until runtime:
 
 # Oops; wrong name for the dict entry.
 spawn_at_pos(spawn_points[0]['pos'])
