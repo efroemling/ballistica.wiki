@@ -159,7 +159,7 @@ So now everyone is happy; we're not being wasteful at runtime by importing thing
 👍0
 
 ## Data Classes are Handy
-Since Ballistica will always be running Python3.7+, we have access to [data classes](https://docs.python.org/3/library/dataclasses.html). These work very well with our type-checking setup, allowing us to easily define little bits of data that get passed around. We could also write full classes for these purposes, but that is often overkill and would require extra boilerplate code.
+Python3.7 introduced [data classes](https://docs.python.org/3/library/dataclasses.html), so we now have access to these in Ballistica. These work very well with our type-checking setup, allowing us to easily define little bits of data that get passed around. We could also write full classes for these purposes, but that is often overkill and would require extra boilerplate code.
 
 Here is how we might have done some things before, using simple dicts and values:
 ```python
@@ -217,7 +217,7 @@ Hopefully this shows how much safer code is when defined in this way. It makes i
 👍0
 
 ## Enums are Handy
-Python 3.4 introduced [enumerations](https://docs.python.org/3/library/enum.html) to Python, so they are available to use in Ballistica. These work well with our type-checking setup, allowing us to write safer code.
+Python 3.4 introduced [enumerations](https://docs.python.org/3/library/enum.html), so we now have access to these in Ballistica. These can work well when paired with our type-checking setup, allowing us to write safer code.
 
 Consider the following situation: we might want to write a mini-game that involves spawning bombs at particular places in a map. In the old system we may have written something like this:
 ```python
