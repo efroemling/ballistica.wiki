@@ -1,4 +1,4 @@
-This page contains snippets of useful knowledge and tips related to Ballistica development.
+This page contains snippets of useful knowledge and tips related to Ballistica development that are not big enough to warrant their own page.
 Feel free to add your own here or upvote existing ones by incrementing the 👍 count next to them (just once per tip please). I will use upvote counts to help organize the tips by usefulness.
 
 ### Index:
