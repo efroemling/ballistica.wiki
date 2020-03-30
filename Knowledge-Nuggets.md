@@ -162,6 +162,7 @@ Since Ballistica will always be running Python3.7+, we have access to [data clas
 
 Here is how we might have done some things before, using simple dicts and values:
 ```python
+# Hmm; let's keep track of some spawn points for our mini-game or whatnot...
 spawn_points = []
 spawn_points.append({'position':(0.0, 0.0, 0.0),
                      'team':0})
@@ -169,16 +170,16 @@ spawn_points.append({'position':(0.0, 0.0, 0.0),
                      'team':1,
                      'color':(1.0, 0.0, 0.0)})
 
-# This works, but it can be easy to introduce subtle errors that
+# That works, but it can be easy to introduce subtle errors that
 # won't be noticed until runtime:
 
 # Oops; wrong name for the dict entry.
-spawn_at_pos(spawn_points[0]['pos'])
+spawn_something_at_position(spawn_points[0]['pos'])
 
 # Oops; our first spawn point doesn't contain 'color'; we'd need to
-# check for that case and substitute a fallback default here.
-flash_at_pos(spawn_points[0]['position'],
-             color=spawn_points[0]['color'])
+# check for that case and substitute a fallback value here.
+flash_at_position(spawn_points[0]['position'],
+                  color=spawn_points[0]['color'])
 ```
 
 Using data classes, we can write this code in a much safer manner:
@@ -203,12 +204,12 @@ spawn_points.append(SpawnPoint(position=(0.0, 0.0, 0.0), team=0)
 spawn_points.append(SpawnPoint(position=(0.0, 0.0, 0.0))
 
 # Error: SpawnPoint has no 'pos' attr.
-spawn_at_pos(spawn_points[0].pos)
+spawn_something_at_position(spawn_points[0].pos)
 
 # And this WILL work now because SpawnPoint gets a 'color' value
 # by default even if it wasn't passed in the constructor.
-flash_at_pos(spawn_points[0].position,
-             color=spawn_points[0].color)
+flash_at_position(spawn_points[0].position,
+                  color=spawn_points[0].color)
 ```
 Hopefully this shows how much safer code is when defined in this way. It makes it possible to add, remove, or rename attributes from SpawnPoint later and instantly see exactly which places in the code need to be changed.
 
