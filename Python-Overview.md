@@ -15,7 +15,7 @@ In original BombSquad, game scripts were contained in a single flat directory of
   The core Ballistica package. This encapsulates core engine functionality and base types. It is documented [here](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md). The goal for this package is to contain only foundational pieces that should never need to be touched by modders and that everything else should be in 'bastd' (this reorganization is still a work in progress). 
 
 - ### bastd
-  The Ballistica Standard Library. This contains all UIs, game types, power-ups, etc. for the current BombSquad game. By replacing or augmenting this library, one should be able to create mods or completely new games (this reorganization is still a work in progress).
+  The Ballistica Standard Library. This contains all UIs, game types, actor types, etc. for the current BombSquad game. By replacing or augmenting this library, one should be able to create mods or completely new games (this reorganization is still a work in progress).
 
 - ### bacommon
   This package contains types and values shared between the Ballistica client app and various server components. Modders generally should not need to touch this.
