@@ -10,7 +10,7 @@ This difference, however, is an important consideration when modding. You can no
 
 Ballistica contains a numeric api-version value which is incremented whenever backwards-incompatible changes are introduced in its APIs. Python modules and packages must declare which api-version they were written against, and will only be discovered if the engine is running that same version. Whenever Ballistica's api-version changes, modules should be updated to take these changes into account and then their target api-versions should be set to once again match it.
 
-The api-version of the running game can be found in `ba.app.api_version`.
+The api-version of the running game can be found by looking at `ba.app.api_version`.
  
 Note that this version will only be incremented once per 'official' release of the game; if you are working with the latest development builds here in the Ballistica project, you should keep an eye on the [ChangeLog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md) or [[Roadmap]] to stay aware of changes as they are introduced. Adding static typing to your own code is another way to stay on top of these changes.
 
