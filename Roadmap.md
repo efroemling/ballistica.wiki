@@ -7,7 +7,7 @@ Goals:
 Once 1.5 has stabilized and has been distributed to all existing platforms, the focus will shift to 2.0, which introduces more significant changes built on this new foundation.
 
 Goals:
-- New online-centric play mode with secure cloud based servers, squads and matchmaking, ranked multiplayer, etc.
+- New online-centric play mode with secure cloud based servers, squads, matchmaking, ranked multiplayer, etc. (while still keeping classic modes intact)
 - Additional official platform support such as iOS, Steam, and Switch.
 - Netplay code improvements to reduce perceived lag and bandwidth usage.
 
