@@ -240,7 +240,7 @@ spawn_bomb('center_left')  # OOPS; not a valid value.
 ```
 That works, but if we want to modify our mini-game with a different set of 'where' options then we have to carefully go through any code that calls spawn_bomb() to make sure none are passing no-longer-valid string values. This is exactly the sort of thing that type-checking can do for us.
 
-Rewriting this using enums looks like:
+Rewriting this to be type-safe using enums looks like:
 ```python
 from enum import Enum
 
