@@ -10,8 +10,8 @@ Goals:
 Once the dust has settled on 1.5, This version can complete much of the modernization work started in 1.5 in order to stabilize the APIs and prepare for the 2.0 release.
 
 Goals:
-- Finish separating the [ba](https://github.com/efroemling/ballistica/wiki/Python-Overview#ba) and [bastd](https://github.com/efroemling/ballistica/wiki/Python-Overview#bastd) packages to give modders a much cleaner system to work with.
-- Finish adding type safety to the places where it is still missing, including node attributes, custom mini-game classes, custom player classes, etc.
+- Finish separating the [ba](https://github.com/efroemling/ballistica/wiki/Python-Overview#ba) and [bastd](https://github.com/efroemling/ballistica/wiki/Python-Overview#bastd) packages to give modders a much cleaner, more organized system to work with.
+- Finish adding type safety to the places where it is still missing, including node attributes, custom mini-game classes, game configs, custom player data, etc.
 - A simplified API for creating UIs.
 - Miscellaneous other API cleanup and simplification.
 
