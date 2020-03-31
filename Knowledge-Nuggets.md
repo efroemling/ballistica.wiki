@@ -159,7 +159,7 @@ So now everyone is happy; we're not being wasteful at runtime by importing thing
 👍0
 
 ## Data Classes are Handy
-Python3.7 introduced [data classes](https://docs.python.org/3/library/dataclasses.html), so we now have access to these in Ballistica. These work very well with our type-checking setup, allowing us to easily define little bits of data that get passed around. We could also write full classes for these purposes, but that is often overkill and would require extra boilerplate code.
+Python 3.7 introduced [data classes](https://docs.python.org/3/library/dataclasses.html), so we now have access to these in Ballistica. These work very well with our type-checking setup, allowing us to easily define little bits of data that get passed around. We could also write full classes for these purposes, but that is often overkill and would require extra boilerplate code.
 
 Here is how we might have done some things before, using simple dicts and values:
 ```python
