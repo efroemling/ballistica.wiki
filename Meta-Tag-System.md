@@ -20,7 +20,7 @@ To specify which api-version your code targets, add the following line somewhere
 # ba_meta require api 6
 ```
 
-To determine what changed between api-versions, look up version/build numbers listed below in the [changelog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md):
+To determine what changed between api-versions, look up version/build numbers listed below in the [ChangeLog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md):
 
 * api 6: Corresponds to Ballistica 1.5 (build 20001)
 
