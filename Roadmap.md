@@ -2,7 +2,7 @@
 Currently in-progress. It will be released as soon as it is all working and (mostly) bug-free...
 
 Goals:
-- Transitioning all existing BombSquad 1.4 functionality to the Ballistica codebase, and squishing the inevitable bugs. (see [Ballistica vs. Original BombSquad](https://github.com/efroemling/ballistica/wiki/Python-Overview#ballistica-vs-original-bombsquad))
+- Transitioning all existing BombSquad 1.4 functionality to the Ballistica codebase, and squishing the inevitable resulting bugs. (see [Ballistica vs. Original BombSquad](https://github.com/efroemling/ballistica/wiki/Python-Overview#ballistica-vs-original-bombsquad))
 - [New dependency system with asset-packages](https://github.com/efroemling/ballistica/wiki/Dependency-System), allowing modders to distribute their work automatically.
 - Though some of the script layer refactoring is still incomplete and there are a number of rough edges, things should be 'frozen' for now and made shippable, simply to remove the burden of maintaining parallel 1.4 and 1.5 branches. Once 1.4 is gone, then 1.6 can focus on the remaining script refactoring.
 
