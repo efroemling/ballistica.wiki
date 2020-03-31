@@ -221,7 +221,7 @@ Python 3.4 introduced [enumerations](https://docs.python.org/3/library/enum.html
 
 Consider the following situation: we might want to write a mini-game that involves spawning bombs at particular places in a map. In the old system we may have written something like this:
 ```python
-def spawn_bomb(where: str) -> None:
+def spawn_bomb(where):
     if where == 'top_left':
         pos = (-10, 0, 10)
     elif where == 'top_right':
