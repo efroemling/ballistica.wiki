@@ -4,12 +4,18 @@ Currently in-progress. It will be released as soon as it is all working and (mos
 Goals:
 - Transitioning all existing BombSquad 1.4 functionality to the Ballistica codebase, and squishing the inevitable bugs. (see [Ballistica vs. Original BombSquad](https://github.com/efroemling/ballistica/wiki/Python-Overview#ballistica-vs-original-bombsquad))
 - [New dependency system with asset-packages](https://github.com/efroemling/ballistica/wiki/Dependency-System), allowing modders to distribute their work automatically.
+- Though some of the script layer refactoring is still incomplete and there are a number of rough edges, things should be 'frozen' for now and made shippable, simply to remove the burden of maintaining parallel 1.4 and 1.5 branches. When 1.4 is gone, then 1.6 can focus on the remaining cleanup.
 
 ## Ballistica 1.6
-Once ballistica 
+Once the dust has settled on 1.5, This version can complete much of the modernization work started in 1.5 in order to stabilize the APIs and prepare for the 2.0 release.
+
+Goals:
+- Finish separating the [ba](https://github.com/efroemling/ballistica/wiki/Python-Overview#ba) and [bastd](https://github.com/efroemling/ballistica/wiki/Python-Overview#bastd) packages to give modders a much cleaner system to work with.
+- Finish adding type safety to the places where it is still missing, including node attributes, custom mini-game classes, custom player classes, etc.
+- A simplified API for creating UIs.
 
 ## Ballistica 2.0
-Once 1.5 (and possibly 1.6) has stabilized and has been distributed to all existing platforms, the focus will shift to 2.0, which introduces more user-facing changes built on this new foundation. Significant progress has already been made on some of these goals (cloud server code, net play code) but it has been set aside for the moment in the interest of getting 1.5 out the door. 
+Once 1.6 has stabilized, the focus will shift to 2.0, which introduces big user-facing changes built on this new foundation. Significant progress has already been made on some of these goals (cloud server code, net play code) but it has been set aside for the moment in the interest of getting 1.5 out the door. 
 
 Goals:
 - New online-centric play mode with secure cloud based servers, squads, matchmaking, ranked multiplayer, etc. (while still keeping classic modes intact)
