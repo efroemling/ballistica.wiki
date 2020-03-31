@@ -212,7 +212,7 @@ spawn_something_at_position(spawn_points[0].pos)
 flash_at_position(spawn_points[0].position,
                   color=spawn_points[0].color)
 ```
-Hopefully this shows how much safer code is when defined in this way. It makes it possible to add, remove, or rename attributes from SpawnPoint later and instantly see exactly which places in the code need to be changed.
+Hopefully this shows how much safer code is when defined in this way. It makes it possible to add, remove, or rename attributes from SpawnPoint later and instantly see exactly which places in the code need to be changed, and it also just feels cleaner and more readable without so many brackets and quoted string values everywhere.
 
 👍0
 
