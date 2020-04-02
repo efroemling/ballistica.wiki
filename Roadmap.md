@@ -1,4 +1,4 @@
-Note: versions listed here are for the Ballistica engine, but BombSquad releases will follow the same versioning plans.
+Note: versions listed here are for the Ballistica engine, but BombSquad releases will occur for each with the same version numbers.
 
 ## Ballistica 1.5
 Currently in-progress. It will be released as soon as it is all working and (mostly) bug-free...
