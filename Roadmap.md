@@ -10,10 +10,11 @@ Goals:
 Note that if you are a mod developer, you may want to instruct your players to freeze their installations and avoid updating up 1.5 for now so that your mods continue to work. You are also more than welcome to port your mods to work with 1.5, though I expect that APIs will still be shifting around significantly until 1.7, so you need to be prepared for this if you choose to do start porting now.
 
 ## Ballistica 1.5.1
-This version will be released as soon as possible after the 1.5 release.
+This minor update will be released as soon as possible after the 1.5 release.
 
 Goals:
 - Adding in a basic 'host in the cloud' feature allowing anyone to spin up a private game online which friends can join. This is intended to replace the 'Google Play' connection option which was recently [discontinued](https://support.google.com/googleplay/android-developer/answer/9469745) and should allow friends to easily play together online while 2.0 is still in development.
+- Fixes for any bugs discovered in 1.5.0.
 
 ## Ballistica 1.6
 This version will center on 
