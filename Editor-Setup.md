@@ -2,17 +2,21 @@ Even though scripted code such as Python can be edited with nothing more than No
 
 This page is intended to cover specifics of using different editors with the project. If you have a favorite editor that works well with Python, feel free to add it here.
 
-## PyCharm
+# PyCharm
 
 [PyCharm](https://www.jetbrains.com/pycharm/) by Jetbrains is a great Python IDE, and it should work 'out of the box' with the Ballistica project, as it is one of the primary ones I (Eric) use. The free community edition provides everything needed to work with the project. You should be able to simply open the Ballistica root directory in PyCharm and all paths/etc should be set up already.
 
 <a href="https://files.ballistica.net/ballistica_media/wiki/pycharm.png"><img src="https://files.ballistica.net/ballistica_media/wiki/pycharm.png" width="1720"></a>
 Here you can see the built-in error checking pointing out that a function-call does not exist. At the bottom you can also see the [Mypy (Official)](https://plugins.jetbrains.com/plugin/13348-mypy-official-) plugin on the left and the [Pylint](https://plugins.jetbrains.com/plugin/11084-pylint) plugin on the right reporting the same thing.
 
-Tips:
-- While you can run Mypy checks in the build in terminal simply by typing 'make mypy', it can be handy to use the [Mypy (Official)](https://plugins.jetbrains.com/plugin/13348-mypy-official-) plugin to get nice clickable errors/etc. To use it, search for it and install it via the preferences window. After installation you should see 'Mypy Terminal' tab at the bottom. Right click the background and go to 'Configure plugin...'. Now set 'Mypy command:' to 'make dmypy'. You may also need to set 'PATH suffix': to /usr/local/bin if you are on a Mac. You now should be able to see the same errors via the Mypy Terminal that you see when you run 'make mypy'
+### Tips:
 
-## Emacs
+- While you can run Mypy checks in the build in terminal simply by typing 'make mypy', it can be handy to use the [Mypy (Official)](https://plugins.jetbrains.com/plugin/13348-mypy-official-) plugin to get nice clickable errors/etc. To use it, search for it and install it via the preferences window. After installation you should see 'Mypy Terminal' tab at the bottom. Right click the background and go to 'Configure plugin...'. Now set 'Mypy command:' to 'make dmypy'. You may also need to set 'PATH suffix': to /usr/local/bin if you are on a Mac. You now should be able to see the same errors by hitting the 'Run' button in the Mypy Terminal that you see when you run 'make mypy'.
+
+- The [Pylint](https://plugins.jetbrains.com/plugin/11084-pylint) plugin provides a similar setup for running pylint; you can accomplish the same thing in the terminal via 'make pylint' but this can give you nice clickable errors. Just search for and install the plugin in prefs; you should not need to change any configuration. Note that 'make pylint' on the command line does some smart caching to avoid rechecking files unnecessarily, but this plugin does not, so you may want to only use the buttons for checking the current file or module to avoid large waits.
+
+
+# Emacs
 
 I (Eric) also use [Emacs](https://www.gnu.org/software/emacs/) for much of my work. Emacs is super old-school and very flexible but can require quite a bit of tinkering and work to set up some modern features such as code-completion or live error-checking. Some of my config files are already included with the project but I will try to post more relevant info here when possible. If you are an Emacs user, please let me know and I will hurry up :)
 
