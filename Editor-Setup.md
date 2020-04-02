@@ -11,3 +11,5 @@ This page is intended to cover specifics of using different editors with the pro
 ## Emacs
 
 I (Eric) also use [Emacs](https://www.gnu.org/software/emacs/) for much of my work. Emacs is super old-school and very flexible but can require quite a bit of tinkering and work to set up some modern features such as code-completion or live error-checking. Some of my config files are already included with the project but I will try to post more relevant info here when possible. If you are an Emacs user, please let me know and I will hurry up :)
+
+<img src="https://files.ballistica.net/ballistica_media/wiki/emacs.png" width="1770">
