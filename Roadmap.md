@@ -26,9 +26,10 @@ This version can complete much of the modernization work started in 1.5 in order
 
 Goals:
 - Finish separating the [ba](https://github.com/efroemling/ballistica/wiki/Python-Overview#ba) and [bastd](https://github.com/efroemling/ballistica/wiki/Python-Overview#bastd) packages to give modders a much cleaner, more organized system to work with.
-- Finish adding type safety to the places where it is still missing, including node attributes, custom mini-game classes, game configs, custom player data, etc.
+- Finish adding type safety to the places where it is still missing, including node attributes, custom mini-game classes, game configs, custom player data, resources, etc.
 - Hopefully a proper UI API (classes instead of giant ugly functions).
 - Miscellaneous other API cleanup and simplification.
+- In general, the API should be decently stabilized for modding purposes at this point. Any modders holding off on upgrading from 1.4 might want to do so here.
 
 ## Ballistica 2.0
 Once 1.7 has stabilized, the focus will shift to 2.0, which introduces big user-facing changes built on this new foundation. Significant progress has already been made on some of these goals (cloud server code, net play code) but it has been set aside for the moment in the interest of getting 1.5 out the door. 
