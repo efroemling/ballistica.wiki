@@ -17,7 +17,8 @@ Goals:
 - Fixes for any bugs discovered in 1.5.0.
 
 ## Ballistica 1.6
-This version will center on 
+This version will center on one major feature. I was going to ship this in 1.5.0, but I need a bit more time to finish it and I don't want to keep pushing 1.5 back.
+
 - [New dependency system with asset-packages](https://github.com/efroemling/ballistica/wiki/Dependency-System), allowing modders to distribute their work automatically.
 
 ## Ballistica 1.7
