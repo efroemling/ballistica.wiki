@@ -12,11 +12,11 @@
 
 ### Tech Docs
 
-[[Editor Setup]]
-
 [[Python Overview]]
 
 [Python API](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md)
+
+[[Editor Setup]]
 
 [[Coding Style Guide]]
 
