@@ -7,6 +7,10 @@ This page is intended to cover specifics of using different editors with the pro
 [PyCharm](https://www.jetbrains.com/pycharm/) by Jetbrains is a great Python IDE, and it should work 'out of the box' with the Ballistica project, as it is one of the primary ones I (Eric) use. The free community edition provides everything needed to work with the project. You should be able to simply open the Ballistica root directory in PyCharm and all paths/etc should be set up already.
 
 <a href="https://files.ballistica.net/ballistica_media/wiki/pycharm.png"><img src="https://files.ballistica.net/ballistica_media/wiki/pycharm.png" width="1720"></a>
+Here you can see the built-in error checking pointing out that a function-call does not exist. At the bottom you can also see the [Mypy (Official)](https://plugins.jetbrains.com/plugin/13348-mypy-official-) plugin on the left and the [Pylint](https://plugins.jetbrains.com/plugin/11084-pylint) plugin on the right reporting the same thing.
+
+Tips:
+- While you can run Mypy checks in the build in terminal simply by typing 'make mypy', it can be handy to use the [Mypy (Official)](https://plugins.jetbrains.com/plugin/13348-mypy-official-) plugin to get nice clickable errors/etc. To use it, search for it and install it via the preferences window. After installation you should see 'Mypy Terminal' tab at the bottom. Right click the background and go to 'Configure plugin...'. Now set 'Mypy command:' to 'make dmypy'. You may also need to set 'PATH suffix': to /usr/local/bin if you are on a Mac. You now should be able to see the same errors via the Mypy Terminal that you see when you run 'make mypy'
 
 ## Emacs
 
