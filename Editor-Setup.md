@@ -6,7 +6,7 @@ This page is intended to cover specifics of using different editors with the pro
 
 [PyCharm](https://www.jetbrains.com/pycharm/) by Jetbrains is a great Python IDE, and it should work 'out of the box' with the Ballistica project, as it is one of the primary ones I (Eric) use. The free community edition provides everything needed to work with the project. You should be able to simply open the Ballistica root directory in PyCharm and all paths/etc should be set up already.
 
-<img src="https://files.ballistica.net/ballistica_media/wiki/pycharm.py" width="1720">
+<img src="https://files.ballistica.net/ballistica_media/wiki/pycharm.png" width="1720">
 
 ## Emacs
 
