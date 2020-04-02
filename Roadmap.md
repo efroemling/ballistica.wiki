@@ -36,6 +36,6 @@ Once 1.7 has stabilized, the focus will shift to 2.0, which introduces big user-
 Goals:
 - New online-centric play mode with secure cloud based servers, squads, matchmaking, ranked multiplayer, etc. (while still keeping classic modes intact)
 - Modding functionality allowing scripts to be uploaded and easily used by anyone in cloud games (in a secure fashion).
-- Additional official platform support such as iOS, Steam, and Switch.
+- Additional official platform support such as iOS, Apple TV, Steam, and Switch.
 - Netplay code improvements to reduce perceived lag and bandwidth usage.
 
