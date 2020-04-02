@@ -5,7 +5,9 @@ Currently in-progress. It will be released as soon as it is all working and (mos
 
 Goals:
 - Transitioning all existing BombSquad 1.4 functionality to the Ballistica codebase, and squishing the inevitable resulting bugs. (see [Ballistica vs. Original BombSquad](https://github.com/efroemling/ballistica/wiki/Python-Overview#ballistica-vs-original-bombsquad))
-- Though some of the script layer refactoring is still incomplete and there are a number of rough edges, things should be 'frozen' for now and made shippable, simply to remove the ongoing burden of maintaining parallel 1.4 and 1.5 branches. Later versions (namely 1.7) will focus on the remaining significant script reorganization.
+- Though some of the script layer refactoring is still incomplete and there are a number of rough edges, things should be 'frozen' for now and made shippable, simply to remove the ongoing burden of maintaining parallel 1.4 and 1.5 branches. Later versions (namely 1.7) will focus on the remaining script layer reorganization.
+
+Note that if you are a mod developer, you may want to instruct your players to freeze their installations and avoid updating up 1.5 for now so that your mods continue to work. You are also more than welcome to port your mods to work with 1.5, though I expect that APIs will still be shifting around significantly until 1.7, so you need to be prepared for this if you choose to do start porting now.
 
 ## Ballistica 1.5.1
 This version will be released as soon as possible after the 1.5 release.
@@ -14,6 +16,7 @@ Goals:
 - Adding in a basic 'host in the cloud' feature allowing anyone to spin up a private game online which friends can join. This is intended to replace the 'Google Play' connection option which was recently [discontinued](https://support.google.com/googleplay/android-developer/answer/9469745) and should allow friends to easily play together online while 2.0 is still in development.
 
 ## Ballistica 1.6
+This version will center on 
 - [New dependency system with asset-packages](https://github.com/efroemling/ballistica/wiki/Dependency-System), allowing modders to distribute their work automatically.
 
 ## Ballistica 1.7
