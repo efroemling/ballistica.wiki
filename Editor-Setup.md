@@ -1,0 +1,1 @@
+Even though scripted code such as Python can be edited with nothing more than Notepad.exe, having a good set of tools to work with can make a huge difference. Ballistica aims to include a good set of command line tools to work with, 
