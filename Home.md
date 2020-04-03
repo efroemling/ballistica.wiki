@@ -12,7 +12,7 @@ Please be aware that Ballistica builds are very much alpha quality right now. Th
 ### A few notes:
 
 - Please do not create issues for the game in this repo just yet. I'm very much aware of what's broken, so it would just add extra noise. I'll say when it's reasonable to start doing so.
-- Please do not yet attempt to actually play the game with friends. You will hit bugs. Bugs lead to anger; anger leads to hate; hate leads to... suffering. I'm hopeful I should be able to chew through most of these in a matter of days, so stay tuned. As you'll see in the [[Roadmap]], my immediate plans are to chew through bugs until this is ready to replace BombSquad 1.4. Hopefully that won't take too long.
+- Please do not yet attempt to actually play these builds with friends. You will hit bugs. Bugs lead to anger; anger leads to hate; hate leads to... suffering. I'm hopeful I should be able to chew through most of these in a matter of days, so stay tuned. As you'll see in the [[Roadmap]], my immediate plans are to chew through bugs until this is ready to replace BombSquad 1.4. Hopefully that won't take too long.
 - Builds right now only cover Mac, Windows, and Linux. I will be adding Android soon, but I want to squish most of the easy bugs first.
 
 
