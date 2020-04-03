@@ -58,7 +58,7 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
 
 - The rest of the code should be pretty straightforward. We pull in the standard CaptureTheFlagGame and make our own subclass of it that prints 'HELLO WORLD!!!!' to the screen when it first appears.
 
-- Note that we're writing the script in the src directory, so we have to add it to the build system so it will get packaged into whichever version of the game we build. To do that, we simply run `make update` in a terminal. See [this](https://github.com/efroemling/ballistica/wiki/Getting-Started#updating) for more about the update command. However, this command will result in the following error:
+- We now have to tell the build system to look for new files so that our script gets added to the build. To do that, we simply run `make update` in a terminal. See [this](https://github.com/efroemling/ballistica/wiki/Getting-Started#updating) for more about the update command. However, this command will result in the following error:
     ```
     Found erroneous lines requiring manual correction:
     assets/src/ba_data/python/mygame.py:1: Expected line to be:
@@ -74,6 +74,7 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
     }
     ```
     Now if we run `make update` again, it should go through. Hooray!
+
 - At this point, we're ready to go. Run `make prefab-debug` from the command line, and the game should build and launch. You should now be able to create a new game playlist, add your game to it, and see a lovely 'HELLO WORLD!!!!' on-screen when the game is played.
 
 - To make changes, simply edit your file (try changing the screen message from 'HELLO WORLD' to 'HELLO WORLD 2'), save the file, and re-run `make prefab-debug`.
