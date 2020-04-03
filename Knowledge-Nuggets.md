@@ -113,6 +113,7 @@ func handle_thingies(thingies: Dict):
    # Mypy considers everything in thingies to be 'Any' so it assumes this
    # assignment is valid.
    thingie2: Thingie = thingies['second']
+   reveal_type(thingie2)  # <-- Mypy says this is a Thingie.
 
    # Note that it could still be good to add an assert() statement as a runtime
    # sanity check in this case, since Mypy thinking something is a certain type
