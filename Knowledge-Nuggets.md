@@ -133,7 +133,7 @@ func handle_thingies(thingies: Dict):
    casted = cast(List[Thingie], extra_thingies)
    reveal_type(casted)  # <-- Mypy says this is a List[Thingie].
 ```
-So the basic morale of this story is: hunt down and destroy all occurrences of 'Any' in your code and you will get the maximum benefit from type checking.
+So the basic moral of the story is: hunt down and destroy all occurrences of 'Any' in your code and you will get the maximum benefit from type checking.
 
 👍0
 
