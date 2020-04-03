@@ -91,8 +91,8 @@ One common example is objects contained in a dict:
 ```python
 
 func handle_thingies(thingies: Dict):
-   # Mypy was not told what types the 'thingies' dict contains, so it will consider its
-   # members to be 'Any'.
+   # This argument declaration doesn't specify the types the 'thingies' dict
+   # contains, so Mypy will consider its members to be 'Any'.
 
    thingie1 = thingies['first']
    reveal_type(thingie1)  # <-- Mypy will tell us thingie1 is 'Any' here.
