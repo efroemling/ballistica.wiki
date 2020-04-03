@@ -90,27 +90,49 @@ Once you have familiarized yourself with [checking variable types](#mypy-getting
 One common example is objects contained in a dict:
 ```python
 
-func handle_objs(thingies: Dict) -> None:
-   # Mypy was not told what types this dict contains, so its members will be 'Any'.
+func handle_thingies(thingies: Dict):
+   # Mypy was not told what types the 'thingies' dict contains, so it will consider its
+   # members to be 'Any'.
+
    thingie1 = thingies['first']
+   reveal_type(thingie1)  # <-- Mypy will tell us 'Any' here.
 
-   reveal_type(thingie1)  # <-- Mypy tells us here that thingie1 is 'Any'
-
-   # If we do something illegal with thingie1, Mypy will not warn us because
+   # Now if we do something illegal with thingie1, Mypy will not warn us because
    # it doesn't know what type thingie1 is, so it has no idea what is ok to do.
-   thingie1.method_that_doesnt_exist()
+   thingie1.method_that_doesnt_exist()  # <-- 'this is fine!' says Mypy.
 
    # We can improve the situation by telling Mypy what type thingie1 is.
    # One way to do this is with the 'assert' statement, (as discussed in
    # one of the previous examples). This has the added benefit of double-checking
-   # at runtime that the object is actually the type we assume it is.
+   # in debug builds that the object is actually the type we assume it is.
    assert isinstance(thingie1, Thingie)
-   reveal_type(thingie1)  # <-- Now Mypy knows thingie1 is a Thingie
-   thingie1.method_that_doesnt_exist()  # <-- And it will correctly find this problem now.
+   reveal_type(thingie1)  # <-- Now Mypy knows thingie1 is a Thingie.
+   thingie1.method_that_doesnt_exist()  # <-- And Mypy will correctly find this problem now.
 
+   # We could also give our variable a type when we declare it.
+   # Mypy considers everything in thingies to be 'Any' so it assumes this
+   # assignment is valid.
+   thingie2: Thingie = thingies['second']
 
+   # Note that it could still be good to add an assert() statement as a runtime
+   # sanity check in this case, since Mypy thinking something is a certain type
+   # does not necessarily mean that's what it will be at runtime. assert() statements
+   # can help make sure the type-checking world and runtime world are actually in sync.
+   assert isinstance(thingie2, Thingie)  # Just checking!
 
+   # One more tool for wrangling types is the 'cast' function in the typing module.
+   # At runtime this simply returns the object passed to it, but it makes the type checker
+   # change the type it thinks an object is.
+   from typing import cast, List
+   extra_thingies = thingies['extras']
+   reveal_type(extra_thingies)  # <-- Once again Mypy thinks this is 'Any'.
+   extra_thingies2 = cast(List[Thingie], extra_thingies)
+   reveal_type(extra_thingies2)  # <-- Now Mypy says this is a List[Thingie].
+
+   # Note that it seems a new variable name must be used for the result of the cast;
+   # if extra_thingies is reassigned to instead, it seems to remain as Any.
 ```
+So the basic morale of this story is: hunt down and destroy all occurrences of 'Any' in your code and you will get the maximum benefit from type checking.
 
 👍0
 
