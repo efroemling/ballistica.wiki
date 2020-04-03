@@ -73,9 +73,16 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
       "copyright_checks": false
     }
     ```
-    Now if we run `make update` again, it should go through; hooray!
-- At this point, we're ready to go. Run `make prefab-debug` from the command line, and the game should build and launch. You should now be able to create a new game playlist, add your game to it, and see a lovely 'HELLO WORLD!!!!' on-screen when the game starts.
+    Now if we run `make update` again, it should go through. Hooray!
+- At this point, we're ready to go. Run `make prefab-debug` from the command line, and the game should build and launch. You should now be able to create a new game playlist, add your game to it, and see a lovely 'HELLO WORLD!!!!' on-screen when the game is played.
+
 - To make changes, simply edit your file (try changing the screen message from 'HELLO WORLD' to 'HELLO WORLD 2'), save the file, and re-run `make prefab-debug`.
+
+- This is also a good time to try out Ballistica's new type/lint checking. These checks can catch lots of errors for you without needing to run the game.
+    - In your terminal, type `make check`. This will run all checks on all code. This may take a while the first time it is run, but it should be much faster on subsequent runs. If you entered the code as provided here, you should see no errors.
+    - Now let's add an error. Rename the ba.screenmessage() call to something incorrect like ba.zcreenmessage() and run `make check` again. You should see that both [Mypy](https://mypy-lang.org) and [Mypy](https://mypy-lang.org) inform you that module 'ba' has no 'zcreenmessage' member.
+    - These sort of checks can help you write code much more efficiently since you don't need to launch the game to catch many errors. Learn more about checks [here](https://github.com/efroemling/ballistica/wiki/Getting-Started#checking) or in other tips on this page.
+
 - Enjoy!! You may now want to read through some of the remaining tips on this page to learn more about the typing system and other changes in Ballistica compared to old BombSquad.
 
 👍0
