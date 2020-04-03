@@ -4,8 +4,15 @@ I'm going to attempt to keep this pretty freeform and open to the public, so ple
 
 # Launch!!!
 
-Things will probably be a bit chaotic over the coming days, so check this page often for updates.
+Well, here we go. Things will probably be a bit chaotic over the coming days, so check this page often for updates.
+
+# Build Status: ABANDON ALL HOPE, YE WHO ENTER HERE.
+Please be aware that Ballistica builds are very much alpha quality right now. They should launch, and you should be able to spin up some game types, but many, many things will not work. I have been mostly focused on getting this repo and docs up, but over the coming days I will be constantly improving the builds. So a few quick notes:
+
+- Please do not create issues for the game in this repo just yet. I'm very much aware of what's broken, so it would just be extra noise. I'll say when it's reasonable to start doing so.
+- Please do not yet attempt to actually play the game with friends. This will lead to anger; anger leads to hate; hate leads to... suffering.  
+
 
 # Questions / Answers
-If something isn't covered in the [Project ReadMe](https://github.com/efroemling/ballistica/blob/master/README.md), please feel free to ask questions here. (or send them to support@froemling.net). I will try to post answers if/when possible.
+If something isn't covered in the [Project ReadMe](https://github.com/efroemling/ballistica/blob/master/README.md) or this wiki, please feel free to ask about it here. (or send questions to support@froemling.net). I will try to post answers if/when possible.
 - Why is the sky blue? This is just an example question.
