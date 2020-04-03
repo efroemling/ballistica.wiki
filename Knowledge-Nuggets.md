@@ -19,8 +19,61 @@ Is there something you'd like to see here? Add it to this list or increment the 
 ***
 
 ## Hello World: Creating a New Game Type
-Blah blah blah
- 
+Let's just jump in and create a new game under the Ballistica system, shall we? This process is a little different than the old BombSquad setup, so this is a good thing to start with.
+
+- First, make sure you've got Ballistica working by following the steps in [[Getting Started]]. You should be able to run `make prefab-debug` or `make prefab-release` and get a running game.
+- Now create a file at `assets/src/ba_data/python/mygame.py`. Paste the following code into it:
+    ```python
+    """Defines a lovely custom game."""
+
+    # ba_meta require api 6
+
+    from __future__ import annotations
+
+    from typing import TYPE_CHECKING
+
+    from bastd.game.capturetheflag import CaptureTheFlagGame
+    import ba
+
+    if TYPE_CHECKING:
+        pass
+
+
+    # ba_meta export game
+    class MyGame(CaptureTheFlagGame):
+        """My first ballistica game!"""
+
+        @classmethod
+        def get_name(cls) -> str:
+            return 'My Game!'
+
+        def on_transition_in(self) -> None:
+            super().on_transition_in()
+            ba.screenmessage('HELLO WORLD!!!!', color=(0, 1, 0))
+
+    ```
+- Some of this code may look familiar, but what is that weird type-checking and ba_meta stuff?
+   - The `__future__` and `TYPE_CHECKING` lines are some basic boilerplate to support our fancy new type-checking setup. You could leave these out if you want, but I would highly suggest giving type-checking a try. Learn more about what those lines mean [here](#python-type-checking-boilerplate).
+   - The `ba_meta` lines are how we inform the Ballistica engine of what our module provides for it. Learn more about the meta tag system [here](https://github.com/efroemling/ballistica/wiki/Meta-Tag-System).
+
+- The rest of the code should be pretty straightforward. We pull in the standard CaptureTheFlagGame and make our own subclass of it with a custom name and add a message printed to the screen when the game becomes visible.
+
+- Note that we're writing the script in the src directory, so we have to add it to the build system so it will get packaged into whichever version of the game we build. To do that, we simply run `make update` in a terminal. See [this](https://github.com/efroemling/ballistica/wiki/Getting-Started#updating) for more about the update command. However, this command will result in the following error:
+    ```
+    Found erroneous lines requiring manual correction:
+    assets/src/ba_data/python/mygame.py:1: Expected line to be:
+      # Copyright (c) 2011-2020 Eric Froemling
+    NOTE: You can disable copyright checks by adding "copyright_checks": false
+    to the root dict in config/localconfig.json.
+    see https://github.com/efroemling/ballistica/wiki/Knowledge-Nuggets#hello-world-creating-a-new-game-type
+    ```
+   The updater script also checks to make sure that all scripts in the game contain the standard copyright lines, and it is complaining that they are missing here. As a modder, you shouldn't need to care about this, so you can disable this check by creating a config/localconfig.json file containing the following:
+    ```json
+    {
+      "copyright_checks": false
+    }
+    ```
+
 👍0
 
 ## Mypy: Getting a Variable's Type
