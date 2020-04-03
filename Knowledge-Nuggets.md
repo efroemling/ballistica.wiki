@@ -32,7 +32,7 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
 
     from typing import TYPE_CHECKING
 
-    from bastd.game.capturetheflag import CaptureTheFlagGame
+    from bastd.game.deathmatch import DeathMatchGame
     import ba
 
     if TYPE_CHECKING:
@@ -40,7 +40,7 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
 
 
     # ba_meta export game
-    class MyGame(CaptureTheFlagGame):
+    class MyGame(DeathMatchGame):
         """My first ballistica game!"""
 
         @classmethod
@@ -73,6 +73,8 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
       "copyright_checks": false
     }
     ```
+    Now if we run `make update` again, it should go through; hooray!
+- At this point, we're ready to go. Run `make prefab-debug` from the command line, and the game should build and launch. You should now be able to create a new game playlist, add your game to it, and 
 
 👍0
 
