@@ -1,4 +1,4 @@
-Even though scripted code such as Python can be edited with nothing more than Notepad.exe, having a good set of tools to work with can make a huge difference. Ballistica aims to include a good set of [command line tools](https://github.com/efroemling/ballistica/wiki/Getting-Started#checking) as a foundation, but having a good editor/IDE set up can be even more beneficial.
+Even though script code such as Python can be edited with nothing more than Notepad.exe, having a good set of tools to work with can make a huge difference. Ballistica aims to include a good set of [command line tools](https://github.com/efroemling/ballistica/wiki/Getting-Started#checking) as a foundation, but having a good editor/IDE set up can be even more beneficial.
 
 This page is intended to cover specifics of using different editors with the project. If you have a favorite editor that works well with Python, feel free to add it here.
 
