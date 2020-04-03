@@ -95,7 +95,7 @@ func handle_thingies(thingies: Dict):
    # members to be 'Any'.
 
    thingie1 = thingies['first']
-   reveal_type(thingie1)  # <-- Mypy will tell us thingie1 is 'Any'.
+   reveal_type(thingie1)  # <-- Mypy will tell us thingie1 is 'Any' here.
 
    # Now if we do something illegal with thingie1, Mypy will not warn us because
    # it doesn't know what type thingie1 is, so it has no idea what is ok to do.
