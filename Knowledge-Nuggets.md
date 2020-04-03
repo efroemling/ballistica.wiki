@@ -53,7 +53,7 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
 
     ```
 - Some of this code may look familiar, but what is that weird type-checking and ba_meta stuff?
-   - The `__future__` and `TYPE_CHECKING` lines are some basic boilerplate to support our fancy new type-checking setup. You could leave these out if you want, but I would highly suggest giving type-checking a try. Learn more about what those lines mean [here](#python-type-checking-boilerplate).
+   - The `__future__` and `TYPE_CHECKING` lines are some basic boilerplate to support our fancy new type-checking setup. You could leave these out if you want, but I would highly suggest giving type-checking a try. Learn more about what those lines do [here](#python-type-checking-boilerplate).
    - The `ba_meta` lines are how we inform the Ballistica engine of what our module provides for it. Learn more about the meta tag system [here](https://github.com/efroemling/ballistica/wiki/Meta-Tag-System).
 
 - The rest of the code should be pretty straightforward. We pull in the standard CaptureTheFlagGame and make our own subclass of it that prints 'HELLO WORLD!!!!' to the screen when it first appears.
