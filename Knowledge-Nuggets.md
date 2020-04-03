@@ -121,8 +121,8 @@ func handle_thingies(thingies: Dict):
    assert isinstance(thingie2, Thingie)  # Just checking!
 
    # One more tool for wrangling types is the 'cast' function in the typing module.
-   # At runtime this simply returns the object passed to it, but it makes the type checker
-   # change the type it thinks an object is.
+   # At runtime this simply returns the object passed to it, but in type checking
+   # it changes the type an object is considered to be.
    from typing import cast, List
    extra_thingies = thingies['extras']
    reveal_type(extra_thingies)  # <-- Once again Mypy thinks this is 'Any'.
