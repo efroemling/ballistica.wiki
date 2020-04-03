@@ -2,6 +2,7 @@ This page contains snippets of useful knowledge and tips related to Ballistica d
 Feel free to add your own here or upvote existing ones by incrementing the 👍 count next to them (just once per tip please). I will use upvote counts to help organize the tips by usefulness.
 
 ### Nugget List:
+- [Hello World: Creating a New Game Type](#hello-world-creating-a-new-game-type)
 - [Mypy: Getting a Variable's Type](#mypy-getting-a-variables-type)
 - [Debug-Only Python Code](#debug-only-python-code)
 - [Beware The 'Any' Type](#beware-the-any-type)
@@ -16,6 +17,11 @@ Is there something you'd like to see here? Add it to this list or increment the 
 - How do I create my own Spaz type? 👍 0
 
 ***
+
+## Hello World: Creating a New Game Type
+Blah blah blah
+ 
+👍0
 
 ## Mypy: Getting a Variable's Type
 When using [Mypy](https://mypy-lang.org) to perform static type-checking on Python code, one of the most basic and important things to be able to do is determine the static type of a variable as Mypy sees it.
