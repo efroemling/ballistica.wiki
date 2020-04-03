@@ -4,7 +4,7 @@ Feel free to add your own here or upvote existing ones by incrementing the 👍 
 ### Nugget List:
 - [Mypy: Getting a Variable's Type](#mypy-getting-a-variables-type)
 - [Debug-Only Python Code](#debug-only-python-code)
-- [Beware The Any Type](#beware-the-any-type)
+- [Beware The 'Any' Type](#beware-the-any-type)
 - [Python Type-Checking Boilerplate](#python-type-checking-boilerplate)
 - [Data Classes are Handy](#data-classes-are-handy)
 - [Enums are Handy](#enums-are-handy)
@@ -84,7 +84,7 @@ With any code such as this, it is extremely important that no actual logic be af
 
 👍0
 
-## Beware The Any Type
+## Beware The 'Any' Type
 Once you have familiarized yourself with [checking variable types](#mypy-getting-a-variables-type), the next important thing to remember with type checking to make sure things actually *have* types. There is a special 'Any' type which Mypy will give variables when it doesn't know what type they are. Mypy will never generate errors for 'Any' variables since it doesn't know what is or is not valid for those objects, and thus the benefit of type checking is lost on that code. For type checking to work well, it is important to watch out for 'Any' values and inform Mypy what types they are supposed to be.
 
 One common example is objects contained in a dict:
