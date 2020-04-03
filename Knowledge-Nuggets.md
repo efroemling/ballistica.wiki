@@ -119,8 +119,9 @@ func handle_thingies(thingies: Dict):
 
    # Note that it could still be good to add an assert() statement as a runtime
    # sanity check in this case, since Mypy thinking something is a certain type
-   # does not necessarily mean that's what it will be at runtime. assert() statements
-   # can help make sure the type-checking world and runtime world are actually in sync.
+   # does not necessarily mean that's what it will be at runtime. Liberal use
+   # of assert() statements can help make sure the type-checking world and
+   # runtime world are properly in sync.
    assert isinstance(thingie2, Thingie)  # Just checking!
 
    # One more tool for wrangling types is the 'cast' function in the typing module.
