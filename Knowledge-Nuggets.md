@@ -107,7 +107,7 @@ func handle_thingies(thingies: Dict):
    # in debug builds that the object is actually the type we assume it is.
    assert isinstance(thingie1, Thingie)
    reveal_type(thingie1)  # <-- Now Mypy knows thingie1 is a Thingie.
-   thingie1.method_that_doesnt_exist()  # <-- And Mypy will correctly find this problem now.
+   thingie1.method_that_doesnt_exist()  # <-- Now Mypy will correctly error here.
 
    # We could also give our variable a type when we declare it.
    # Mypy considers everything in thingies to be 'Any' so it assumes this
