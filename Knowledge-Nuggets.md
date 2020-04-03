@@ -130,11 +130,8 @@ func handle_thingies(thingies: Dict):
    from typing import cast, List
    extra_thingies = thingies['extras']
    reveal_type(extra_thingies)  # <-- Once again Mypy thinks this is 'Any'.
-   extra_thingies2 = cast(List[Thingie], extra_thingies)
-   reveal_type(extra_thingies2)  # <-- Now Mypy says this is a List[Thingie].
-
-   # Note that it seems a new variable name must be used for the result of the cast;
-   # if extra_thingies is reassigned to instead, it seems to remain as Any.
+   casted = cast(List[Thingie], extra_thingies)
+   reveal_type(casted)  # <-- Mypy says this is a List[Thingie].
 ```
 So the basic morale of this story is: hunt down and destroy all occurrences of 'Any' in your code and you will get the maximum benefit from type checking.
 
