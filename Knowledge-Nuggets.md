@@ -99,6 +99,8 @@ func handle_thingies(thingies: Dict):
 
    # Now if we do something illegal with thingie1, Mypy will not warn us because
    # it doesn't know what type thingie1 is, so it has no idea what is ok to do.
+   # We won't know about this problem until we hit it at runtime, which is what
+   # type-checking is supposed to save us from.
    thingie1.method_that_doesnt_exist()  # <-- 'this is fine!' says Mypy.
 
    # We can improve the situation by telling Mypy what type thingie1 is.
