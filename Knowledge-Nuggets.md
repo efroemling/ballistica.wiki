@@ -13,7 +13,7 @@ Feel free to add your own here or upvote existing ones by incrementing the 👍 
 - [Python Cache Files and Release Builds](#python-cache-files-and-release-builds)
 
 ### Wish List:
-Is there something you'd like to see here? Add it to this list or increment the 👍 count on an existing one.
+Is there something you'd like to see here? Add it to this list or increment the 👍 count on an existing wishlist item.
 - How do I create my own Spaz type? 👍 0
 
 ***
