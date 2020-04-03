@@ -85,7 +85,7 @@ With any code such as this, it is extremely important that no actual logic be af
 👍0
 
 ## Beware The 'Any' Type
-Once you have familiarized yourself with [checking variable types](#mypy-getting-a-variables-type), the next important thing to remember with type checking to make sure things actually *have* types. There is a special 'Any' type which Mypy will give variables when it doesn't know what type they are. Mypy will never generate errors for 'Any' variables since it doesn't know what is or is not valid for those objects, and thus the benefit of type checking is lost on that code. For type checking to work well, it is important to watch out for 'Any' values and inform Mypy what types they are supposed to be.
+Once you have familiarized yourself with [checking variable types](#mypy-getting-a-variables-type), the next important thing to remember with type checking to make sure things actually *have* types. There is a special 'Any' type which Mypy will give variables when it doesn't know what type they are. Mypy will never generate errors for 'Any' variables since it doesn't know what is or is not valid for those objects, and thus that code does not benefit at all from type checking. For type checking to work well, it is important to watch out for 'Any' values and inform Mypy what types they are supposed to be.
 
 One common example is objects contained in a dict:
 ```python
