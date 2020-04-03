@@ -103,10 +103,10 @@ func handle_thingies(thingies: Dict):
    # type-checking is supposed to save us from.
    thingie1.method_that_doesnt_exist()  # <-- 'this is fine!' says Mypy.
 
-   # We can improve the situation by telling Mypy what type thingie1 is.
-   # One way to do this is with the 'assert' statement, (as discussed in
-   # one of the previous examples). This has the added benefit of double-checking at
-   # runtime in debug builds that the object is actually the type we think it is.
+   # We can improve the situation by telling Mypy what type thingie1 is. One
+   # way to do this is with the 'assert' statement, (as discussed in a previous
+   # example). This has the added benefit of double-checking at runtime in
+   # debug builds that the object is actually the type we think it is.
    assert isinstance(thingie1, Thingie)
    reveal_type(thingie1)  # <-- Now Mypy knows thingie1 is a Thingie.
    thingie1.method_that_doesnt_exist()  # <-- Now Mypy will correctly error here.
