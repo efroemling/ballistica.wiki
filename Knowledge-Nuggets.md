@@ -74,7 +74,9 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
     }
     ```
     Now if we run `make update` again, it should go through; hooray!
-- At this point, we're ready to go. Run `make prefab-debug` from the command line, and the game should build and launch. You should now be able to create a new game playlist, add your game to it, and 
+- At this point, we're ready to go. Run `make prefab-debug` from the command line, and the game should build and launch. You should now be able to create a new game playlist, add your game to it, and see a lovely 'HELLO WORLD!!!!' on-screen when the game starts.
+- To make changes, simply edit your file (try changing the screen message from 'HELLO WORLD' to 'HELLO WORLD 2'), save the file, and re-run `make prefab-debug`.
+- Enjoy!! You may now want to read through some of the remaining tips on this page to learn more about the typing system and other changes in Ballistica compared to old BombSquad.
 
 👍0
 
