@@ -22,7 +22,7 @@ Is there something you'd like to see here? Add it to this list or increment the 
 Let's just jump in and create a new game under the Ballistica system, shall we? This process is a little different than the old BombSquad setup, so this is a good thing to start with.
 
 - First, make sure you've got Ballistica working by following the steps in [[Getting Started]]. You should be able to run `make prefab-debug` or `make prefab-release` and get a running game.
-- Now create a file at `assets/src/ba_data/python/mygame.py`. Paste the following code into it:
+- Now create a file at `assets/src/ba_data/python/mygame.py` (or whatever name you want to use). Paste the following code into it:
     ```python
     """Defines a lovely custom game."""
 
