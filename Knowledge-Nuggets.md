@@ -3,6 +3,7 @@ Feel free to add your own here or upvote existing ones by incrementing the 👍 
 
 ### Nugget List:
 - [Hello World: Creating a New Game Type](#hello-world-creating-a-new-game-type)
+- [Hooray For Auto-Formatting!](#hooray-for-auto-formatting)
 - [Mypy: Getting a Variable's Type](#mypy-getting-a-variables-type)
 - [Debug-Only Python Code](#debug-only-python-code)
 - [Beware The 'Any' Type](#beware-the-any-type)
@@ -87,6 +88,64 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
 - Enjoy!! You may now want to read through some of the remaining tips on this page to learn more about the typing system and other changes in Ballistica compared to old BombSquad.
 
 👍0
+
+## Hooray For Auto Formatting!
+If you're like me, you're a bit OCD about keeping code consistent. I used to waste lots of time manually updating code whenever my style choices would evolve: adding spaces after commas in argument lists, lining multi-line statements up cleanly, etc.
+
+A few developments have helped cut down on time spent on things like this. For one, adopting [coding standards](https://github.com/efroemling/ballistica/wiki/Coding-Style-Guide#python-guidelines) such as [Pep-8](https://www.python.org/dev/peps/pep-0008/) has helped avoid wasting time noodling code styling, since most everything from spacing to capitalization is clearly defined in these standards.
+
+More importantly though, auto-formatting has been a life-changer. I now never even think about formatting and just regularly run auto-formatting as part of my workflow. This has been set up for the project to conform to our chosen standards and can be easily run from the root level Makefile.
+
+So now you can write a completely ugly bit of code such as this:
+```python
+self._score_text=ba.NodeActor(ba.newnode('text',attrs={'h_attach':'left','v_attach':'top','h_align':'right','v_align':'center','maxwidth':maxwidth,'vr_depth': 2,'scale':self._scale*0.9,'text':'','shadow':1.0 if vrmode else 0.5,'flatness':flatness,'color':clr}))
+
+```
+And then save your file and run 'make format' from the command line at the project root. (this may take a while the first time you run it but should be nearly instantaneous in subsequent runs).
+
+Reload your file (if your editor doesn't do this for you) and you'll now see nicely formatted code:
+```python
+self._score_text = ba.NodeActor(
+    ba.newnode('text',
+               attrs={
+                   'h_attach': 'left',
+                   'v_attach': 'top',
+                   'h_align': 'right',
+                   'v_align': 'center',
+                   'maxwidth': maxwidth,
+                   'vr_depth': 2,
+                   'scale': self._scale * 0.9,
+                   'text': '',
+                   'shadow': 1.0 if vrmode else 0.5,
+                   'flatness': flatness,
+                   'color': clr
+               }))
+```
+Ballistica's Python formatting is handled by [yapf](https://github.com/google/yapf). It generally does a good job, but there may be cases such as formatted data where you want it to leave some code alone. You can tell yapf to ignore a single statement by adding `# yapf: disable` at the end of it:
+```python
+    archs = {
+        'x86': {'prefix': 'x86-', 'libmain': 'libmain_x86.so'},
+        'arm': {'prefix': 'arm-', 'libmain': 'libmain_arm.so'},
+        'arm64': {'prefix': 'aarch64-', 'libmain': 'libmain_arm64.so'},
+        'x86-64': {'prefix': 'x86_64-', 'libmain': 'libmain_x86-64.so'}
+    }  # yapf: disable
+```
+You can also tell it to ignore entire sections of code by placing disable and enable statements:
+```python
+   # yapf: disable
+    archs_x86 = {
+        'x86': {'prefix': 'x86-', 'libmain': 'libmain_x86.so'},
+        'x86-64': {'prefix': 'x86_64-', 'libmain': 'libmain_x86-64.so'}
+    }
+    archs_arm = {
+        'arm': {'prefix': 'arm-', 'libmain': 'libmain_arm.so'},
+        'arm64': {'prefix': 'aarch64-', 'libmain': 'libmain_arm64.so'},
+    }
+    # yapf: enable
+```
+
+👍0
+
 
 ## Mypy: Getting a Variable's Type
 Type checking helps you write better code by keeping track of the types that your variables are associated with and informing you if you are doing something illegal with those types (trying to add an int and a string, trying to pass a string argument to a function that expects a float, etc.). Without type checking, errors such as these may go unnoticed until the next time you run the code.
