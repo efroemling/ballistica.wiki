@@ -1,8 +1,8 @@
-## Welcome to the Ballistica Wiki!
+# Welcome to the Ballistica Wiki!
 
 I'm going to attempt to keep this pretty freeform and open to the public, so please feel free to add your own docs here or improve existing ones. We'll see how that goes. I'll switch this to private if it gets abused, so please don't be *that* person.
 
-# And we're live!
+# And We're Live!
 
 Well, here we go. Things will probably be a bit chaotic over the coming days, so check this page often for updates (and do `git pull` often on your repos to pick up fixes as they come in).
 
