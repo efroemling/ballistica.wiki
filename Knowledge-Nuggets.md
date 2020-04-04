@@ -89,7 +89,8 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
 👍0
 
 ## Mypy: Getting a Variable's Type
-When using [Mypy](https://mypy-lang.org) to perform static type-checking on Python code, one of the most basic and important things to be able to do is determine the static type of a variable as Mypy sees it.
+Type checking helps you write better code by keeping track of the types that your variables are associated with and informing you if you are doing something illegal with those types (trying to add an int and a string, trying to pass a string argument to a function that expects a float, etc.). Without type checking, errors such as these may go unnoticed until the next time you run the code.
+When using [Mypy](https://mypy-lang.org) to perform static type-checking on Python code, one of the most basic and important things to do is ask Mypy what type it thinks a variable currently is.
 
 Say we have the following code:
 ```python
