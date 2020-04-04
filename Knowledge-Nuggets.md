@@ -158,6 +158,27 @@ mylist = [
 ]
 ```
 
+To help the auto-formatter out, avoid the use of backslash \ for line continuation whenever possible.
+  ```python
+  # Don't do this.
+  # (running 'make format' will ignore these lines due to the '\'s)
+
+  from typing import Any, Optional, Dict, Union, Iterable, ClassVar, \
+       List, Set, Mapping, Tuple
+
+  my_val = first_value + second_value + third_value + fourth_value \
+       + fifth_value + sixth_value + seventh_value + eighth_value
+
+  # Do this.
+  # (running 'make format' will keep these lines nice and pretty for you)
+  
+  from typing import (Any, Optional, Dict, Union, Iterable, ClassVar,
+                      List, Set, Mapping, Tuple)
+
+  my_val = (first_value + second_value + third_value + fourth_value
+            + fifth_value + sixth_value + seventh_value + eighth_value)
+
+  ```
 👍0
 
 
