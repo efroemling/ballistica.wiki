@@ -25,7 +25,7 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
 - First, make sure you've got Ballistica working by following the steps in [[Getting Started]]. You should be able to run `make prefab-debug` or `make prefab-release` and get a running game.
 - Now create a file at `assets/src/ba_data/python/mygame.py` (or whatever name you want to use). Paste the following code into it:
     ```python
-    """A module containing a lovely custom game."""
+    """Hello world example module."""
 
     # ba_meta require api 6
 
