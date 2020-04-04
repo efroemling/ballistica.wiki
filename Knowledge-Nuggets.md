@@ -148,7 +148,8 @@ You can also tell it to ignore entire sections of code by placing disable and en
 
 
 ## Mypy: Getting a Variable's Type
-Type checking helps you write better code by keeping track of the types that your variables are associated with and informing you if you are doing something illegal with those types (trying to add an int and a string, trying to pass a string argument to a function that expects a float, etc.). Without type checking, errors such as these may go unnoticed until the next time you run the code.
+Type checking helps you write better code by keeping track of your variable and function types for you and informing you if you are doing something illegal with them (trying to add an int and a string, trying to pass a string argument to a function that expects a float, etc.). Without type checking, errors such as this can go unnoticed until the next time you run the code.
+
 When using [Mypy](https://mypy-lang.org) to perform static type-checking on Python code, one of the most basic and important things to do is ask Mypy what type it thinks a variable currently is.
 
 Say we have the following code:
