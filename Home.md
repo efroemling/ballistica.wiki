@@ -2,15 +2,17 @@
 
 I'm going to attempt to keep this pretty freeform and open to the public, so please feel free to add your own docs here or improve existing ones. We'll see how that goes. I'll switch this to private if it gets abused, so please don't be *that* person.
 
-# Launch!!!
+# And we're live!
 
 Well, here we go. Things will probably be a bit chaotic over the coming days, so check this page often for updates.
 
-# Build Status: ABANDON ALL HOPE, YE WHO ENTER HERE.
+# Build Status: Getting better...
 Please be aware that Ballistica builds are very much alpha quality right now. They should launch, and you should be able to spin up some game types, but many, many things will not work. I have been mostly focused on getting this repo and docs completed, but over the coming days I will refocus my attention on getting the builds bug free. 
 
-### A few notes:
+### Status News:
+- Master-server communication should now be working. This means you should be able to join public parties, etc.
 
+### A few general notes:
 - Please do not create issues for the game in this repo just yet. I'm very much aware of what's broken, so it would just add extra noise. I'll say when it's reasonable to start doing so.
 - Please do not yet attempt to actually play these builds with friends. You will hit bugs. Bugs lead to anger; anger leads to hate; hate leads to... suffering. I'm hopeful I should be able to chew through most of these in a matter of days, so stay tuned. As you'll see in the [[Roadmap]], my immediate plans are to chew through bugs until this is ready to replace BombSquad 1.4. Hopefully that won't take too long.
 - Builds right now only cover Mac, Windows, and Linux. I will be adding Android soon, once things are in a mostly-working state.
