@@ -33,8 +33,8 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
 
     from typing import TYPE_CHECKING
 
-    from bastd.game.deathmatch import DeathMatchGame
     import ba
+    from bastd.game.deathmatch import DeathMatchGame
 
     if TYPE_CHECKING:
         pass
