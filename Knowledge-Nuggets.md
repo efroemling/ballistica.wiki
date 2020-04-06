@@ -487,7 +487,7 @@ def spawn_bomb(where: SpawnPos) -> None:
 # This time around, the error on the second line gets picked up
 # by type-checking; no need to run the code.
 spawn_bomb(SpawnPos.TOP_LEFT)
-spawn_bomb(SpawnPos.CENTER_LEFT)  # OOPS; not a valid value.
+spawn_bomb(SpawnPos.CENTER_LEFT)  # OOPS; not a valid value (says Mypy).
 ```
 Now `make check` should ensure that all calls to spawn_bomb() are getting passed valid SpawnPos objects, so if we add or remove values from SpawnPos we can instantly see which code needs to be updated.
 
