@@ -8,12 +8,12 @@ The root project Makefile contains several targets used to check code. You can r
 If you plan on contributing code to the project, please familiarize yourself with these guidelines, as I may ask you to rework code that does not conform to them. If you are simply hacking around for fun, feel free to ignore all of this (though I would still recommend reading them for personal benefit).
 
 ### Base Guidelines
-- Follow all rules in [Pep-8](https://www.python.org/dev/peps/pep-0008/), Python's official style guide. This covers many areas such as capitalization, spacing, and naming conventions.
+- Follow all rules in [PEP-8](https://www.python.org/dev/peps/pep-0008/), Python's official style guide. This covers many areas such as capitalization, spacing, and naming conventions.
 - In addition, follow the [Google Python Style Guide](http://google.github.io/styleguide/pyguide.html) when possible (minus the exceptions listed below). This includes many smart coding practices which help keep things readable and maintainable by others.
 
 ### Some Exceptions, Clarifications, and Additions:
-- Note that our auto-formatting will handle a large amount of PEP-8 compliance. Run 'make format' in a terminal in the root of the project to auto-format everything. This will take a little longer the first time you run it but should be very fast afterwards. Remember to reload your files after you do this if your editor doesn't do so automatically. It can sometimes be convenient to code 'quick and dirty' and rely on this auto-formatting to make things pretty afterwards.
-- Maximum line length is 79, as per PEP-8. This should generally be handled by auto-formatting, but sometimes you may be required to break up long strings/etc. I used to be against the idea of limiting line lengths based on arbitrary technical limitations of long-obsolete equipment, but I've come to see it as more of an agreed-upon standard allowing multiple editors to be set up side by side while ensuring that all code is visible. And I think it subtly encourages some good coding practices such as avoiding excessive nested conditionals since that results in very cramped looking code.
+- Note that our auto-formatting will handle a large amount of [PEP-8](https://www.python.org/dev/peps/pep-0008/) compliance. Run `make format` in a terminal in the root of the project to auto-format everything. This will take a little longer the first time you run it but should be very fast afterwards. Remember to reload your files after you do this if your editor doesn't do so automatically. It can sometimes be convenient to code 'quick and dirty' and rely on this auto-formatting to make things pretty afterwards.
+- Maximum line length is 79, as per [PEP-8](https://www.python.org/dev/peps/pep-0008/). This should generally be handled by auto-formatting, but sometimes you may be required to break up long strings/etc. I used to be against the idea of limiting line lengths based on arbitrary technical limitations of long-obsolete equipment, but I've come to see it as more of an agreed-upon standard allowing multiple editors to be set up side by side while ensuring that all code is visible. And I think it subtly encourages some good coding practices such as avoiding excessive nested conditionals since that results in very cramped looking code.
 - Use spaces, not tabs, and 4 spaces per indentation level.
 - Avoid wildcard imports (`from foo import *`) because it makes it unclear which names are present and where names came from.
 - [Section 2.2](http://google.github.io/styleguide/pyguide.html#22-imports) of Google's style guide states to never import classes or functions directly, but this is allowed in Ballistica, as I feel it is often the cleanest looking option for working with the game's package hierarchies.
@@ -40,7 +40,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
 - [Section 3.10](http://google.github.io/styleguide/pyguide.html#310-strings) of Google's style guide says to use the `format` method or `%` operator for formatting strings. Since Ballistica is using newer versions of Python, [f-strings](https://www.python.org/dev/peps/pep-0498/) are available and preferred, as they are generally more efficient and more readable. 
 - Whenever possible, avoid the use of backslash \ for line continuation. In many cases parentheses can be used instead, which will allow automatic formatting to work much better.
   ```python
-  # Don't do this.
+  # Don't do this:
   # (running 'make format' will ignore these lines due to the '\'s)
 
   from typing import Any, Optional, Dict, Union, Iterable, ClassVar, \
@@ -49,7 +49,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
   my_val = first_value + second_value + third_value + fourth_value \
        + fifth_value + sixth_value + seventh_value + eighth_value
 
-  # Do this.
+  # Do this:
   # (running 'make format' will keep these lines nice and pretty for you)
   
   from typing import (Any, Optional, Dict, Union, Iterable, ClassVar,
