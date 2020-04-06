@@ -1,5 +1,5 @@
 ## Overview
-Ballistica consists of two layers; a low level layer written in C++ and a high level layer written in Python. Things such as rendering and physics calculations happen in the low level layer, and things such as game and ui logic happen in the Python layer. For modding purposes, the Python layer is the only really relevant one (at least for now).
+Ballistica consists of two layers; a low level layer written in C++ and a high level layer written in [Python](https://www.python.org). Things such as rendering and physics calculations happen in the low level layer, and things such as game and ui logic happen in the Python layer. For modding purposes, the Python layer is the only really relevant one (at least for now).
 
 ## Ballistica vs. Original BombSquad
 This is a high level list of some of the tech changes in Ballistica vs. the original BombSquad scripting layer. For detailed changes you can look at the [ChangeLog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md), though admittedly not all Ballistica changes made it in there. In future incremental updates that list should hopefully be more exhaustive.
