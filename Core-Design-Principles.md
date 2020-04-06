@@ -14,3 +14,7 @@ Although Ballistica is technically an engine, it is unique in its scope compared
 - A 'hand-crafted', 'stop-motion' look. To achieve this, it is important to build objects in real life out of clay, building blocks, or common household items and recreate them as 3d models using photogrammetry. Any tools and workflows should be built keeping this style target in mind.
 - While realism and visual quality is important, the designs themselves should feel simple and unpolished; like a diorama built by a child for use with their action figures or handmade clay characters. The look should evoke a feeling of playtime and silly fun.
 - It is certainly possible to create other styles within the engine, but elements matching the above descriptions will be prioritized in any sort of public asset listings, in-game marketplaces, rating systems, etc.
+
+
+## Tech
+- Limited size 'tabletop' worlds with single 3/4 perspective vantage point. It should be assumed that most everything in play will be visible in camera at a given time, and the available space to fill is limited, so optimizations such as frustum culling or selective simulation can be skipped. The visible space to fill is limited, so techniques such as tiling of models or textures can largely be avoided in favor of unique elements throughout. Background models and shaders can be 'cheated to camera' since camera position will not vary significantly aside from sliding side-to-side or up-and-down or zooming in and out.
