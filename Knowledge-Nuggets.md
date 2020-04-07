@@ -272,23 +272,25 @@ func handle_thingies(thingies: Dict):
 
    # We can improve the situation by telling Mypy what type thingie1 is. One
    # way to do this is with the 'assert' statement, (as discussed in a previous
-   # example). This has the added benefit of double-checking at runtime in
-   # debug builds that the object is actually the type we think it is.
+   # example). This has the added benefit of double-checking at runtime that
+   # the object is actually the type we think it is. (but only in debug builds,
+   # so don't worry about adding overhead with these statements; they're 'free')
    assert isinstance(thingie1, Thingie)
-   reveal_type(thingie1)  # <-- Now Mypy knows thingie1 is a Thingie.
+   reveal_type(thingie1)  # <-- Now Mypy knows thingie1 is a Thingie; hooray!
    thingie1.method_that_doesnt_exist()  # <-- Now Mypy will correctly error here.
 
    # We could also give our variable a type when we declare it.
-   # Mypy considers everything in thingies to be 'Any' so it assumes this
-   # assignment is valid.
+   # Mypy considers everything in thingies to be 'Any' so it just takes our
+   # word for it that this assignment is valid and a Thingie.
    thingie2: Thingie = thingies['second']
    reveal_type(thingie2)  # <-- Mypy says this is a Thingie.
 
    # Note that it could still be good to add an assert() statement as a runtime
    # sanity check in this case, since Mypy thinking something is a certain type
-   # does not necessarily mean that's what it will be at runtime. Liberal use
-   # of assert() statements can help make sure the type-checking world and
-   # runtime world are properly in sync.
+   # does not necessarily mean that's what it will be at runtime. (someone could
+   # technically pass in a dict of non-thingie objects). Liberal use of assert()
+   # statements can help make sure the type-checking world and runtime world are
+   # properly in sync.
    assert isinstance(thingie2, Thingie)  # Just checking!
 
    # One more tool for wrangling types is the 'cast' function in the typing module.
