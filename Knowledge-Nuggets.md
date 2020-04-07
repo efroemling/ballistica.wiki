@@ -92,7 +92,7 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
 ## Hooray For Auto Formatting!
 If you're like me, you like to keep your code consistent; perhaps to the point of slight OCD. I used to waste lots of time manually updating code whenever my style choices would evolve: adding spaces after commas in argument lists, lining multi-line statements up cleanly, etc.
 
-A few developments have helped cut down on time spent on things like this. For one, adopting [coding standards](https://github.com/efroemling/ballistica/wiki/Coding-Style-Guide#python-guidelines) such as [Pep-8](https://www.python.org/dev/peps/pep-0008/) has helped avoid wasting time noodling code styling, since most everything from spacing to capitalization is clearly defined in these standards.
+A few developments have helped cut down on time spent on things like this. For one, adopting [coding standards](https://github.com/efroemling/ballistica/wiki/Coding-Style-Guide#python-guidelines) such as [Pep-8](https://www.python.org/dev/peps/pep-0008/) has helped avoid wasting time noodling code styling, since most everything from spacing to capitalization is clearly defined in these standards. Sometimes its nice to just have a spec to follow instead of going back and forth deciding what looks nicest.
 
 More importantly though, auto-formatting has been a life-changer. I now never even think about formatting and just regularly run auto-formatting as part of my workflow. This has been set up for the project to conform to our chosen standards and can be easily run from the root level Makefile.
 
