@@ -3,7 +3,7 @@
 I'm going to attempt to keep this pretty freeform and open to the public, so please feel free to add your own docs here or improve existing ones. We'll see how that goes. I'll switch this to private if it gets abused, so please don't be *that* person.
 
 # Build Status: Inching Closer to 1.5 Beta...
-The past week has been lots of finding and squishing bugs. A huge thanks to Dliwk and Dmitry450 for the help!
+The past week has been lots of finding and squishing bugs. A huge thanks to Dliwk and Dmitry450 for bug-fix contributions.
 Lots of the game should be functional at this point, including playing through the tutorial and co-op levels, most UI navigation, purchases, etc.
 
 There are still a handful of known issues in playing local Teams or Free-For-All games (broken score screens, etc). but once those are cleaned up then the builds should be approaching feature-complete and we can consider things to be in a 'beta' state instead of the 'alpha' they're in now.
