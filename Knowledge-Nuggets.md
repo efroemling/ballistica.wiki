@@ -6,6 +6,7 @@ Feel free to add your own here or upvote existing ones by incrementing the 👍 
 - [Hooray For Auto-Formatting!](#hooray-for-auto-formatting)
 - [Mypy: Getting a Variable's Type](#mypy-getting-a-variables-type)
 - [Debug-Only Python Code](#debug-only-python-code)
+- [Explicitly Disable Code](#explicitly-disable-code)
 - [Beware The 'Any' Type](#beware-the-any-type)
 - [Python Type-Checking Boilerplate](#python-type-checking-boilerplate)
 - [Data Classes are Handy](#data-classes-are-handy)
@@ -248,6 +249,37 @@ if __debug__:
 ```
 
 With any code such as this, it is extremely important that no actual logic be affected as a side-effect of these expressions since they will not be run at all in release builds.
+
+👍0
+
+## Explicitly Disable Code
+Sometimes it can be handy to have code that is never run even in debug builds; it is simply available to temporarily flip on if needed during debugging/testing.
+
+One way to do this is simply to comment the code out.
+```python
+# Uncomment this code if needed for testing.
+# run_extra_expensive_debug_tests()
+```
+
+The problem with this is that the code will not be type-checked. Also, commented-out code looks like it is no longer needed and tends to get deleted during tidying passes. So this is not ideal.
+
+A better way is to disable it explicitly with code:
+```python
+# Enable this code if needed for testing.
+if False:
+    run_extra_expensive_debug_tests()
+```
+
+The problem with this is that linters and type checkers will complain about this statement since using constants in if-statements is often a mistake or can be optimized out. Also, Mypy will see that the run_extra_expensive_debug_tests() can not possibly be reached and will not type-check it. (you can observe that Mypy is not checking code by adding a reveal_type() call and noting that the type never gets shown). So what is the answer here?
+
+While it is slightly hacky, it is currently possible to quiet all these complaints simply by making the expression slight more complex:
+```python
+if bool(False):
+    run_extra_expensive_debug_tests()
+```
+This results in no more linter complaints and Mypy type-checking the code. Hooray!
+
+If linters ever get smart enough to start complaining about this, we can always implement some sort of function for this purpose that linters won't complain about: `explicit_bool(value: bool) -> bool`. But this little trick works for now.
 
 👍0
 
