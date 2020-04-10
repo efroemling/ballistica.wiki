@@ -270,16 +270,16 @@ if False:
     run_extra_expensive_debug_tests()
 ```
 
-The problem with this is that linters and type checkers will complain about this statement since using constants in if-statements is often a mistake or can be optimized out. Also, Mypy will see that the run_extra_expensive_debug_tests() can not possibly be reached and will not type-check it. (you can observe that Mypy is not checking code by adding a reveal_type() call and noting that the type never gets shown). So what is the answer here?
+The problem with this is that linters and type checkers will complain about this statement since using constants in if-statements is often a mistake or can be optimized out. Also, Mypy will see that the run_extra_expensive_debug_tests() can not possibly be reached and will not type-check it. (You can conclude that Mypy is not checking code when you place a `reveal_type()` statement in it and Mypy says nothing about it). So what is the answer here?
 
-While it is slightly hacky, it is currently possible to quiet all these complaints simply by making the expression slight more complex:
+While it is slightly hacky, it is currently possible to quiet all these complaints simply by making the expression slight more complex (in this case, instantiating a bool with a bool):
 ```python
 if bool(False):
     run_extra_expensive_debug_tests()
 ```
 This results in no more linter complaints and Mypy type-checking the code. Hooray!
 
-If linters ever get smart enough to start complaining about this, we can always implement some sort of function for this purpose that linters won't complain about: `explicit_bool(value: bool) -> bool`. But this little trick works for now.
+If linters ever get smart enough to start complaining about this, we can always implement some sort of function for this purpose that linters won't complain about; something like: `explicit_bool(value: bool) -> bool`. But this little trick works for now.
 
 👍0
 
