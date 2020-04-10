@@ -2,13 +2,9 @@
 
 I'm going to attempt to keep this pretty freeform and open to the public, so please feel free to add your own docs here or improve existing ones. We'll see how that goes. I'll switch this to private if it gets abused, so please don't be *that* person.
 
-# And We're Live!
-
-Well, here we go. Things will probably be a bit chaotic over the coming days, so check this page often for updates (and do `git pull` often on your repos to pick up fixes as they come in).
-
-# Build Status: Getting Better...
-- Master-server communication should now be working. This means you should be able to join public parties, etc.
-- Local games are probably still quite broken. I will be doing a pass over them in the coming days to fix obvious bugs. After that I might ask folks to try them out to root out any more subtle bugs.
+# Build Status: Inching Closer to 1.5 Beta...
+The past week has been lots of finding and squishing bugs. A huge thanks to Dliwk and Dmitry450 for the help!
+Lots of the game should be functional at this point, including playing through the tutorial and co-op levels, most UI navigation, purchases, etc. There are still a handful of known issues in playing local Teams or Free-For-All games (broken score screens, etc). but once those are cleaned up then the builds should be approaching feature-complete and we can consider things to be in a 'beta' state instead of the 'alpha' they're in now.
 
 # General Build Notes:
 - Please be aware that Ballistica builds are very much alpha quality right now. They should launch, and you should be able to spin up some game types, but many, many things will not work. I have been mostly focused on getting this repo and docs completed, but over the coming days I will refocus my attention on getting the builds bug free. 
