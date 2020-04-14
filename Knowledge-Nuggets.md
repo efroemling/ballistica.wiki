@@ -11,6 +11,7 @@ Feel free to add your own here or upvote existing ones by incrementing the 👍 
 - [Python Type-Checking Boilerplate](#python-type-checking-boilerplate)
 - [Data Classes are Handy](#data-classes-are-handy)
 - [Enums are Handy](#enums-are-handy)
+- [Avoid Reference Loops](#avoid-reference-loops)
 - [Makefile Autocompletion](#makefile-autocompletion)
 - [Python Cache Files and Release Builds](#python-cache-files-and-release-builds)
 
@@ -532,6 +533,64 @@ rawval = spawnpos.value  # This gives us the string value 'tl'.
 enumval2 = SpawnPos(rawval)  # Recreate SpawnPos.TOP_LEFT from 'tl'.
 ```
 See the [enumerations docs](https://docs.python.org/3/library/enum.html) for more tricks.
+
+👍0
+
+## Avoid Reference Loops
+Python has two ways of cleaning up objects; simple reference counting and a cyclical garbage collector. 
+It is useful to know some details about how these work, since some behavior in Ballistica can depend on it. [Activities](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md#class_ba_Activity), for example, will not cleanly exit while any objects hold references to them, and [Actors](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md#class_ba_Actor) will automatically 'die' when no longer referenced.
+
+The following code demonstrates simple reference counting:
+```python
+class Foo:
+    def __init__(self):
+        print('Creating a Foo!')
+    def __del__(self):
+        print('Destroying a Foo!')
+
+# Create a Foo. It will be referenced by the
+# variable 'my_foo' which will keep it alive.
+my_foo = Foo()  # <-- prints 'Creating a Foo!'
+
+# Assign my_foo to something else, which drops the
+# Foo instance's reference count to zero, and
+# thus it dies.
+my_foo = None  # <-- prints 'Destroying a Foo!'
+```
+
+This behavior is generally clean and predictable. However, there are some cases where it does not work. Consider the following:
+```python
+# Create 2 Foos and store in each a reference to the other one.
+foo_a = Foo()  # <-- prints 'Creating a Foo!'
+foo_b = Foo()  # <-- prints 'Creating a Foo!'
+foo_a.other_foo = foo_b
+foo_b.other_foo = foo_a
+
+# Uh oh; this doesn't seem to kill our Foos anymore.
+foo_a = foo_b = None. # <-- Nothing printed!!
+```
+In this case, the reference counts of both Foo objects are still at 1 at the end because they each hold a reference to each other. they will never reach zero. This is called a 'reference loop' and can lead to memory leaks or other problems.
+
+Normally, Python covers cases such as this with its 'cyclical garbage collector' which runs periodically and can detect and clean up such cases. It is important to know, however, that the cyclical garbage collector is disabled at most times in Ballistica (only running at specific times between rounds). This is to reduce overhead and unpredictability and prevent hitches during gameplay.
+
+The fact that cyclical garbage collection is disabled, however, means you must be a bit extra careful with references in order to avoid reference loops and leaks:
+- Adding simple print statements to a class' `__init__()` and `__del__()` methods during testing (like we did above with the Foo class) is a good way to make sure things are getting cleaned up when you expect they should be. If you never see your `__del__()` message printing, you might have a leak.
+- [Weak references](https://docs.python.org/3/library/weakref.html) can be a good way to prevent reference loops. Weak references will not keep their target objects alive but will still allow access to them if they exist. If you have two objects that need to reference each other, consider which one should be the 'owner' and give that one a strong reference to the 'owned' object. Then give the 'owned' object a weak reference back to the owner. This way, the owner object will be free to die when no longer referenced, and the owned object will be released alongside it.
+
+  ```python
+  import weakref
+  foo_owner = Foo()  # <-- prints 'Creating a Foo!'
+  foo_owned = Foo()  # <-- prints 'Creating a Foo!'
+  foo_owner.other_foo = foo_owned
+  foo_owned.other_foo = weakref.ref(foo_owner)
+
+  # Now when we clear these references, the owner object
+  # will die because no references to it remain (the owned
+  # object only holds a weak reference), and then the owned
+  # object will die because owner's reference is released
+  # as it dies. Hooray!
+  foo_owner = foo_owned = None  
+  ```
 
 👍0
 
