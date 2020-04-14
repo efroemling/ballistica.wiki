@@ -576,7 +576,7 @@ foo_a = foo_b = None # <-- Nothing printed!!
 ```
 In this case, the reference counts of both Foo objects are still at 1 at the end because they each hold a reference to each other. they will never reach zero. This is called a 'reference loop' and can lead to memory leaks or other problems.
 
-Normally, Python covers cases such as this with its 'cyclical garbage collector' which runs periodically and can detect and clean up such cases. It is important to know, however, that the cyclical garbage collector is disabled at most times in Ballistica (only running at specific times between rounds). This is to reduce overhead and unpredictability and prevent hitches during gameplay.
+Normally, Python covers cases such as this with its 'cyclical garbage collector' which runs periodically and can detect these cases and kill them as a group. It is important to know, however, that the cyclical garbage collector is disabled at most times in Ballistica (only running at specific times between rounds). This is to reduce overhead and unpredictability and prevent hitches during gameplay.
 
 The fact that cyclical garbage collection is disabled, however, means you must be a bit extra careful with references in order to avoid reference loops and leaks:
 - Adding simple print statements to a class' `__init__()` and `__del__()` methods during testing (like we did above with the Foo class) is a good way to make sure things are getting cleaned up when you expect they should be. If you never see your `__del__()` message printing, you might have a leak.
