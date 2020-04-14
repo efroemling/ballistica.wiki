@@ -553,8 +553,9 @@ class Foo:
 my_foo = Foo()  # <-- prints 'Creating a Foo!'
 
 # Assign my_foo to something else, which drops the
-# Foo instance's reference count to zero, and
-# thus it dies.
+# Foo instance's reference count to zero, and thus
+# it dies. We could also do the same thing by
+# deleting the my_foo variable (`del my_foo`).
 my_foo = None  # <-- prints 'Destroying a Foo!'
 ```
 
