@@ -543,13 +543,17 @@ It is useful to know some details about how these work, since some behavior in B
 The following code demonstrates simple reference counting:
 ```python
 class Foo:
+    """A simple class that prints when created or destroyed."""
+
     def __init__(self):
         print('Creating a Foo!')
+
     def __del__(self):
         print('Destroying a Foo!')
 
-# Create a Foo. It will be referenced by the
-# variable 'my_foo' which will keep it alive.
+
+# Create a Foo, and store a reference to it in
+# the variable 'my_foo' which will keep it alive.
 my_foo = Foo()  # <-- prints 'Creating a Foo!'
 
 # Assign my_foo to something else, which drops the
