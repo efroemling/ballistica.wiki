@@ -568,7 +568,7 @@ foo_a.other_foo = foo_b
 foo_b.other_foo = foo_a
 
 # Uh oh; this doesn't seem to kill our Foos anymore.
-foo_a = foo_b = None. # <-- Nothing printed!!
+foo_a = foo_b = None # <-- Nothing printed!!
 ```
 In this case, the reference counts of both Foo objects are still at 1 at the end because they each hold a reference to each other. they will never reach zero. This is called a 'reference loop' and can lead to memory leaks or other problems.
 
