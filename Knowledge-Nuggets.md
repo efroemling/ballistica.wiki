@@ -594,7 +594,7 @@ The fact that cyclical garbage collection is disabled, however, means you must b
   # object only holds a weak reference), and then the owned
   # object will die because owner's reference is released
   # as it dies. Hooray!
-  foo_owner = foo_owned = None  
+  foo_owner = foo_owned = None  # <-- prints 'Destroying a Foo!' twice
   ```
 
 👍0
