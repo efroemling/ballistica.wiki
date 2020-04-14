@@ -552,8 +552,8 @@ class Foo:
         print('Destroying a Foo!')
 
 
-# Create a Foo, and store a reference to it in
-# the variable 'my_foo' which will keep it alive.
+# Create a Foo and store a reference to it in
+# variable 'my_foo' which will keep it alive.
 my_foo = Foo()  # <-- prints 'Creating a Foo!'
 
 # Assign my_foo to something else, which drops the
