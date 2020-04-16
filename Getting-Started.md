@@ -28,25 +28,25 @@ You will need an up-to-date Mac, PC, or Linux machine to work with Ballistica. Y
 * Most high level functionality is contained in the Makefile at the project root. Run `make help` to print a list of available targets that can be run along with short descriptions for them.
 
 # Running
-* To run the game, do `make prefab-debug`. This should download any required asset files and prebuilt binaries for the current platform and then build and launch the game.
+* To run the game, type `make prefab-debug`. This should download any required asset files and prebuilt binaries for the current platform and then build and launch the game.
 * You can edit game scripts under assets/src/ba_data/python and then run the same command again to see your changes.
 * You can use targets such as 'prefab-debug-build' to build the game without running it.
 * To build for a platform other than the one you are running on, you can use targets such as 'prefab-windows-debug-build'. Run `make help` or look at the Makefile to see all the options under the 'Prefab' section.
 * Debug builds contain extra code to check for errors, so it is a good idea to use them while editing scripts. They run significantly slower than release builds, however. To run an optimized, full-speed version of the game, do: `make prefab-release`.
 
 # Formatting
-* Run `make format` to run auto-formatting on all code in the project. This can take a while the first time you run it but should be much faster on subsequent runs (only visiting files that have changed since the last run).
+* Type `make format` to run auto-formatting on all code in the project. This can take a while the first time you run it but should be much faster on subsequent runs (only visiting files that have changed since the last run).
 
 # Checking
-* Do `make check` to run all type-checks and lint-checks on your code. This may take a while the first time you run it but should be faster on subsequent runs. You can also run checks individually via commands such as `make mypy` or `make pylint` (run `make help` and look at the "Checking" section to see what is available)
+* Type `make check` to run all type-checks and lint-checks on your code. This may take a while the first time you run it but should be faster on subsequent runs. You can also run checks individually via commands such as `make mypy` or `make pylint` (run `make help` and look at the "Checking" section to see what is available)
 * All Python code in Ballistica is set up to use [Mypy](http://mypy-lang.org), which adds type-checking to Python code. Type checking is completely optional and you are free to ignore it for your own mods, but any code submitted to the Ballistica project must be type checked. I have found it makes the codebase much more maintainable and less fragile overall. Mypy tends to run very fast, so running `make mypy` often while working can be handy.
 * All Python code in Ballistica is also set to use [Pylint](https://www.pylint.org), which helps enforce good coding standards and provides some additional type safety via its own introspection. Like Mypy, this is completely optional for your own mods but any code being submitted upstream to Ballistica must pass Pylint inspections.
 
 # Testing
-* Do `make test` to run unit tests. This involves executing code in the project to make sure it behaves as expected. Currently this is limited to testing certain low-level Python classes, but may be expanded over time to test things such as game scripts, powerups, UIs, etc. In general you shouldn't need to worry about this for now.
+* Type `make test` to run unit tests. This involves executing code in the project to make sure it behaves as expected. Currently this is limited to testing certain low-level Python classes, but may be expanded over time to test things such as game scripts, powerups, UIs, etc. In general you shouldn't need to worry about this for now.
 
 # Updating
-* Do `make update` to update the project structure for any changes you have made. This includes updating asset lists, Makefiles, and other project files for the current state of the project tree. It is a good idea to do this any time you add, remove, or rename game scripts or other assets so they are properly included in subsequent builds. If you can't figure out why importing your shiny new Python module from within the game is failing, you probably forgot to do this.
+* Type `make update` to update the project structure for any changes you have made. This includes updating asset lists, Makefiles, and other project files for the current state of the project tree. It is a good idea to do this any time you add, remove, or rename game scripts or other assets so they are properly included in subsequent builds. If you can't figure out why importing your shiny new Python module from within the game is failing, you probably forgot to do this.
 
 # Preflighting
 * Run `make preflight` to preflight the project. This essentially is the same as formatting, updating, and then running checks and tests. This is a good final step to perform before pushing commits, minimizing the likelihood that you will trip a CI check on the GitHub server.
