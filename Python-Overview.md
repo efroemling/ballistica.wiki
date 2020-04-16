@@ -27,7 +27,7 @@ Project dependencies. A given component should only import/use components below 
   This package contains functionality only used in builds/tests/etc. It is not present in-engine so can be a little less clean and organized. Tools functionality that is specific to the Ballistica project should go here (anything containing specific paths, names, etc.) Tools functionality that is more general can go into the [efrotools](#efrotools) package instead.
 
 - ### efrotools
-   This package contains functionality shared among build-tools in all of my projects. Like [batools](#batools), it is not present in-engine so can be a bit less clean and organized. Any code placed here should be more generalized and not contain any ballistica-specific names or paths; that code should go into [batools](#batools).
+   This package contains functionality shared among build-tools in all of my projects. Like [batools](#batools), it is not present in-engine so can be a bit less clean and organized. Any code placed here should be more generalized and not contain any ballistica-specific names or paths; that code should live in [batools](#batools).
 
 - ### efro
   This package contains core functionality that is shared among all of my own projects. It is available both in-engine and to tools. Any code in here should be well hardened and covered by unit-testing since a lot depends on it. Please consult me before making changes or additions here.
