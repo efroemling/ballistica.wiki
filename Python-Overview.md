@@ -14,20 +14,19 @@ In original BombSquad, game scripts were contained in a single flat directory of
 <img src="https://files.ballistica.net/ballistica_media/wiki/ballistica_dep_graph.svg" width="800">
 Project dependencies. A given component should only import/use components below it.
 
-- ### ba
-  The core Ballistica package. This encapsulates core engine functionality and base types. It is only available to the running game, and is documented [here](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md). The goal for this package is to contain only foundational pieces that should never need to be touched by modders and that everything else should be in [bastd](#bastd) (this reorganization is still a work in progress so that is not entirely the case yet). In the end, no code here should reference [bastd](#bastd)
-
 - ### bastd
-  The Ballistica Standard Library. This is also only available to the running game, and contains all UIs, game types, actor types, etc. for the current incarnation of BombSquad. One should be able to create mods or completely new games by augmenting or replacing only this package (this reorganization is still a work in progress so that is not entirely the case yet).
+  The Ballistica Standard Library. This is only available in-engine, and contains all UIs, game types, actor types, etc. for the current incarnation of BombSquad. One should be able to create mods or completely new games by replacing or augmenting this package (this reorganization is still a work in progress so that is not entirely the case yet).
+
+- ### ba
+  The core in-engine Ballistica package. This encapsulates engine functionality and base types. It is documented [here](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md). The goal for this package is to contain only foundational pieces that should never need to be touched by modders and that everything else should be in [bastd](#bastd) (this reorganization is still a work in progress so that is not entirely the case yet, but the end goal is that no code here should reference [bastd](#bastd)).
 
 - ### bacommon
-  This package contains types and values shared between the Ballistica game and other components such as servers or tools. Nothing in here should depend on [ba](#ba) or [bastd](#bastd). Modders generally should not need to touch this package.
+  This package contains types and values accessible in-engine but also by server or tool components. Modders generally should not need to touch this package.
 
 - ### batools
-  This package contains functionality only used in builds/tests/etc. It is not available from the game itself so can be a little less organized than the other ba* packages. Tools functionality that is specific to the Ballistica project should go here (anything containing specific paths, names, etc.) Tools functionality that is more general can go into the [efrotools](#efrotools) package instead.
-
-- ### efro
-  This package contains core functionality that is shared among all of my own projects. It is noteworthy in that it is made available not only to the built game, but also to the project build-tools. Any code in here should be well hardened and covered by unit-testing since a lot depends on it. Please consult me before making changes or additions here.
-
+  This package contains functionality only used in builds/tests/etc. It is not present in-engine so can be a little less organized than the other ba* packages. Tools functionality that is specific to the Ballistica project should go here (anything containing specific paths, names, etc.) Tools functionality that is more general can go into the [efrotools](#efrotools) package instead.
 - ### efrotools
    This package contains functionality shared among build-tools in all of my projects. It is only used for tools and not available from the game itself, so not as much care needs to be taken with it compared to the [efro](#efro) package. Any code placed here should be more generalized and not contain any ballistica-specific names or paths; that code should go into [batools](#batools).
+
+- ### efro
+  This package contains core functionality that is shared among all of my own projects. It is available both in-engine and to tools. Any code in here should be well hardened and covered by unit-testing since a lot depends on it. Please consult me before making changes or additions here.
