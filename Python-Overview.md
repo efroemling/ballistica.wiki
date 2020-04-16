@@ -12,7 +12,7 @@ This is a high level list of some of the tech changes in Ballistica vs. the orig
 In original BombSquad, game scripts were contained in a single flat directory of (often very large) Python modules. There were getting to be a lot of these, and some of them had grown in size over time to become extremely unwieldy, so a reorganization was in order. They have now been split into much smaller, more manageable modules and organized into several [Packages](https://docs.python.org/3/tutorial/modules.html#packages). These are described below.
 
 - ### ba
-  The core Ballistica package. This encapsulates core engine functionality and base types. It is documented [here](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md). The goal for this package is to contain only foundational pieces that should never need to be touched by modders and that everything else should be in 'bastd' (this reorganization is still a work in progress so that is not entirely the case yet). 
+  The core Ballistica package. This encapsulates core engine functionality and base types. It is documented [here](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md). The goal for this package is to contain only foundational pieces that should never need to be touched by modders and that everything else should be in [bastd](#bastd) (this reorganization is still a work in progress so that is not entirely the case yet). 
 
 - ### bastd
   The Ballistica Standard Library. This contains all UIs, game types, actor types, etc. for the current BombSquad game. One should be able to create mods or completely new games by augmenting or replacing only this package (this reorganization is still a work in progress so that is not entirely the case yet).
@@ -20,8 +20,11 @@ In original BombSquad, game scripts were contained in a single flat directory of
 - ### bacommon
   This package contains types and values shared between the Ballistica client app and various server components. Modders generally should not need to touch this.
 
+- ### batools
+  This package contains functionality only used in builds/tests/etc. It is not available from the game itself so can be a little less organized than the other ba* packages. Tools functionality that is specific to the Ballistica project should go here (anything containing specific paths, names, etc.) Tools functionality that is more general can go into the [efrotools](#efrotools) package instead.
+
 - ### efro
   This package contains core functionality that is shared among all of my own projects. It is noteworthy in that it is made available not only to the built game, but also to the project build-tools. Any code in here should be well hardened and covered by unit-testing since a lot depends on it. Please consult me before making changes or additions here.
 
 - ### efrotools
-   This package contains functionality shared among build-tools in all of my projects. It is only used for tools and not available from the game itself, so not as much care needs to be taken with it compared to the 'efro' package.
+   This package contains functionality shared among build-tools in all of my projects. It is only used for tools and not available from the game itself, so not as much care needs to be taken with it compared to the 'efro' package. Any code placed here should be more generalized and not contain any ballistica-specific names or paths; that code should go into [batools](#batools).
