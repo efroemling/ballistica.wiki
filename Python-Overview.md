@@ -24,10 +24,10 @@ Project dependencies. A given component should only import/use components below 
   This package contains types and values accessible in-engine but also by server or tool components. Modders generally should not need to touch this package.
 
 - ### batools
-  This package contains functionality only used in builds/tests/etc. It is not present in-engine so can be a little less clean and organized. Tools functionality that is specific to the Ballistica project should go here (anything containing specific paths, names, etc.) Tools functionality that is more general can go into the [efrotools](#efrotools) package instead.
+  This package contains functionality only used in builds/tests/etc. It is not present in-engine so can be a little less clean and organized than those components. Tools functionality that is specific to the Ballistica project should go here (anything containing specific paths, names, etc.) and tools functionality that is more general can go into the [efrotools](#efrotools) package instead.
 
 - ### efrotools
-   This package contains functionality shared among build-tools in all of my projects. Like [batools](#batools), it is not present in-engine so can be a bit less clean and organized. Any code placed here should be more generalized and not contain any ballistica-specific names or paths; that code should live in [batools](#batools).
+   This package contains functionality usable by build-tools across multiple projects, not just Ballistica. Like [batools](#batools), it is not present in-engine so can be a bit less clean and organized, though perhaps a bit more so than [batools](#batools) code due to its cross-project nature. Code placed here should never contain any ballistica-specific names or paths; that code should live in [batools](#batools).
 
 - ### efro
-  This package contains core functionality that is shared among all of my own projects. It is available both in-engine and to tools. Any code in here should be well hardened and covered by unit-testing since a lot depends on it. Please consult me before making changes or additions here.
+  This package contains core functionality usable by all components (both in-game and tools), as well as other projects. Any code in here should be well hardened and covered by unit-testing since a lot depends on it. Please consult me before making changes or additions here.
