@@ -15,7 +15,7 @@ In original BombSquad, game scripts were contained in a single flat directory of
 Project dependencies. A given component should only import/use components below it.
 
 - ### bastd
-  The Ballistica Standard Library. This is only available in-engine, and contains all UIs, game types, actor types, etc. for the current incarnation of BombSquad. One should be able to create mods or completely new games by replacing or augmenting this package (this reorganization is still a work in progress so that is not entirely the case yet).
+  The Ballistica Standard Library. This is only available in-engine, and contains most all UIs, game types, actor types, and other components for the current incarnation of BombSquad. One should be able to create mods or completely new games by replacing or augmenting this package (this reorganization is still a work in progress so that is not entirely the case yet).
 
 - ### ba
   The core in-engine Ballistica package. This encapsulates engine functionality and base types, and acts as a wrapper to the low-level C++ layer. It is documented [here](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md). The goal for this package is to contain only foundational pieces that should never need to be touched by modders and that everything else should be in [bastd](#bastd) (this reorganization is still a work in progress so that is not entirely the case yet, but the end goal is that no code here should reference [bastd](#bastd), only the opposite).
