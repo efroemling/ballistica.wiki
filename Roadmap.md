@@ -27,9 +27,9 @@ This version can complete much of the modernization work started in 1.5 in order
 ### Goals:
 - Finish separating the [ba](https://github.com/efroemling/ballistica/wiki/Python-Overview#ba) and [bastd](https://github.com/efroemling/ballistica/wiki/Python-Overview#bastd) packages to give modders a much cleaner, more organized system to work with.
 - Finish adding type safety to the places where it is still missing, including node attributes, custom mini-game classes, game configs, custom player data, resources, etc.
-- Hopefully a proper UI API (classes instead of giant ugly functions).
+- Hopefully a proper UI API (classes instead of giant ugly monolithic functions).
 - Miscellaneous other API cleanup and simplification.
-- In general, the API should be decently stabilized for modding purposes at this point. Any modders holding off on upgrading from 1.4 might want to do so here.
+- In general, the API should be decently stabilized for modding purposes at this point. Any modders holding off on upgrading from 1.4 might find this to be a good time to jump in whole-heartedly.
 
 # Ballistica 2.0
 Once 1.7 has stabilized, the focus will shift to 2.0, which introduces big user-facing changes built on this new foundation. Significant progress has already been made on some of these goals (cloud server code, net play code) but it has been set aside for the moment in the interest of getting 1.5 out the door. 
@@ -38,5 +38,5 @@ Once 1.7 has stabilized, the focus will shift to 2.0, which introduces big user-
 - New online-centric play mode with secure cloud based servers, squads, matchmaking, ranked multiplayer, etc. (while still keeping classic modes intact)
 - Modding functionality allowing scripts to be uploaded and played worldwide in cloud games (in a secure fashion).
 - Additional official platform support such as iOS, Apple TV, Steam, and Switch.
-- Netplay code improvements to reduce perceived lag and bandwidth usage.
+- Netplay code improvements to reduce perceived lag and bandwidth usage (depending on how necessary this is after cloud servers are working).
 
