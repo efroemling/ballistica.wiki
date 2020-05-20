@@ -76,6 +76,42 @@ If you plan on contributing code to the project, please familiarize yourself wit
     1. Code that receives such objects in an optional way should use the value of None to represent the no-object case. For example, an explosion object which may or may not originate from a ba.Player should accept Optional[ba.Player] as a 'source_player' argument. This allows the type system and its 'Optional' mechanism to work as intended.
     1. When code receives one of these objects as an argument, it should assume that the object still exists, and is encouraged to use statements such as `assert obj.exists()` or simply `assert obj` to verify this. If an invalid object is passed, it is the fault of the caller and should be fixed on that end. (to either pass None or avoid making the call)
     1. Code passing or otherwise making available such objects should be written defensively if there is any chance that the object has died since it was received. For instance, if a ba.Player reference is stored at the start of a game and then put to use at a later time, the player should be passed via player.get(), which gives an Optional[ba.Player] and the value of None if it no longer exists. If, however, that player reference is used immediately at the start of the game when it is received, it can be logically assumed that it still exists and passed directly as non-optional (player departures are high level events on the main event loop and it can be assumed they will not happen in the middle of arbitrary code).
+    ```python
+    # Examples of handling 'weak' objects properly:
+
+    def print_player_name(player: ba.Player) -> None:
+        """Print a name given a player."""
+
+        # We should assume the player we were passed still exists.
+        # (the caller needs to be fixed otherwise)
+        assert player.exists()
+
+        print(f'Player name is {player.get_name()}')
+
+    def print_possible_player(player: Optional[ba.Player]) -> None:
+        """Print a player name if a player is passed."""
+
+        # If we were passed a player, we should assume they still exist.
+        # (the caller needs to be fixed otherwise)
+        assert player is None or player.exists()
+
+        if player:
+            print(f'Player name is {player.get_name()}')
+        else:
+            print('No player was given.')
+
+    def print_player_later(player: ba.Player) -> None:
+        """Print a player name later if they are still around."""
+
+        # We should assume the player we were passed still exists.
+        # (the caller needs to be fixed otherwise)
+        assert player.exists()
+
+        # Print the player name in the future. However, they may have left
+        # before our print fires, so we'll need to use get() to convert
+        # an invalid reference into None.
+        ba.timer(1.0, lambda: print_possible_player(player.get()))
+    ```
 
 ## C++ Guidelines
 (will fill this out when c++ code starts to appear in this project)
