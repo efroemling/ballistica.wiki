@@ -8,71 +8,70 @@ The root project Makefile contains several targets used to check code. You can r
 If you plan on contributing code to the project, please familiarize yourself with these guidelines, as I may ask you to rework code that does not conform to them. If you are simply hacking around for fun, feel free to ignore all of this (though I would still recommend reading them for personal benefit).
 
 ### Base Guidelines
-- Follow all rules in [PEP-8](https://www.python.org/dev/peps/pep-0008/), Python's official style guide. This covers many areas such as capitalization, spacing, and naming conventions.
-- In addition, follow the [Google Python Style Guide](http://google.github.io/styleguide/pyguide.html) when possible (minus the exceptions listed below). This includes many smart coding practices which help keep things readable and maintainable by others.
+1. Follow all rules in [PEP-8](https://www.python.org/dev/peps/pep-0008/), Python's official style guide. This covers many areas such as capitalization, spacing, and naming conventions.
+1. In addition, follow the [Google Python Style Guide](http://google.github.io/styleguide/pyguide.html) when possible (minus the exceptions listed below). This includes many smart coding practices which help keep things readable and maintainable by others.
 
-### Some Exceptions, Clarifications, and Additions:
-- Note that our auto-formatting will handle a large amount of [PEP-8](https://www.python.org/dev/peps/pep-0008/) compliance. Run `make format` in a terminal in the root of the project to auto-format everything. This will take a little longer the first time you run it but should be very fast afterwards. Remember to reload your files after you do this if your editor doesn't do so automatically. It can sometimes be convenient to code 'quick and dirty' and rely on this auto-formatting to make things pretty afterwards.
-- Maximum line length is 79, as per [PEP-8](https://www.python.org/dev/peps/pep-0008/). This should generally be handled by auto-formatting, but sometimes you may be required to break up long strings/etc. I used to be against the idea of limiting line lengths based on arbitrary technical limitations of long-obsolete equipment, but I've come to see it as more of an agreed-upon standard allowing multiple editors to be set up side by side while ensuring that all code is visible. And I think it subtly encourages some good coding practices such as avoiding excessive nested conditionals since that results in very cramped looking code.
-- Use spaces, not tabs, and 4 spaces per indentation level.
-- Avoid wildcard imports (`from foo import *`) because it makes it unclear which names are present and where names came from.
-- [Section 2.2](http://google.github.io/styleguide/pyguide.html#22-imports) of Google's style guide states to never import classes or functions directly, but this is allowed in Ballistica, as I feel it is often the cleanest looking option for working with the game's package hierarchies.
-  ```python
-  # Too wordy:
-  import bastd.ui.config
-  checkbox = bastd.ui.config.ConfigCheckBox()
+### Exceptions, Clarifications, and Additions:
+1. Note that our auto-formatting will handle a large amount of [PEP-8](https://www.python.org/dev/peps/pep-0008/) compliance. Run `make format` in a terminal in the root of the project to auto-format everything. This will take a little longer the first time you run it but should be very fast afterwards. Remember to reload your files after you do this if your editor doesn't do so automatically. It can sometimes be convenient to code 'quick and dirty' and rely on this auto-formatting to make things pretty afterwards.
+1. Maximum line length is 79, as per [PEP-8](https://www.python.org/dev/peps/pep-0008/). This should generally be handled by auto-formatting, but sometimes you may be required to break up long strings/etc. I used to be against the idea of limiting line lengths based on arbitrary technical limitations of long-obsolete equipment, but I've come to see it as more of an agreed-upon standard allowing multiple editors to be set up side by side while ensuring that all code is visible. And I think it subtly encourages some good coding practices such as avoiding excessive nested conditionals since that results in very cramped looking code.
+1. Use spaces, not tabs, and 4 spaces per indentation level.
+1. Avoid wildcard imports (`from foo import *`) because it makes it unclear which names are present and where names came from.
+1. [Section 2.2](http://google.github.io/styleguide/pyguide.html#22-imports) of Google's style guide states to never import classes or functions directly, but this is allowed in Ballistica, as I feel it is often the cleanest looking option for working with the game's package hierarchies.
+    ```python
+    # Too wordy:
+    import bastd.ui.config
+    checkbox = bastd.ui.config.ConfigCheckBox()
 
-  # Less wordy, but 'config' is not very descriptive by itself:
-  from bastd.ui import config
-  checkbox = config.ConfigCheckBox()
+    # Less wordy, but 'config' is not very descriptive by itself:
+    from bastd.ui import config
+    checkbox = config.ConfigCheckBox()
 
-  # More descriptive but adds extra names to keep track of:
-  import bastd.ui.config as config_ui
-  checkbox = config_ui.ConfigCheckBox()
+    # More descriptive but adds extra names to keep track of:
+    import bastd.ui.config as config_ui
+    checkbox = config_ui.ConfigCheckBox()
 
-  # Feels cleanest as long as the class name is sufficiently descriptive:
-  from bastd.ui.config import ConfigCheckBox
-  checkbox = ConfigCheckBox()
-  ```
-- In line with the previous note, try to keep public names significantly descriptive on their own without relying on the package hierarchy to clarify their meaning, even if this results in a bit of redundancy. For instance, the class name 'bastd.ui.appinvite.AppInviteWindow' is preferable to 'bastd.ui.appinvite.Window'. This way the class can be imported directly without resulting in an ambiguous 'Window' name. This also enables a design pattern where all public names are imported into the top level package module and the package hierarchy is essentially just for internal organization (see the 'ba' package as an example of this).
-- [Section 2.17](http://google.github.io/styleguide/pyguide.html#217-function-and-method-decorators) of Google's style guide states to avoid `@staticmethod` and instead use module-level functions for such purposes. Because Ballistica encourages importing classes directly, `@staticmethod` is acceptable too as it can keep functionality bundled with its relevant classes and avoid the need for additional imports.
-- [Section 3.9](http://google.github.io/styleguide/pyguide.html#39-classes) of Google's style guide says to always have classes inherit from 'object' if they do not inherit from other classes. This is unnecessary in Ballistica since we are Python 3+ only.
-- [Section 3.10](http://google.github.io/styleguide/pyguide.html#310-strings) of Google's style guide says to use the `format` method or `%` operator for formatting strings. Since Ballistica is using newer versions of Python, [f-strings](https://www.python.org/dev/peps/pep-0498/) are available and preferred, as they are generally more efficient and more readable. 
-- Whenever possible, avoid the use of backslash \ for line continuation. In many cases parentheses can be used instead, which will allow automatic formatting to work much better.
-  ```python
-  # Don't do this:
-  # (running 'make format' will ignore these lines due to the '\'s)
+    # Feels cleanest as long as the class name is sufficiently descriptive:
+    from bastd.ui.config import ConfigCheckBox
+    checkbox = ConfigCheckBox()
+    ```
+1. In line with the previous note, try to keep public names significantly descriptive on their own without relying on the package hierarchy to clarify their meaning, even if this results in a bit of redundancy. For instance, the class name 'bastd.ui.appinvite.AppInviteWindow' is preferable to 'bastd.ui.appinvite.Window'. This way the class can be imported directly without resulting in an ambiguous 'Window' name. This also enables a design pattern where all public names are imported into the top level package module and the package hierarchy is essentially just for internal organization (see the 'ba' package as an example of this).
+1. [Section 2.17](http://google.github.io/styleguide/pyguide.html#217-function-and-method-decorators) of Google's style guide states to avoid `@staticmethod` and instead use module-level functions for such purposes. Because Ballistica encourages importing classes directly, `@staticmethod` is acceptable too as it can keep functionality bundled with its relevant classes and avoid the need for additional imports.
+1. [Section 3.9](http://google.github.io/styleguide/pyguide.html#39-classes) of Google's style guide says to always have classes inherit from 'object' if they do not inherit from other classes. This is unnecessary in Ballistica since we are Python 3+ only.
+1. [Section 3.10](http://google.github.io/styleguide/pyguide.html#310-strings) of Google's style guide says to use the `format` method or `%` operator for formatting strings. Since Ballistica is using newer versions of Python, [f-strings](https://www.python.org/dev/peps/pep-0498/) are available and preferred, as they are generally more efficient and more readable. 
+1. Whenever possible, avoid the use of backslash \ for line continuation. In many cases parentheses can be used instead, which will allow automatic formatting to work much better.
+    ```python
+    # Don't do this:
+    # (running 'make format' will ignore these lines due to the '\'s)
 
-  from typing import Any, Optional, Dict, Union, Iterable, ClassVar, \
-       List, Set, Mapping, Tuple
+    from typing import Any, Optional, Dict, Union, Iterable, ClassVar, \
+         List, Set, Mapping, Tuple
 
-  my_val = first_value + second_value + third_value + fourth_value \
-       + fifth_value + sixth_value + seventh_value + eighth_value
+    my_val = first_value + second_value + third_value + fourth_value \
+         + fifth_value + sixth_value + seventh_value + eighth_value
 
-  # Do this:
-  # (running 'make format' will keep these lines nice and pretty for you)
+    # Do this:
+    # (running 'make format' will keep these lines nice and pretty for you)
   
-  from typing import (Any, Optional, Dict, Union, Iterable, ClassVar,
-                      List, Set, Mapping, Tuple)
+    from typing import (Any, Optional, Dict, Union, Iterable, ClassVar,
+                        List, Set, Mapping, Tuple)
 
-  my_val = (first_value + second_value + third_value + fourth_value
-            + fifth_value + sixth_value + seventh_value + eighth_value)
+    my_val = (first_value + second_value + third_value + fourth_value
+              + fifth_value + sixth_value + seventh_value + eighth_value)
+    ```
+1. Ballistica's auto-formatting is set up so trailing commas can be used to hint at code layout. Use your best judgement on what is more readable for your particular set of data, function call, etc. Remember, however, that in certain cases a trailing comma can change the meaning of code: `(1)` is simply an int within (unnecessary) parentheses while `(1,)` is a tuple containing a single int.
+    ```python
+    # Running 'make format' will give the following results
+    # without and with a trailing comma, respectively:
 
-  ```
-- Ballistica's auto-formatting is set up so trailing commas can be used to hint at code layout. Use your best judgement on what is more readable for your particular set of data, function call, etc. Remember, however, that in certain cases a trailing comma can change the meaning of code: `(1)` is simply an int within (unnecessary) parentheses while `(1,)` is a tuple containing a single int.
-  ```python
-  # Running 'make format' will give the following results
-  # without and with a trailing comma, respectively:
+    mylist = ['first', 'second', 'third', 'fourth']
 
-  mylist = ['first', 'second', 'third', 'fourth']
-
-  mylist = [
-      'first',
-      'second',
-      'third',
-      'fourth',
-  ]
-  ```
+    mylist = [
+        'first',
+        'second',
+        'third',
+        'fourth',
+    ]
+    ```
 
 ## C++ Guidelines
 (will fill this out when c++ code starts to appear in this project)
