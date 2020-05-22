@@ -91,7 +91,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
     def print_possible_player(player: Optional[ba.Player]) -> None:
         """Print a player name if a player is passed."""
 
-        # If we were passed a player, we should assume they still exist.
+        # IF we were passed a player, we should assume they still exist.
         # (the caller needs to be fixed otherwise)
         assert player is None or player.exists()
 
