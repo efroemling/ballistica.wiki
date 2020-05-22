@@ -72,10 +72,11 @@ If you plan on contributing code to the project, please familiarize yourself wit
         'fourth',
     ]
     ```
-1. Handle 'Existable' objects with care. Some Ballistica classes such as ba.Node, ba.Player, ba.InputDevice, and ba.Actor represent entities that can cease to 'exist' at some point independent of their Python lifecycle. An example of this is a player disconnecting from a game; although the corresponding ba.Player objects will remain for as long as references to them remain, attempting to use them after the player has left may result in errors. The following practices should be observed to minimize the chance of this occurring:
-    1. Code that optionally accepts an 'Existable' object should use the value of None to represent the no-object case; it should never use invalid references for that. For example, an explosion object which may or may not originate from a ba.Player could specify Optional[ba.Player] as the type of it's 'source_player' argument. This clearly communicates to the caller (and to the type checker) that a player is optional, which would not be the case if it only accepted ba.Player and checked exists() on the passed value.
+1. #### Handle 'Existable' objects with care.
+    Some Ballistica classes such as ba.Node, ba.Player, ba.InputDevice, and ba.Actor represent entities that can cease to 'exist' at some point independent of their Python lifecycle. An example of this is a player disconnecting from a game; although the corresponding ba.Player objects will remain for as long as references to them remain, attempting to use them after the player has left may result in errors. The following practices should be observed to minimize the chance of this occurring:
+    1. Code that optionally accepts an 'Existable' object should use the value of `None` to represent the no-object case; it should never use invalid references for that. For example, an explosion object which may or may not originate from a `ba.Player` could take a `source_player` argument with `Optional[ba.Player]` as its type. This clearly communicates to the caller (and to the type checker) that a player is optional, which would not be the case if it only accepted only `ba.Player` and checked exists() at runtime.
     1. Code receiving an 'Existable' object as a function argument/etc. should assume that the object still exists, and is encouraged to use statements such as `assert obj.exists()` or simply `assert obj` to verify this. If an invalid object is passed, it is the fault of the caller and should be fixed on that end either by passing None instead or by not making the call. The `ba.existing()` function can be useful for handling such cases.
-    1. Code passing or otherwise making available 'Existable' objects should be written defensively if there is any chance that the object has died since it was received. For instance, if a ba.Player reference is stored at the start of a game and then passed to a function at a later time, it should be passed as ba.existing(player), which will translate invalid references to None and inform the type system that it is now an Optional[ba.Player], not simply a ba.Player. If, however, the player reference gets used immediately at the start of the game when it is received, it can be logically assumed that it still exists and passed directly (player departures are high level events on the main event loop and it can be assumed they will not happen in the middle of arbitrary code).
+    1. Code passing or otherwise making available 'Existable' objects should be written defensively if there is any chance that the object has died since it was received. For instance, if a `ba.Player` reference is stored at the start of a game and then passed to a function at a later time, it should be passed as `ba.existing(player)`, which will translate invalid references to `None` and inform the type system that it is now an `Optional[ba.Player]`, not simply a `ba.Player`. If, however, the player reference gets used immediately at the start of the game when it is received, it can be logically assumed that it still exists and passed directly (player departures are high level events on the main event loop and it can be assumed they will not happen in the middle of a continuous block of code).
     ```python
     # Examples of handling 'Existable' objects properly:
 
@@ -112,6 +113,8 @@ If you plan on contributing code to the project, please familiarize yourself wit
         # an invalid reference into None.
         ba.timer(1.0, lambda: print_possible_player(ba.existing(player)))
     ```
+1. #### Don't expose unbound generics.
+    Fill this in...
 
 ## C++ Guidelines
 (will fill this out when c++ code starts to appear in this project)
