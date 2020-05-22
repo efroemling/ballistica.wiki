@@ -77,7 +77,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
     1. When code receives an 'Existable' object as an argument, it should assume that the object still exists, and is encouraged to use statements such as `assert obj.exists()` or simply `assert obj` to verify this. If an invalid object is passed, it is the fault of the caller and should be fixed on that end either by passing None instead or by not making the call. The ba.existing() function can be useful for handling such cases.
     1. Code passing or otherwise making available Existables should be written defensively if there is any chance that the object has died since it was received. For instance, if a ba.Player reference is stored at the start of a game and then put to use at a later time, the player should be passed via ba.existing(player), which gives an Optional[ba.Player] and the value of None if it no longer exists. If, however, that player reference is used immediately at the start of the game when it is received, it can be logically assumed that it still exists and passed directly as non-optional (player departures are high level events on the main event loop and it can be assumed they will not happen in the middle of arbitrary code).
     ```python
-    # Examples of handling 'existable' objects properly:
+    # Examples of handling 'Existable' objects properly:
 
     def print_player_name(player: ba.Player) -> None:
         """Print a name given a player."""
