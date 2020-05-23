@@ -1,5 +1,5 @@
 This page contains snippets of useful knowledge and tips related to Ballistica development that are not big enough to warrant their own page.
-Feel free to add your own here or upvote existing ones by incrementing the 👍 count next to them (just once per tip please). I will use upvote counts to help organize the tips by usefulness.
+Feel free to add your own here or expand on existing ones.
 
 ### Nugget List:
 - [Hello World: Creating a New Game Type](#hello-world-creating-a-new-game-type)
@@ -89,7 +89,6 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
 
 - Enjoy!! You may now want to read through some of the remaining tips on this page to learn more about the typing system and other changes in Ballistica compared to old BombSquad.
 
-👍0
 
 ## Hooray For Auto Formatting!
 If you're like me, you like to keep your code consistent; perhaps to the point of slight OCD. I used to waste lots of time manually updating code whenever my style choices would evolve: adding spaces after commas in argument lists, lining multi-line statements up cleanly, etc.
@@ -181,7 +180,6 @@ To help the auto-formatter out, avoid the use of backslash \ for line continuati
             + fifth_value + sixth_value + seventh_value + eighth_value)
 
   ```
-👍0
 
 
 ## Mypy: Getting a Variable's Type
@@ -209,7 +207,6 @@ Ok, Mypy says 'value' is an int. Good to know! So if we were to add a statement 
 
 Be sure to remove the reveal_type() line when you are done with it, otherwise the code will error at runtime due to that not being an actual Python function.
 
-👍0
 
 ## Debug-Only Python Code
 
@@ -251,7 +248,6 @@ if __debug__:
 
 With any code such as this, it is extremely important that no actual logic be affected as a side-effect of these expressions since they will not be run at all in release builds.
 
-👍0
 
 ## Explicitly Disable Code
 Sometimes it can be handy to have code that is never run even in debug builds; it is simply available to temporarily flip on if needed during debugging/testing.
@@ -282,7 +278,6 @@ This results in no more linter complaints and Mypy type-checking the code. Hoora
 
 If linters ever get smart enough to start complaining about this, we can always implement some sort of function for this purpose that linters won't complain about; something like: `explicit_bool(value: bool) -> bool`. But our little bool(False) trick works for now.
 
-👍0
 
 ## Beware The 'Any' Type
 Once you have familiarized yourself with [checking variable types](#mypy-getting-a-variables-type), the next important thing to remember with type checking to make sure things actually *have* types. There is a special 'Any' type which Mypy will give variables when it doesn't know what type they are. Mypy will never generate errors for 'Any' variables since it doesn't know what is or is not valid for those objects, and thus that code will not gain the benefits of type checking. For type checking to work well, it is important to watch out for 'Any' values and inform Mypy what types those objects are supposed to be.
@@ -337,7 +332,6 @@ func handle_thingies(thingies: Dict):
 ```
 So the basic moral of the story is: hunt down and destroy all occurrences of 'Any' in your code and you will get the maximum benefit from type checking.
 
-👍0
 
 ## Python Type-Checking Boilerplate
 You may notice certain things at the top of most Ballistica Python modules; namely this code:
@@ -412,7 +406,6 @@ class Thingie:
 ```
 So now everyone is happy; we're not being wasteful at runtime by importing things we don't use, but the type checker is still able to find everything it needs. This leaves us with a few lines of boilerplate code per module, but it gives us a good type-checking foundation. With this setup we can isolate imports and other code that is only used for type-checking, keep forward-declarations clean and readable, and minimize the impact of type-checking on runtime performance.
 
-👍0
 
 ## Data Classes are Handy
 Python 3.7 introduced [data classes](https://docs.python.org/3/library/dataclasses.html), so we now have access to these in Ballistica. These work very well with our type-checking setup, allowing us to easily define little bits of data that get passed around. We could also write full classes for these purposes, but that is often overkill and would require extra boilerplate code.
@@ -470,7 +463,6 @@ flash_at_position(spawn_points[0].position,
 ```
 Hopefully this shows how much safer code is when defined in this way. It makes it possible to add, remove, or rename attributes from SpawnPoint later and instantly see exactly which places in the code need to be changed, and it also just feels cleaner and more readable without so many brackets and quoted string values everywhere.
 
-👍0
 
 ## Enums are Handy
 Python 3.4 introduced [enumerations](https://docs.python.org/3/library/enum.html), so we now have access to these in Ballistica. These can work well when paired with our type-checking setup, allowing us to write safer code.
@@ -534,7 +526,6 @@ enumval2 = SpawnPos(rawval)  # Recreate SpawnPos.TOP_LEFT from 'tl'.
 ```
 See the [enumerations docs](https://docs.python.org/3/library/enum.html) for more tricks.
 
-👍0
 
 ## Avoid Reference Loops
 Python has two ways of cleaning up objects; simple reference counting and a cyclical garbage collector. 
@@ -597,7 +588,6 @@ The fact that cyclical garbage collection is disabled, however, means you must b
   foo_owner = foo_owned = None  # <-- prints 'Destroying a Foo!' twice
   ```
 
-👍0
 
 ## Makefile Autocompletion
 Ballistica's main Makefile is set up to list info about its available targets when you simply type `make` or `make help`.
@@ -620,7 +610,6 @@ prefab-mac-debug-build        prefab-windows-release-build
 ```
 The same functionality should be possible with other shells such as bash, but I will leave that as an exercise for the user (feel free to expand this tip).
 
-👍0
 
 ## Python Cache Files and Release Builds
 
@@ -636,6 +625,5 @@ You don't need to worry about this if you are using Ballistica Makefile targets 
 
 Note that this only applies to the release build of the game. Debug builds still use plain old timestamp-based .pyc files and will continue to exhibit the classic behavior.
 
-👍0
 
 
