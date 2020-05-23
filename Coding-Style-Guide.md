@@ -124,10 +124,10 @@ If you plan on contributing code to the project, please familiarize yourself wit
         ba.timer(1.0, lambda: print_possible_player(ba.existing(player)))
     ```
 1. #### Don't expose unbound generics.
-    Some Ballistica classes are set up as [Generics](https://mypy.readthedocs.io/en/stable/generics.html), which means that the type checker knows more about them than Python itself does at runtime. For instance, if an object is declared with the type `List[float]` then the type checker will prevent us from writing code that adds a string or a bool to that list. At runtime, however, all lists are simply of type `list` and Python performs no such validation. So for type checking to work, we need to make an effort to keep full types intact throughout code as much as possible.
+    Some Ballistica classes are set up as [Generics](https://mypy.readthedocs.io/en/stable/generics.html), which means that the type checker knows more about them than Python itself does at runtime. For instance, if an object is declared with the type `List[float]` then the type checker will prevent us from writing code that adds a string or a bool to that list. At runtime, however, all lists are simply of type `list` and Python performs no such validation. So for type checking to be effective, we need to make an effort to keep full static types intact throughout as much code as possible.
     ```python
 
-    # Example of unbound generics making type-checking ineffective:
+    # Example of unbound generics reducing the effectiveness of type checking:
 
     mystrings: List[str] = ['foo', 'bar']
     mystrings.append(1)  # Mypy will flag this as an error as we would expect.
