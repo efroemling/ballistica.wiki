@@ -165,7 +165,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
             # "MyPlayer has no 'total_score' attribute"
             print(f'teammate {i} score is {p.total_score}')
 
-    # This function, however, uses unbound types and is unsafe:
+    # This function, however, uses unbound generics and is unsafe:
     def print_teammate_scores_bad(player: ba.Player) -> None:
         for i, p in enumerate(player.team.players):
 
