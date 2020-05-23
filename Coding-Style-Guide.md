@@ -169,11 +169,10 @@ If you plan on contributing code to the project, please familiarize yourself wit
     def print_teammate_scores_bad(player: ba.Player) -> None:
         for i, p in enumerate(player.team.players):
 
-            # Here, player has an unbound generic type: ba.Player[Any].
+            # Here, 'player' has an unbound generic type: ba.Player[Any].
             # Therefore, the type checker doesn't know what type
             # 'player.team' is (much less 'player.team.players').
-           
-            # Therefore reveal_type(p) will display 'Any' here
+            # Thus, reveal_type(p) will display 'Any' here.
 
             # ..and this broken code will not be caught until runtime
             # when it triggers an AttributeError.
