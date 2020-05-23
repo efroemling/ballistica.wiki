@@ -18,7 +18,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
     As per [PEP-8](https://www.python.org/dev/peps/pep-0008/). This should generally be handled by auto-formatting, but sometimes you may be required to break up long strings/etc. I used to be against the idea of limiting line lengths based on arbitrary technical limitations of long-obsolete equipment, but I've come to see it as more of an agreed-upon standard allowing multiple editors to be set up side by side while ensuring that all code is visible. And I think it subtly encourages some good coding practices such as avoiding excessive nested conditionals since that results in very cramped looking code.
 1. Use spaces, not tabs, and 4 spaces per indentation level.
 1. #### Avoid wildcard imports
-    Don't do things like: `from foo import *` because it makes it unclear which names are present and where names came from.
+    Don't do things like: `from foo import *` because it makes it unclear which names are present and where names come from.
 1. #### Importing classes/functions is ok
     [Section 2.2](http://google.github.io/styleguide/pyguide.html#22-imports) of Google's style guide states to never import classes or functions directly, but this is allowed in Ballistica, as I feel it is often the cleanest looking option for working with the game's package hierarchies.
     ```python
