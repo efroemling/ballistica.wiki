@@ -248,14 +248,17 @@ If you plan on contributing code to the project, please familiarize yourself wit
     class PlayerIsAwesomeMessage:
         """Inform something that this player is, in fact, awesome."""
         def __init__(self, player: ba.Player) -> None:
+
+            # We still store a ba.Player[Any], but we make
+            # it private so the user won't touch it.
             self._player = player
 
-        # We can define a generic method that simply returns
+        # We define a generic method that simply returns
         # our player as a provided subtype (with a runtime
         # assert to verify that it actually is one). The
-        # user dealing with these messages knows what type
+        # user wrangling these messages knows what type
         # of Players/Teams/etc. they are dealing with, so
-        # we can simply require them to tell us.
+        # we simply require them to tell us.
         def getplayer(self, playertype: Type[T]) -> T:
             assert isinstance(self._player, playertype)
             return self._player
