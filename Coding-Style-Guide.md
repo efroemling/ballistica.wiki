@@ -250,6 +250,9 @@ If you plan on contributing code to the project, please familiarize yourself wit
         def __init__(self, player: ba.Player) -> None:
             self._player = player
 
+        # We can define a generic method that simply returns
+        # our player as a provided subtype (with a runtime
+        # assert to verify that it actually is one).
         def getplayer(self, playertype: Type[T]) -> T:
             assert isinstance(self._player, playertype)
             return self._player
@@ -261,8 +264,8 @@ If you plan on contributing code to the project, please familiarize yourself wit
             # This makes accessing the message's player a bit
             # more verbose, but it 'forces' strong types which
             # is a worthwhile tradeoff.
-            # reveal_type(msg.getplayer(MyPlayer)) will now
-            # give us 'MyPlayer' and all access will be type checked.
+            # reveal_type(msg.getplayer(MyPlayer)) will now give
+            # us 'MyPlayer' and all access will be type checked.
             # Hooray!
     ```
 
