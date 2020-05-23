@@ -252,7 +252,10 @@ If you plan on contributing code to the project, please familiarize yourself wit
 
         # We can define a generic method that simply returns
         # our player as a provided subtype (with a runtime
-        # assert to verify that it actually is one).
+        # assert to verify that it actually is one). The
+        # user dealing with these messages knows what type
+        # of Players/Teams/etc. they are dealing with, so
+        # we can simply require them to tell us.
         def getplayer(self, playertype: Type[T]) -> T:
             assert isinstance(self._player, playertype)
             return self._player
