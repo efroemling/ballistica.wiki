@@ -158,7 +158,8 @@ If you plan on contributing code to the project, please familiarize yourself wit
             print(f'teammate {i} score is {p.score}')
 
             # reveal_type(p) will display 'MyPlayer' here which shows
-            # that the generic types are working.
+            # that the generics are working and the type checker can
+            # check all of this code.
 
             # ..and thus this code will properly be caught as an error.
             # "MyPlayer has no 'total_score' attribute"
