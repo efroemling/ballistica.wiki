@@ -179,6 +179,60 @@ If you plan on contributing code to the project, please familiarize yourself wit
             print(f'teammate {i} score is {player.total_score}')
 
     ```
+    So what is the lesson here?
+
+    It is not always obvious when code is unsafe due to unbound generics or types becoming `Any`. Ideally the user should [look out for these situations](https://github.com/efroemling/ballistica/wiki/Knowledge-Nuggets#beware-the-any-type), but they can be easy to miss.
+
+    To help in this process, code should be written in a way that avoids exposing unbound generics by default.
+
+    A simple example is a 'Message' object that be sent between Actors, Activities, etc. This is the wrong way to do it:
+    ```python
+    class PlayerIsAwesomeMessage:
+        """Inform something that this player is, in fact, awesome."""
+        def __init__(self, player: ba.Player) -> None:
+            self.player = player
+
+    # Code in an Activity, Actor, etc. might handle these messages in this way:
+    def handlemessage(msg: Any) -> None:
+        if isinstance(msg, PlayerIsAwesomeMessage):
+            
+            # reveal_type(msg.player) will give 'ba.Player[Any]' here, and thus
+            # reveal_type(msg.player.team) will give 'Any', which means the following
+            # code is completely not type checked and we will not notice errors
+            # until runtime if the 'awesomeness' attribute does not exist or gets renamed.
+            msg.player.team.awesomeness += 1
+    ```
+    Technically we could improve type safety here be inserting an `assert isinstance(msg.player, MyPlayer)`, but many users would not think to do this and would instead be left with un-typechecked code. So how do we improve this?
+    
+    One might think we could simply make PlayerIsAwesomeMessage a generic itself:
+    ```python
+    from typing import Generic, TypeVar
+
+    T = TypeVar('T', bound=ba.Player)
+
+    class PlayerIsAwesomeMessage(Generic[T]):
+        """Inform something that this player is, in fact, awesome."""
+        def __init__(self, player: T) -> None:
+            self.player = player
+
+    # Now if we do reveal_type(msg) we will see it is a 'PlayerIsAwesomeMessage[MyPlayer]'
+    # and reveal_type(msg.player) now shows 'MyPlayer'. So that's nice.
+    msg = PlayerIsAwesomeMessage(myplayer)
+
+    # ....BUT this still doesn't help in our case, due to how messages get passed/handled:
+    def handlemessage(msg: Any) -> None:
+        if isinstance(msg, PlayerIsAwesomeMessage):
+            # If you recall, extended type info such as generic arguments are not available at runtime.
+            # In Python's eyes, there is a single PlayerIsAwesomeMessage type, and
+            # we can't do something like `isinstance(msg, PlayerIsAwesomeMessage[MyPlayer]).`
+            # So at this point in the code, reveal_type(msg) will give us 'PlayerIsAwesomeType[Any]',
+            # and reveal_type(msg.player) now gives us 'Any', which is actually worse than our previous code.
+            msg.player.this.code.will.not.be.typechecked(':(')
+    ```
+    Well hmmm; what to do?
+
+    Thankfully there is a somewhat elegant solution: 
+    
 
 ## C++ Guidelines
 (will fill this out when c++ code starts to appear in this project)
