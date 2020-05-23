@@ -202,7 +202,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
             # until runtime if the 'awesomeness' attribute does not exist or gets renamed.
             msg.player.team.awesomeness += 1
     ```
-    Technically we could improve type safety here be inserting an `assert isinstance(msg.player, MyPlayer)`, but many users would not think to do this and would instead be left with un-typechecked code. So how do we improve this?
+    Technically we could improve type safety here be inserting an `assert isinstance(msg.player, MyPlayer)`, but many users would not think to do this and would instead be left with silently un-typechecked code. So how do we improve this?
     
     One might think we could simply make PlayerIsAwesomeMessage a generic itself:
     ```python
