@@ -222,9 +222,9 @@ If you plan on contributing code to the project, please familiarize yourself wit
     # and reveal_type(msg.player) now shows 'MyPlayer'.
     # So this 'msg' object is now type-safe.
 
-    # ....BUT...
+    # ...BUT...
 
-    # ..this still doesn't help in our case, due to how messages
+    # ...this still doesn't help in our case, due to how messages
     # get passed/handled:
     def handlemessage(msg: Any) -> None:
         if isinstance(msg, PlayerIsAwesomeMessage):
@@ -239,8 +239,32 @@ If you plan on contributing code to the project, please familiarize yourself wit
     ```
     Well hmmm; what to do?
 
-    Thankfully there is a somewhat elegant solution: require the user to pass a Type.
-    
+    Thankfully there is a somewhat elegant solution for this scenario: require the user to pass a Type.
+    ```python
+    from typing import Type, TypeVar
+
+    T = TypeVar('T', bound=ba.Player)
+
+    class PlayerIsAwesomeMessage:
+        """Inform something that this player is, in fact, awesome."""
+        def __init__(self, player: ba.Player) -> None:
+            self._player = player
+
+        def getplayer(self, playertype: Type[T]) -> T:
+            assert isinstance(self._player, playertype)
+            return self._player
+
+    def handlemessage(msg: Any) -> None:
+        if isinstance(msg, PlayerIsAwesomeMessage):
+            msg.getplayer(MyPlayer).team.awesomeness += 1
+
+            # This makes accessing the message's player a bit
+            # more verbose, but it 'forces' strong types which
+            # is a worthwhile tradeoff.
+            # reveal_type(msg.getplayer(MyPlayer)) will now
+            # give us 'MyPlayer' and all access will be type checked.
+            # Hooray!
+    ```
 
 ## C++ Guidelines
 (will fill this out when c++ code starts to appear in this project)
