@@ -154,29 +154,29 @@ If you plan on contributing code to the project, please familiarize yourself wit
 
     # This example function properly uses complete types:
     def print_teammate_scores(player: MyPlayer) -> None:
-        for i, player in enumerate(player.team.players):
-            print(f'teammate {i} score is {player.score}')
+        for i, p in enumerate(player.team.players):
+            print(f'teammate {i} score is {p.score}')
 
-            # reveal_type(player) will display 'MyPlayer' here which shows
+            # reveal_type(p) will display 'MyPlayer' here which shows
             # that the generic types are working.
 
             # ..and thus this code will properly be caught as an error.
             # "MyPlayer has no 'total_score' attribute"
-            print(f'teammate {i} score is {player.total_score}')
+            print(f'teammate {i} score is {p.total_score}')
 
     # This function, however, uses unbound types and is unsafe:
     def print_teammate_scores_bad(player: ba.Player) -> None:
-        for i, player in enumerate(player.team.players):
+        for i, p in enumerate(player.team.players):
 
-            # Because ba.Player is an unbound generic, (ie: ba.Player[Any]),
-            # the type system doesn't know what type 'player.team' is
-            # (much less 'player.team.player').
+            # Here, player has an unbound generic type: ba.Player[Any].
+            # Therefore, the type checker doesn't know what type
+            # 'player.team' is (much less 'player.team.players').
            
-            # Therefore reveal_type(player) will display 'Any' here
+            # Therefore reveal_type(p) will display 'Any' here
 
             # ..and this broken code will not be caught until runtime
             # when it triggers an AttributeError.
-            print(f'teammate {i} score is {player.total_score}')
+            print(f'teammate {i} score is {p.total_score}')
 
     ```
     So what is the lesson here?
