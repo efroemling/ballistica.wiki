@@ -127,10 +127,10 @@ If you plan on contributing code to the project, please familiarize yourself wit
     Some Ballistica classes are set up as [Generics](https://mypy.readthedocs.io/en/stable/generics.html), which means that the type checker knows more about them than Python itself does at runtime. For instance, if an object is declared with the type `List[float]` then the type checker will prevent us from writing code that adds a string or a bool to that list. At runtime, however, all lists are simply of type `list` and Python performs no such validation. So for type checking to work, we need to make an effort to keep full types intact throughout code as much as possible.
     ```python
 
-    # Example: unbound generics can make type checking ineffective.
+    # Example of unbound generics making type-checking ineffective:
 
     mystrings: List[str] = ['foo', 'bar']
-    mystrings.append(1)  # mypy will flag this as an error as we would expect
+    mystrings.append(1)  # Mypy will flag this as an error as we would expect.
 
     def add_int_to_list(targetlist: List) -> None:
         # targetlist is an unbound generic, ie: List[Any], therefore
