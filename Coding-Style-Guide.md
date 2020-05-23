@@ -215,23 +215,23 @@ If you plan on contributing code to the project, please familiarize yourself wit
         def __init__(self, player: T) -> None:
             self.player = player
 
-    # Now if we do reveal_type(msg) we will see it is a 'PlayerIsAwesomeMessage[MyPlayer]'
-    # and reveal_type(msg.player) now shows 'MyPlayer'. So that's nice.
     msg = PlayerIsAwesomeMessage(myplayer)
+    # Now if we do reveal_type(msg) we will see it is a 'PlayerIsAwesomeMessage[MyPlayer]'
+    # and reveal_type(msg.player) now shows 'MyPlayer'. So this 'msg' object is now type-safe.
 
     # ....BUT this still doesn't help in our case, due to how messages get passed/handled:
     def handlemessage(msg: Any) -> None:
         if isinstance(msg, PlayerIsAwesomeMessage):
-            # If you recall, extended type info such as generic arguments are not available at runtime.
-            # In Python's eyes, there is a single PlayerIsAwesomeMessage type, and
-            # we can't do something like `isinstance(msg, PlayerIsAwesomeMessage[MyPlayer]).`
-            # So at this point in the code, reveal_type(msg) will give us 'PlayerIsAwesomeType[Any]',
-            # and reveal_type(msg.player) now gives us 'Any', which is actually worse than our previous code.
+            # If you recall, extended type info such as generic type-arguments are not
+            # available at runtime. In Python's eyes, there is a single PlayerIsAwesomeMessage
+            # type, and we can't do something like `isinstance(msg, PlayerIsAwesomeMessage[MyPlayer]).`
+            # So at this point in the code, reveal_type(msg) will give us 'PlayerIsAwesomeType[Any]', and
+            # reveal_type(msg.player) now gives us 'Any', which is actually *worse* than our previous attempt.
             msg.player.this.code.will.not.be.typechecked(':(')
     ```
     Well hmmm; what to do?
 
-    Thankfully there is a somewhat elegant solution: 
+    Thankfully there is a somewhat elegant solution: require the user to pass a Type.
     
 
 ## C++ Guidelines
