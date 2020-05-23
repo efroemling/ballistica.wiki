@@ -84,7 +84,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
     ```
 1. #### Handle 'Existable' objects with care.
     Some Ballistica classes such as ba.Node, ba.Player, ba.InputDevice, and ba.Actor represent entities that can cease to 'exist' at some point independent of their Python lifecycle (as revealed through their `exists()` function). An example of this is a player disconnecting from a game; although the corresponding ba.Player objects will remain for as long as references to them remain, attempting to use them after the player has left (when `exists()` returns False) may result in errors. The following practices should be observed to minimize the chance of such problems occurring:
-    1. Code that optionally accepts an 'Existable' object should use the value of `None` to represent the no-object case; it should never accept invalid references for that purpose. For example, the constructor for an explosion object which may or may not originate from a `ba.Player` could take a `source_player` argument with `Optional[ba.Player]` as its type. This clearly communicates to the caller (and to the static type checker) that a player is optional, which would not be the case if it only accepted only `ba.Player` and checked `exists()` at runtime.
+    1. Code that optionally accepts an 'Existable' object should use the value of `None` to represent the no-object case; it should never accept non-existing objects for that purpose. For example, the constructor for an explosion object which may or may not originate from a `ba.Player` could take a `source_player` argument with `Optional[ba.Player]` as its type. This clearly communicates to the caller (and to the static type checker) that a player is optional, which would not be the case if it only accepted only `ba.Player` and checked `exists()` at runtime.
     1. Code receiving an 'Existable' object as a function argument/etc. should assume that the object still exists, and is encouraged to use statements such as `assert obj.exists()` or simply `assert obj` to verify this. If an invalid object is passed, it is the fault of the caller and should be fixed on that end either by passing `None` or by avoiding the call. The `ba.existing()` function can be useful on the calling end for handling such cases.
     1. Code passing or otherwise exposing 'Existable' objects should be written defensively if there is any chance that the object has died since it was received. For instance, if a `ba.Player` reference is stored at the start of a game and then passed to a function at a later time, it should be passed as `ba.existing(player)`, which will translate invalid references to `None` and inform the type system that it is now an `Optional[ba.Player]`, not simply a `ba.Player`. If, however, the player reference gets used immediately at the start of the game when it is received, it can be logically assumed that it still exists and can be passed directly (player departures are high level events on the main event loop and it can be assumed they will not happen in the middle of a continuous block of code).
     ```python
@@ -124,7 +124,61 @@ If you plan on contributing code to the project, please familiarize yourself wit
         ba.timer(1.0, lambda: print_possible_player(ba.existing(player)))
     ```
 1. #### Don't expose unbound generics.
-    Fill this in...
+    Some Ballistica classes are set up as [Generics](https://mypy.readthedocs.io/en/stable/generics.html), which means that the type checker knows more about them than Python itself does at runtime. For instance, if an object is declared with the type `List[float]` then the type checker will prevent us from writing code that adds a string or a bool to that list. At runtime, however, all lists are simply of type `list` and Python performs no such validation. So for type checking to work, we need to make an effort to keep full types intact throughout code as much as possible.
+    ```python
+
+    # Example: unbound generics can make type checking ineffective.
+
+    mystrings: List[str] = ['foo', 'bar']
+    mystrings.append(1)  # mypy will flag this as an error as we would expect
+
+    def add_int_to_list(targetlist: List) -> None:
+        # targetlist is an unbound generic, ie: List[Any], therefore
+        # we can add anything to it without triggering errors.
+        targetlist.append(1)
+
+    # mypy will *not* flag this as an error although it violates our logic 
+    add_int_to_list(mystrings)
+    ```
+    These same principles apply to Ballistica's generic types: things like `ba.Activity`, `ba.Player`, and `ba.Team`. For example, `ba.Player` declarations can specify a team type and `ba.Team` declarations can specify a player type. which allows code such as the following to be type-checked: (see notes [here](https://github.com/efroemling/ballistica/wiki/Knowledge-Nuggets#mypy-getting-a-variables-type) on using the `reveal_type()` function)
+    ```python
+
+    # Define a MyTeam that knows it contains MyPlayers and vice versa:
+
+    class MyTeam(ba.Team['MyPlayer']):
+        pass
+
+    class MyPlayer(ba.Player[MyTeam]):
+        def __init__(self) -> None:
+            self.score = 0
+
+    # This example function properly uses complete types:
+    def print_teammate_scores(player: MyPlayer) -> None:
+        for i, player in enumerate(player.team.players):
+            print(f'teammate {i} score is {player.score}')
+
+            # reveal_type(player) will display 'MyPlayer' here which shows
+            # that the generic types are working.
+
+            # ..and thus this code will properly be caught as an error.
+            # "MyPlayer has no 'total_score' attribute"
+            print(f'teammate {i} score is {player.total_score}')
+
+    # This function, however, uses unbound types and is unsafe:
+    def print_teammate_scores_bad(player: ba.Player) -> None:
+        for i, player in enumerate(player.team.players):
+
+            # Because ba.Player is an unbound generic, (ie: ba.Player[Any]),
+            # the type system doesn't know what type 'player.team' is
+            # (much less 'player.team.player').
+           
+            # Therefore reveal_type(player) will display 'Any' here
+
+            # ..and this broken code will not be caught until runtime
+            # when it triggers an AttributeError.
+            print(f'teammate {i} score is {player.total_score}')
+
+    ```
 
 ## C++ Guidelines
 (will fill this out when c++ code starts to appear in this project)
