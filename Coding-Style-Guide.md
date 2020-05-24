@@ -221,10 +221,11 @@ If you plan on contributing code to the project, please familiarize yourself wit
 
     msg = PlayerIsAwesomeMessage(myplayer)
 
-    # Ok, now if we do reveal_type(msg) we will see it is a
-    # 'PlayerIsAwesomeMessage[MyPlayer]' and reveal_type(msg.player)
-    # now gives us 'MyPlayer'. So this 'msg' object is now type-safe.
-    # That's good.
+    # Ok, we've created a generic class; its type will be dependent
+    # on the type of player we pass it. So if we do reveal_type(msg)
+    # we will see it is a 'PlayerIsAwesomeMessage[MyPlayer]'
+    # and reveal_type(msg.player) will give us 'MyPlayer'.
+    # So this 'msg' object is now type-safe. That's good.
 
     # ...BUT...
 
