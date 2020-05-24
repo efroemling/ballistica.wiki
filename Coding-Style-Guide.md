@@ -208,7 +208,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
     ```
     Technically we could improve type safety here be inserting an `assert isinstance(msg.player, MyPlayer)` before the last line, but most users would not think to do this and by default we would have silently un-typechecked code. So how do we improve this?
     
-    One might think we should make PlayerIsAwesomeMessage a generic itself:
+    One might think we should make PlayerIsAwesomeMessage itself a generic class:
     ```python
     from typing import Generic, TypeVar
 
