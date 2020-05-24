@@ -238,7 +238,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
             # something like `isinstance(msg, PlayerIsAwesomeMessage[MyPlayer]).`
             # So at this point in the code, reveal_type(msg) will give us
             # 'PlayerIsAwesomeType[Any]', and reveal_type(msg.player) now gives
-            # us 'Any', which is actually *worse* than our previous attempt.
+            # us 'Any', which is actually WORSE than our previous attempt.
             msg.player.this.code.will.not.be.typechecked(':(')
     ```
     Well hmmm; what to do?
