@@ -221,7 +221,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
 
     msg = PlayerIsAwesomeMessage(myplayer)
 
-    # Ok, we've created a generic class; its type will be dependent
+    # Ok, we've created a generic class; its 'T' type will be dependent
     # on the type of player we pass it. So if we do reveal_type(msg)
     # we will see it is a 'PlayerIsAwesomeMessage[MyPlayer]'
     # and reveal_type(msg.player) will give us 'MyPlayer'.
