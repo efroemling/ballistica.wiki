@@ -185,7 +185,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
 
     To help in this process, code intended for reuse should be written defensively to avoid creating these scenarios as much as possible.
 
-    As a real-world example, let's create a 'Message' object designed to be sent between Actors, Activities, etc. We will start with the wrong way to do it:
+    As a real-world example, let's create a class designed to be sent as a 'message' between Actors, Activities, etc. We will start by doing it the wrong way:
     ```python
     class PlayerIsAwesomeMessage:
         """Inform something that this player is, in fact, awesome."""
