@@ -261,10 +261,11 @@ If you plan on contributing code to the project, please familiarize yourself wit
             # it private so the user won't touch it.
             self._player = player
 
-        # Simply ask the user what player type they're dealing
-        # with and return ourself as one. This will be a known
+        # Now, to access our player value, we simply
+        # require the user to specify a player type
+        # and return ourself as one. This will be a known
         # constant for any given game type so we are not
-        # compromising type safety by asking for this.
+        # compromising type safety by requiring this.
         def getplayer(self, playertype: Type[T]) -> T:
             assert isinstance(self._player, playertype)
             return self._player
