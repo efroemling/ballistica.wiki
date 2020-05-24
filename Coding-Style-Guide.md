@@ -240,8 +240,12 @@ If you plan on contributing code to the project, please familiarize yourself wit
             # 'PlayerIsAwesomeType[Any]', and reveal_type(msg.player) now gives
             # us 'Any', which is actually WORSE than our previous attempt.
             msg.player.this.code.will.not.be.typechecked(':(')
+
+            # We could, once again, do `assert isinstance(msg.player, MyPlayer)`
+            # or use typing.cast() to get a strong type, but we want strong
+            # types to happen by default, not through extra work.
     ```
-    Well hmmm; what to do?
+    So hmmm; what to do?
 
     Thankfully there is a somewhat elegant solution for this scenario: require the user to pass a Type.
     ```python
