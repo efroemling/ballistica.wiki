@@ -258,7 +258,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
         def __init__(self, player: ba.Player) -> None:
 
             # We still store a ba.Player[Any], but we make
-            # it private so the user can't get at it directly.
+            # it private so the user won't access it directly.
             self._player = player
 
         # Now, to access our player value, we simply
