@@ -183,7 +183,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
 
     It is not always obvious when code is unsafe due to unbound generics or types becoming `Any`. Ideally the user should [look out for these situations](https://github.com/efroemling/ballistica/wiki/Knowledge-Nuggets#beware-the-any-type), but they can be easy to miss.
 
-    To help in this process, code should be written in a way that avoids exposing unbound generics by default.
+    To help in this process, code should be written in a way that avoids creating these situations as much as possible.
 
     As a real-world example, let's create a 'Message' object designed to be sent between Actors, Activities, etc. We will start with the wrong way to do it:
     ```python
