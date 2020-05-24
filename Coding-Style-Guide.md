@@ -185,7 +185,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
 
     To help in this process, code should be written in a way that avoids exposing unbound generics by default.
 
-    A real-world example is a 'Message' object that be sent between Actors, Activities, etc. We will start with the wrong way to do it:
+    A real-world example is a 'Message' object designed to be sent between Actors, Activities, etc. We will start with the wrong way to do it:
     ```python
     class PlayerIsAwesomeMessage:
         """Inform something that this player is, in fact, awesome."""
