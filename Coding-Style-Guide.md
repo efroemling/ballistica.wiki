@@ -229,8 +229,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
 
     # ...BUT...
 
-    # ...this doesn't actually help with our use-case, due to how messages
-    # get passed/handled:
+    # ...this doesn't actually help on the receiving end of our use case:
     def handlemessage(msg: Any) -> None:
         if isinstance(msg, PlayerIsAwesomeMessage):
             # If you recall, extended type info such as generic
