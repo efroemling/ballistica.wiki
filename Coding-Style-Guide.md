@@ -217,10 +217,11 @@ If you plan on contributing code to the project, please familiarize yourself wit
             self.player = player
 
     msg = PlayerIsAwesomeMessage(myplayer)
+
     # Now if we do reveal_type(msg) we will see it is a
     # 'PlayerIsAwesomeMessage[MyPlayer]'
     # and reveal_type(msg.player) now shows 'MyPlayer'.
-    # So this 'msg' object is now type-safe. That seems good.
+    # So this 'msg' object is now type-safe. That's nice.
 
     # ...BUT...
 
