@@ -152,7 +152,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
         def __init__(self) -> None:
             self.score = 0
 
-    # This example function properly uses complete types:
+    # This function properly uses complete types:
     def print_teammate_scores(player: MyPlayer) -> None:
         for i, p in enumerate(player.team.players):
             print(f'teammate {i} score is {p.score}')
