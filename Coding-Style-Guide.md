@@ -261,12 +261,10 @@ If you plan on contributing code to the project, please familiarize yourself wit
             # it private so the user won't touch it.
             self._player = player
 
-        # We define a generic method that simply returns
-        # our player as a provided subtype (with a runtime
-        # assert to verify that it actually is one). The
-        # user wrangling these messages knows what type
-        # of Players/Teams/etc. they are dealing with, so
-        # we simply require them to tell us.
+        # Simply ask the user what player type they're dealing
+        # with and return ourself as one. This will be a known
+        # constant for any given game type so we are not
+        # compromising type safety by asking for this.
         def getplayer(self, playertype: Type[T]) -> T:
             assert isinstance(self._player, playertype)
             return self._player
@@ -279,8 +277,8 @@ If you plan on contributing code to the project, please familiarize yourself wit
             # more verbose, but it 'forces' strong types which
             # is a worthwhile tradeoff.
             # reveal_type(msg.getplayer(MyPlayer)) will now give
-            # us 'MyPlayer' and all access will be type checked.
-            # Hooray!
+            # us 'MyPlayer' and all subsequent access will be type
+            # checked by default. Hooray!
     ```
     The moral of this story is to try and encourage strong typing in a fashion that fits the use-case. Because messages are passed as opaque objects and player types are constant for a given activity, explicitly asking for the type is a good solution here. In other cases generic classes may be more elegant, or hard-coding a concrete player type. Just consider the situation and try to avoid propagating that dreaded `Any`.
 
