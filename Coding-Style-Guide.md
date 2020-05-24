@@ -124,7 +124,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
         ba.timer(1.0, lambda: print_possible_player(ba.existing(player)))
     ```
 1. #### Expose complete, strong types by default.
-    Some Ballistica classes are set up as [Generics](https://mypy.readthedocs.io/en/stable/generics.html), which means that the type checker knows more about them than Python itself does at runtime. For instance, if an object is declared with the type `List[float]` then the type checker will prevent us from writing code that adds a string or a bool to that list. At runtime, however, all lists are simply of type `list` and Python performs no such validation. So for type checking to be effective, we need to make an effort to keep full static types intact throughout as much code as possible so we don't silently do illegal stuff.
+    Ballistica's type checking makes use of [Generics](https://mypy.readthedocs.io/en/stable/generics.html), which means that sometimes the type checker knows more about object types than Python itself does at runtime. For instance, if an object is declared with the type `List[float]` then the type checker will prevent us from writing code that adds a string or a bool to that list. At runtime, however, all lists are simply of type `list` and Python will happily let us add anything to it. So for type checking to be effective, we need to make sure that our complete static types remain intact in as much code as possible so we don't silently do illegal stuff.
     ```python
 
     # Example of unbound generics reducing the effectiveness of type checking:
