@@ -171,7 +171,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
 
             # Here, 'player' has an unbound generic type: ba.Player[Any].
             # Therefore, the type checker doesn't know what type
-            # 'player.team' is (much less 'player.team.players').
+            # 'player.team' is, much less 'player.team.players'.
             # Thus, reveal_type(p) will display 'Any' here.
 
             # ..and this broken code will not be caught until runtime
