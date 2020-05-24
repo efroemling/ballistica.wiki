@@ -140,7 +140,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
     # Mypy will NOT flag this as an error although it breaks our internal logic. 
     add_int_to_list(mystrings)
     ```
-    These same principles apply to Ballistica's generic types: things like `ba.Activity`, `ba.Player`, and `ba.Team`. For example, `ba.Player` declarations can specify a team type and `ba.Team` declarations can specify a player type. which allows code such as the following to be type-checked: (see notes [here](https://github.com/efroemling/ballistica/wiki/Knowledge-Nuggets#mypy-getting-a-variables-type) on using the `reveal_type()` function)
+    These same principles apply to Ballistica's generic types: things like `ba.Activity`, `ba.Player`, and `ba.Team`. For example, `ba.Player` declarations can specify a team type and `ba.Team` declarations can specify a player type, which allows code such as the following to be type-checked: (see notes [here](https://github.com/efroemling/ballistica/wiki/Knowledge-Nuggets#mypy-getting-a-variables-type) on using the `reveal_type()` function)
     ```python
 
     # Define a MyTeam that knows it contains MyPlayers and vice versa:
