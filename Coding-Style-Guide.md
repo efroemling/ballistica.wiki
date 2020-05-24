@@ -259,14 +259,15 @@ If you plan on contributing code to the project, please familiarize yourself wit
         def __init__(self, player: ba.Player) -> None:
 
             # We still store a ba.Player[Any], but we make
-            # it private so the user won't touch it.
+            # it private so the user can't get at it directly.
             self._player = player
 
         # Now, to access our player value, we simply
-        # require the user to specify a player type
-        # and return ourself as one. This will be a known
-        # constant for any given game type so we are not
-        # compromising type safety by requiring this.
+        # require the user to tell us what player type
+        # they are dealing with, and return our player as
+        # that type. This will be a known constant for any
+        # given game type so we are not compromising
+        # type safety by doing this.
         def getplayer(self, playertype: Type[T]) -> T:
             assert isinstance(self._player, playertype)
             return self._player
