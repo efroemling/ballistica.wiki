@@ -278,7 +278,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
             # us 'MyPlayer' and all access will be type checked.
             # Hooray!
     ```
-    The moral of this story is to try and encourage strong typing in a fashion that fits the use-case. Because messages are passed as opaque objects, explicitly providing types is a good solution here. In other cases a Generic type may be more elegant, or hard-coding a concrete player class. Just consider the situation and try to avoid that dreaded `Any`.
+    The moral of this story is to try and encourage strong typing in a fashion that fits the use-case. Because messages are passed as opaque objects and player types are constant for a given activity, explicitly asking for the type is a good solution here. In other cases generic classes may be more elegant, or hard-coding a concrete player type. Just consider the situation and try to avoid propagating that dreaded `Any`.
 
 ## C++ Guidelines
 (will fill this out when c++ code starts to appear in this project)
