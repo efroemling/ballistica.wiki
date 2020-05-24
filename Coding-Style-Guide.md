@@ -220,11 +220,11 @@ If you plan on contributing code to the project, please familiarize yourself wit
     # Now if we do reveal_type(msg) we will see it is a
     # 'PlayerIsAwesomeMessage[MyPlayer]'
     # and reveal_type(msg.player) now shows 'MyPlayer'.
-    # So this 'msg' object is now type-safe.
+    # So this 'msg' object is now type-safe. That seems good.
 
     # ...BUT...
 
-    # ...this still doesn't help in our case, due to how messages
+    # ...this doesn't actually help with our use-case, due to how messages
     # get passed/handled:
     def handlemessage(msg: Any) -> None:
         if isinstance(msg, PlayerIsAwesomeMessage):
