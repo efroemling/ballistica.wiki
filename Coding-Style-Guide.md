@@ -275,14 +275,15 @@ If you plan on contributing code to the project, please familiarize yourself wit
 
     def handlemessage(msg: Any) -> None:
         if isinstance(msg, PlayerIsAwesomeMessage):
+
+            # Now accessing the message's player is a bit
+            # more verbose, but it 'forces' strong typing which
+            # is a worthwhile tradeoff.
             msg.getplayer(MyPlayer).team.awesomeness += 1
 
-            # This makes accessing the message's player a bit
-            # more verbose, but it 'forces' strong types which
-            # is a worthwhile tradeoff.
-            # reveal_type(msg.getplayer(MyPlayer)) will now give
-            # us 'MyPlayer' and all access will be type checked
-            # by default. Hooray!
+            # So now reveal_type(msg.getplayer(MyPlayer)) gives
+            # us 'MyPlayer' and all access is properly type
+            # checked by default. Hooray!
     ```
     The moral of this story is to try and encourage strong typing in a fashion that fits the use-case. Because messages are passed as opaque objects and player types are constant across a given game, explicitly asking for the player type is a good solution here. In other cases generic classes may be more elegant, or hard-coding a concrete player type might be. Just consider the situation and try to avoid propagating that dreaded `Any`.
 
