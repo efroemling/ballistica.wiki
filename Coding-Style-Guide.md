@@ -267,9 +267,8 @@ If you plan on contributing code to the project, please familiarize yourself wit
         # Now, to access our player value, we simply
         # require the user to pass the player type they
         # are dealing with, and return our player as that
-        # type. This will be a known constant for any
-        # given game module so this isn't too ugly a thing
-        # to ask for.
+        # type. This will be a known constant for any given
+        # game module so this isn't too ugly a thing to do.
         def getplayer(self, playertype: Type[T]) -> T:
             assert isinstance(self._player, playertype)
             return self._player
