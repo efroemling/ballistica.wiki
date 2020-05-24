@@ -221,10 +221,10 @@ If you plan on contributing code to the project, please familiarize yourself wit
 
     msg = PlayerIsAwesomeMessage(myplayer)
 
-    # Now if we do reveal_type(msg) we will see it is a
-    # 'PlayerIsAwesomeMessage[MyPlayer]'
-    # and reveal_type(msg.player) now shows 'MyPlayer'.
-    # So this 'msg' object is now type-safe. That's nice.
+    # Ok, now if we do reveal_type(msg) we will see it is a
+    # 'PlayerIsAwesomeMessage[MyPlayer]' and reveal_type(msg.player)
+    # now gives us 'MyPlayer'. So this 'msg' object is now type-safe.
+    # That's good.
 
     # ...BUT...
 
