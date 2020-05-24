@@ -266,7 +266,7 @@ If you plan on contributing code to the project, please familiarize yourself wit
         # require the user to tell us what player type
         # they are dealing with, and return our player as
         # that type. This will be a known constant for any
-        # given game type so we are not compromising
+        # given game module so we are not compromising
         # type safety by doing this.
         def getplayer(self, playertype: Type[T]) -> T:
             assert isinstance(self._player, playertype)
