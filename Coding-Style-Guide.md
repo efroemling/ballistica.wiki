@@ -190,6 +190,9 @@ If you plan on contributing code to the project, please familiarize yourself wit
     class PlayerIsAwesomeMessage:
         """Inform something that this player is, in fact, awesome."""
         def __init__(self, player: ba.Player) -> None:
+
+            # We want these messages to be usable by any game type
+            # so we need to accept/store ba.Player (ie: ba.Player[Any])
             self.player = player
 
     # Code in an Activity, Actor, etc. might handle these messages in this way:
