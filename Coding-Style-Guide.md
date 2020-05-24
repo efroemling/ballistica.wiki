@@ -220,13 +220,15 @@ If you plan on contributing code to the project, please familiarize yourself wit
         def __init__(self, player: T) -> None:
             self.player = player
 
+    # Ok, we've created a generic class; its 'T' type will be dependent
+    # on the type of player we pass it. 
+
     msg = PlayerIsAwesomeMessage(myplayer)
 
-    # Ok, we've created a generic class; its 'T' type will be dependent
-    # on the type of player we pass it. So if we do reveal_type(msg)
-    # we will see it is a 'PlayerIsAwesomeMessage[MyPlayer]'
-    # and reveal_type(msg.player) will give us 'MyPlayer'.
-    # So this 'msg' object is now type-safe. That's good.
+    # So if we do a reveal_type(msg) here, we will see
+    # 'PlayerIsAwesomeMessage[MyPlayer]' and reveal_type(msg.player)
+    # will give us 'MyPlayer'. So this 'msg' object is now type-safe.
+    # That's good.
 
     # ...BUT...
 
@@ -263,11 +265,11 @@ If you plan on contributing code to the project, please familiarize yourself wit
             self._player = player
 
         # Now, to access our player value, we simply
-        # require the user to tell us what player type
-        # they are dealing with, and return our player as
-        # that type. This will be a known constant for any
-        # given game module so we are not compromising
-        # type safety by doing this.
+        # require the user to pass the player type they
+        # are dealing with, and return our player as that
+        # type. This will be a known constant for any
+        # given game module so this isn't too ugly a thing
+        # to ask for.
         def getplayer(self, playertype: Type[T]) -> T:
             assert isinstance(self._player, playertype)
             return self._player
