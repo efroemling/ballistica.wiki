@@ -12,10 +12,7 @@ Issues are slowly getting more rare though in general, so if you run into one, p
 
 # General Build Notes:
 - Please be aware that Ballistica builds are alpha quality right now. They should launch, and many things should be mostly working, but you are likely to run into bugs. The process of getting things bug-free for 1.5 is in progress... 
-- Please do not yet attempt to actually play these builds with friends. You will hit bugs. Bugs lead to anger; anger leads to hate; hate leads to... suffering. I'm hopeful I should be able to chew through most of these in a matter of days, so stay tuned. As you'll see in the [[Roadmap]], my immediate plans are to chew through bugs until this is ready to replace BombSquad 1.4. Hopefully that won't take too long.
+- Please do not yet attempt to actually play these builds with friends. You will hit bugs. Bugs lead to anger; anger leads to hate; hate leads to... suffering. As you'll see in the [[Roadmap]], my immediate plans are to chew through bugs until this is ready to replace BombSquad 1.4. Hopefully that won't take too long.
 - Builds right now only cover the gui version of the game on Mac, Windows, and Linux. I will be adding Android soon, once things are in a mostly-working state. I'll also add headless server builds at some point too.
 
 
-# Questions / Answers
-If something isn't covered in the [Project ReadMe](https://github.com/efroemling/ballistica/blob/master/README.md) or this wiki, please feel free to ask about it here. (or send questions to support@froemling.net). I will try to post answers if/when possible.
-- Why is the sky blue? This is just an example question.
