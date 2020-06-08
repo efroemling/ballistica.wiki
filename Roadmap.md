@@ -9,19 +9,19 @@ Currently in-progress. It will be released as soon as it is all working and (mos
 
 Note that if you are a mod developer, you may want to instruct your players to freeze their installations and avoid updating up 1.5 for now so that your mods continue to work. You are also more than welcome to port your mods to work with 1.5, though I expect that APIs will still be shifting around significantly until 1.7, so you need to be prepared for this if you choose to do start porting now.
 
-# Ballistica 1.5.1
+# Ballistica 1.6
 This minor update will be released as soon as possible after the 1.5 release.
 
 ### Goals:
 - Adding in a basic 'host in the cloud' feature allowing anyone to spin up a private game online which friends can join. This is intended to replace the 'Google Play' connection option which was recently [discontinued](https://support.google.com/googleplay/android-developer/answer/9469745) and should allow friends to easily play together online while 2.0 is still in development.
 - Fixes for any bugs discovered since 1.5.0.
 
-# Ballistica 1.6
+# Ballistica 1.7
 This version will center on one major feature. I was going to ship this in 1.5.0, but I need a bit more time to finish it and I don't want to keep pushing 1.5 back.
 
 - [New dependency system with asset-packages](https://github.com/efroemling/ballistica/wiki/Dependency-System), allowing modders (and myself) to distribute their work automatically.
 
-# Ballistica 1.7
+# Ballistica 1.8
 This version can complete much of the modernization work started in 1.5 in order to stabilize the APIs and prepare for the 2.0 release.
 
 ### Goals:
@@ -32,7 +32,7 @@ This version can complete much of the modernization work started in 1.5 in order
 - In general, the API should be decently stabilized for modding purposes at this point. Any modders holding off on upgrading from 1.4 might find this to be a good time to jump in whole-heartedly.
 
 # Ballistica 2.0
-Once 1.7 has stabilized, the focus will shift to 2.0, which introduces big user-facing changes built on this new foundation. Significant progress has already been made on some of these goals (cloud server code, net play code) but it has been set aside for the moment in the interest of getting 1.5 out the door. 
+Once 1.8 has stabilized, the focus will shift to 2.0, which introduces big user-facing changes built on this new foundation. Significant progress has already been made on some of these goals (cloud server code, net play code) but it has been set aside for the moment in the interest of getting 1.5 out the door. 
 
 ### Goals:
 - New online-centric play mode with secure cloud based servers, squads, matchmaking, ranked multiplayer, etc. (while still keeping classic modes intact)
