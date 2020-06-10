@@ -12,4 +12,4 @@ As mentioned in the [roadmap](https://github.com/efroemling/ballistica/wiki/Road
 Notes:
 - I have a few things left to finish on the Android build, but that will be arriving soon (in the meantime we can shake bugs out using these builds)
 - The existing store versions of the game (Google Play, Mac, Oculus Rift, etc.) will be updated once these builds have proven to be stable and mostly bug free.
-- These official BombSquad releases are basically identical to what you get if you run the current prefab Ballistica builds from here. The main difference is that things are named 'BombSquad' instead of 'BallisticaCore' and tournaments should be functional (scores will be rejected from BallisticaCore builds).
+- These official BombSquad releases are basically identical to what you get if you run the current prefab Ballistica builds from here. The main difference is that things are named 'BombSquad' instead of 'BallisticaCore' and tournaments should be functional (tournament scores submitted from BallisticaCore builds are rejected).
