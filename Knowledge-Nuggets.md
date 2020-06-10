@@ -456,7 +456,7 @@ spawn_points.append(SpawnPoint(position=(0.0, 0.0, 0.0), team_id=0)
 # Now running `make check` will catch all sorts of errors for us without
 # having to run the code:
 
-# Error: required 'team' arg not provided.
+# Error: required 'team_id' arg not provided.
 spawn_points.append(SpawnPoint(position=(0.0, 0.0, 0.0))
 
 # Error: SpawnPoint has no 'pos' attr.
