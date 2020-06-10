@@ -291,6 +291,8 @@ One common example is objects contained in a dict:
 func handle_thingies(thingies: Dict):
    # This argument declaration doesn't specify the types the 'thingies' dict
    # contains, so Mypy will consider its members to be 'Any'.
+   # If we had instead declared 'thingies: Dict[str, int]' then Mypy
+   # would expect the dict to contain string keys pointing to int values.
 
    thingie1 = thingies['first']
    reveal_type(thingie1)  # <-- Mypy will tell us thingie1 is 'Any' here.
