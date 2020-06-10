@@ -227,7 +227,7 @@ val = eval('123')
 # If we run 'make mypy' from the project root, Mypy will tell
 # us that val is 'Any' here because eval() can return anything.
 # WE know it will be an int by looking at the string value getting
-# passed, but Mypy is not quite that smart (at least yet).
+# passed, but Mypy is not quite that smart (at least not yet).
 reveal_type(val)  
 
 # We expect val to be an int; let's make sure that's the case.
