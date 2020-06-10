@@ -421,9 +421,9 @@ Here is how we might have done some things before, using simple dicts and values
 # Hmm; let's keep track of some spawn points for our mini-game or whatnot...
 spawn_points = []
 spawn_points.append({'position':(0.0, 0.0, 0.0),
-                     'team':0})
+                     'team_id':0})
 spawn_points.append({'position':(0.0, 0.0, 0.0),
-                     'team':1,
+                     'team_id':1,
                      'color':(1.0, 0.0, 0.0)})
 
 # That works, but it can be easy to introduce subtle errors that
@@ -447,11 +447,11 @@ from typing import Tuple, List
 @dataclass
 class SpawnPoint:
     position: Tuple[float, float, float]
-    team: int
+    team_id: int
     color: Tuple[float, float, float] = (1.0, 0.0, 0.0)
 
 spawn_points: List[SpawnPoint] = []
-spawn_points.append(SpawnPoint(position=(0.0, 0.0, 0.0), team=0)
+spawn_points.append(SpawnPoint(position=(0.0, 0.0, 0.0), team_id=0)
 
 # Now running `make check` will catch all sorts of errors for us without
 # having to run the code:
