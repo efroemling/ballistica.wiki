@@ -234,7 +234,8 @@ reveal_type(val)
 assert isinstance(val, int). 
 
 # Because of the above assert statement, Mypy knows val must be an int
-# at this point, so 'make mypy' will show 'builtins.int' here.
+# if we have made it to this point in the code, so 'make mypy' will
+# show 'builtins.int' here.
 reveal_type(val). 
 ```
 
