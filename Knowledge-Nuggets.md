@@ -577,6 +577,7 @@ Normally, Python covers cases such as this with its 'cyclical garbage collector'
 
 The fact that cyclical garbage collection is disabled, however, means you must be a bit extra careful with references in order to avoid reference loops and leaks:
 - Adding simple print statements to a class' `__init__()` and `__del__()` methods during testing (like we did above with the Foo class) is a good way to make sure things are getting cleaned up when you expect they should be. If you don't see your `__del__()` message printing where you expect it to, you may have a leak.
+- The [ba.verify_object_death()](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md#baverify_object_death) function can also be used for this purpose. You can call this on an object just before you expect it to be freed, and a few seconds later it will print a warning if the object still exists (along with info on what is still referencing it).
 - [Weak references](https://docs.python.org/3/library/weakref.html) can be a good way to prevent reference loops. Weak references will not keep their target objects alive but will still allow access to them if they exist. If you have two objects that need to reference each other, consider which one should be the 'owner' and give that one a strong reference to the 'owned' object. Then give the 'owned' object a weak reference back to the owner. This way, the owner object will be free to die when no longer referenced, and the owned object will be released alongside it.
 
   ```python
