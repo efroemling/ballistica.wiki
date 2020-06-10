@@ -247,7 +247,7 @@ if __debug__:
         do_some_expensive_sanity_checks(node)
 ```
 
-Note that only statements with the exact form of `if __debug__:` appear to get optimized out; more complex expressions such as `if __debug__ and SOME_OTHER_VALUE:` will remain and get evaluated at runtime (even if they logically will never evaluate to True).
+Note that only statements with the exact form of `if __debug__:` appear to get optimized out; more complex expressions such as `if __debug__ and ENABLE_MY_DEBUG_CHECKS:` will remain and get evaluated at runtime (even if they logically may never evaluate to True).
 
 Always remember: it is extremely important that no actual logic be affected as a side-effect of code such as this since it will not run at all in release builds. It should be only for testing and validation.
 
