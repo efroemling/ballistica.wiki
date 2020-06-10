@@ -438,7 +438,7 @@ flash_at_position(spawn_points[0]['position'],
                   color=spawn_points[0]['color'])
 ```
 
-Using data classes, we can now write this code in a much safer manner:
+Using data classes, we can now write this code in a much safer manner without much extra work:
 
 ```python
 from dataclasses import dataclass
