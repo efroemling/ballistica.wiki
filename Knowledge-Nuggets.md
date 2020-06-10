@@ -46,12 +46,10 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
     class MyGame(DeathMatchGame):
         """My first ballistica game!"""
 
-        @classmethod
-        def get_name(cls) -> str:
-            return 'My Game!'
+        name = 'My Game!'
 
-        def on_transition_in(self) -> None:
-            super().on_transition_in()
+        def on_begin(self) -> None:
+            super().on_begin()
             ba.screenmessage('HELLO WORLD!!!!', color=(0, 1, 0))
 
     ```
@@ -59,7 +57,7 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
    - The `__future__` and `TYPE_CHECKING` lines are some basic boilerplate to support our fancy new type-checking setup. You could leave these out if you want, but I would highly suggest giving type-checking a try. Learn more about what those lines do [here](#python-type-checking-boilerplate).
    - The `ba_meta` lines are how we inform the Ballistica engine of what our module provides for it. Learn more about the meta tag system [here](https://github.com/efroemling/ballistica/wiki/Meta-Tag-System).
 
-- The rest of the code should be pretty straightforward. We pull in the standard CaptureTheFlagGame and make our own subclass of it that prints 'HELLO WORLD!!!!' to the screen when it first appears.
+- The rest of the code should be pretty straightforward. We pull in the standard DeathMatchGame and make our own subclass of it that prints 'HELLO WORLD!!!!' to the screen when the game starts.
 
 - We now have to tell the build system to look for new files so that our script gets added to the build. To do that, we simply run `make update` in a terminal. See [this](https://github.com/efroemling/ballistica/wiki/Getting-Started#updating) for more about the update command. However, this command will result in the following error:
     ```
