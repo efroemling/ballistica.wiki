@@ -244,6 +244,7 @@ if __debug__:
         do_some_expensive_sanity_checks(node)
 ```
 
+Note that only statements with the exact form of `if __debug__:` appear to get optimized out; more complex expressions such as `if __debug__ or SOME_OTHER_VALUE:` do not have this same benefit.
 With any code such as this, it is extremely important that no actual logic be affected as a side-effect of these expressions since they will not be run at all in release builds.
 
 
