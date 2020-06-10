@@ -411,6 +411,7 @@ class Thingie:
 ```
 So now everyone is happy; we're not being wasteful at runtime by importing things we don't use, but the type checker is still able to find everything it needs. This leaves us with a few lines of boilerplate code per module, but it gives us a good type-checking foundation. With this setup we can isolate imports and other code that is only used for type-checking, keep forward-declarations clean and readable, and minimize the impact of type-checking on runtime performance.
 
+This may all sound ultra-complicated, but actually becomes pretty intuitive when using the `make check` commands. Basically, if Pylint tells you that something you imported is unused, take it out. And then if Mypy tells you that it needs the thing you just took out, put it back under the `if TYPE_CHECKING` section. Then everyone should be happy.
 
 ## Data Classes are Handy
 Python 3.7 introduced [data classes](https://docs.python.org/3/library/dataclasses.html), so we now have access to these in Ballistica. These work very well with our type-checking setup, allowing us to easily define little bits of data that get passed around. We could also write full classes for these purposes, but that is often overkill and would require extra boilerplate code.
