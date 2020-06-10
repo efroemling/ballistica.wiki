@@ -12,7 +12,7 @@ Ballistica contains a numeric api-version value which is incremented whenever ba
 
 The api-version of the running game can be found by looking at `ba.app.api_version`.
  
-Note that this version will only be incremented once per 'official' release of the game; if you are working with the latest development builds here in the Ballistica project, you should keep an eye on the [ChangeLog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md) or [[Roadmap]] to stay aware of changes as they are introduced. Adding static typing to your own code is another way to stay on top of these changes.
+Note that this version will only be incremented once per 'official' release of the game; if you are working with the latest development builds here in the Ballistica project, you should keep an eye on the [ChangeLog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md) or [[Roadmap]] to stay aware of changes as they are introduced. Adding static typing to your own code is a good way to stay on top of these changes and be informed when something changes under you.
 
 To specify which api-version your code targets, add the following line somewhere in your module (or in the top level \_\_init\_\_.py of a package):
 
