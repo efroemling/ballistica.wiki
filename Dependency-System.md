@@ -1,4 +1,4 @@
-## NOTE: This system, while largely done, is being pushed back until [1.6](https://github.com/efroemling/ballistica/wiki/Roadmap#ballistica-16) in order to get [1.5](https://github.com/efroemling/ballistica/wiki/Roadmap#ballistica-15) out the door faster. Stay tuned.
+## NOTE: This system, while largely done, is being pushed back until [1.7](https://github.com/efroemling/ballistica/wiki/Roadmap#ballistica-17) in order to get [1.5](https://github.com/efroemling/ballistica/wiki/Roadmap#ballistica-15) out the door faster. Stay tuned.
 
 One of the biggest changes in Ballistica as compared to the legacy BombSquad engine is the dependency system. In the old engine, game assets such as models and textures were bundled as simple files with the game and loaded by Python code at arbitrary times. This required every client connected to a game to have all necessary assets present or else the client would error out. This made the distribution of mods tedious and error-prone, especially considering different platforms can use different formats for textures or other assets.
 
