@@ -10,6 +10,6 @@ Grab test builds at https://files.ballistica.net/bombsquad/builds/
 As mentioned in the [roadmap](https://github.com/efroemling/ballistica/wiki/Roadmap), the goal with 1.5 is to transition the existing game to the new architecture. Most of the exciting new features will be coming in the next few versions and building on this foundation. But for now, please holler if anything seems broken or functionally different from what it was in 1.4. The sooner we can work through any bugs the sooner we can move on to the fun stuff...
 
 Notes:
-- I have a few things left to finish on the Android build, but that will be arriving soon (in the meantime we can shake bugs out using these builds)
-- The existing store versions of the game (Google Play, Mac, Oculus Rift, etc.) will be updated once these builds have proven to be stable and mostly bug free.
+- Update: Android test builds are now available also (as of 1.5.6)
+- I will begin rolling these out slowly to Google Play, the Mac App Store, etc. soon in a staggered fashion.
 - These official BombSquad releases are basically identical to what you get if you run the current prefab Ballistica builds from here. The main difference is that things are named 'BombSquad' instead of 'BallisticaCore' and tournaments should be functional (tournament scores submitted from BallisticaCore builds are rejected).
