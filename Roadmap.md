@@ -1,7 +1,7 @@
 Note: versions listed here are for the Ballistica engine, but there will be corresponding BombSquad releases for each.
 
 # Ballistica 1.5
-Currently in-progress. It will be released as soon as it is all working and (mostly) bug-free...
+Currently being slowly rolled out (and bug-fixed as needed).
 
 ### Goals:
 - Transitioning all existing BombSquad 1.4 functionality to the Ballistica codebase, and squishing the inevitable resulting bugs. (see [Ballistica vs. Original BombSquad](https://github.com/efroemling/ballistica/wiki/Python-Overview#ballistica-vs-original-bombsquad))
