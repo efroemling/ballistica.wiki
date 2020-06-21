@@ -19,7 +19,7 @@ This relatively minor update will be released as soon as possible after the 1.5 
 # Ballistica 1.7
 This version will center on one major feature. I was going to ship this in 1.5.0, but I need a bit more time to finish it and I don't want to keep pushing 1.5 back.
 
-- [New dependency system with asset-packages](https://github.com/efroemling/ballistica/wiki/Dependency-System), allowing modders (and myself) to distribute their work automatically.
+- [New dependency system with asset-packages](https://github.com/efroemling/ballistica/wiki/Dependency-System), allowing modders (and myself) to distribute their work automatically. I've been somewhat avoiding adding new maps/characters/etc. to the game for a while to keep the install size small, but this will no longer be an issue after this release as things can be downloaded dynamically.
 
 # Ballistica 1.8
 This version can complete much of the modernization work started in 1.5 in order to stabilize the APIs and prepare for the 2.0 release.
