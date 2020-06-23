@@ -13,7 +13,7 @@ Feel free to add your own here or expand on existing ones.
 - [Enums are Handy](#enums-are-handy)
 - [Avoid Reference Loops](#avoid-reference-loops)
 - [Makefile Autocompletion](#makefile-autocompletion)
-- [Python Cache Files](#python-cache-files)
+- [Python Cache Files Gotcha](#python-cache-files-gotcha)
 
 ### Wish List:
 Is there something you'd like to see here? Add it to this list or increment the 👍 count on an existing wishlist item.
@@ -618,7 +618,7 @@ prefab-mac-debug-build        prefab-windows-release-build
 The same functionality should be possible with other shells such as bash, but I will leave that as an exercise for the user (feel free to expand this tip).
 
 
-## Python Cache Files
+## Python Cache Files Gotcha
 
 **TLDR: In some specific cases you may need to blow away .pyc files if you are editing .py files.**
 
