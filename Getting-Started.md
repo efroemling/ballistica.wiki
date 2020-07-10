@@ -14,7 +14,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
   * Note that with the last 2 options you'll need to redo them if/when a new version of 3.7.x comes along from homebrew since the paths will change.
 
 ### Linux
-* Linux test binaries are built on Ubuntu 18.04 for x86-64, so you will need that or something newer. My general plan is to always build the game on the latest Ubuntu LTS release and the newest version of Python available on that release.
+* Linux test binaries are built on Ubuntu 18.04 for x86-64, so you will need that or something newer. My general plan is to always build the game on the latest Ubuntu LTS release and the newest version of Python available on that release (I will update for 20.04 once its .1 release is out).
 * To install necessary dependencies, run `sudo apt update && sudo apt dist-upgrade && sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools libopenal-dev libsdl2-dev libvorbis-dev cmake`
 * You may have to fix one bit of breakage: try launching `python3.7` and typing an invalid command such as `foo`. If you see a long traceback containing "ModuleNotFoundError: No module named 'apt_pkg'", your environment needs to be fixed. Try the following to fix it: `cd /usr/lib/python3/dist-packages && sudo ln -s apt_pkg.cpython-36m-x86_64-linux-gnu.so apt_pkg.so`. More info about this problem/workaround can be found [here](https://stackoverflow.com/questions/13708180/python-dev-installation-error-importerror-no-module-named-apt-pkg).
 
