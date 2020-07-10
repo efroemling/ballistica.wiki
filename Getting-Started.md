@@ -42,7 +42,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * Debug builds contain extra code to check for errors, so it is a good idea to use them while editing scripts. They run significantly slower than release builds, however. To run an optimized, full-speed version of the game, do: `make prefab-release`.
 
 # Formatting
-* Type `make format` to run auto-formatting on all code in the project. This can take a while the first time you run it but should be much faster on subsequent runs (only visiting files that have changed since the last run).
+* Type `make format` to run auto-formatting on all code in the project. This can take a while the first time but should be much faster on subsequent runs (it only visits files that have changed since the last run).
 
 # Checking
 * Type `make check` to run all type-checks and lint-checks on your code. This may take a while the first time you run it but should be faster on subsequent runs. You can also run checks individually via commands such as `make mypy` or `make pylint` (run `make help` and look at the "Checking" section to see what is available)
