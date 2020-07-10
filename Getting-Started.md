@@ -7,10 +7,10 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * You should be running the latest macOS, since that's what my test binaries get built on.
 * Test binaries are built against libraries from [Homebrew](https://brew.sh), so you will need that too.
 * To install necessary dependencies, run `brew install libogg libvorbis sdl2 python@3.7`
-* You will need `python3.7` available in your path. At this time, homebrew's 'python' package makes only 3.8 visible by default, so you have a few options to get 3.7 visible too:
+* You will need `python3.7` available in your PATH (try running `which python3.7`). At this time, homebrew's 'python' package makes only 3.8 visible by default, so you have a few options to get 3.7 visible too:
   * You can run `brew switch python 3.7` to make 3.7 the default for your system. (To me this seems dangerous though; I'd rather let homebrew do its default thing)
   * You can make symlinks for 3.7: `cd /usr/local/bin && ln -s /usr/local/Cellar/python@3.7/3.7.8/bin/python3.7* .`
-  * You can add `/usr/local/Cellar/python@3.7/3.7.8/bin` to your PATH which has a similar effect (though make sure to add it at the end so `python3` still gets you the latest version)
+  * You can add `/usr/local/Cellar/python@3.7/3.7.8/bin` to your PATH which has a similar effect (though make sure to add it at the end so commands like `python3` still resolve to the latest version)
   * Note that with the last 2 options you'll need to redo them if/when a new version of 3.7.x comes down the pipe from homebrew since the paths will change.
 
 ### Linux
