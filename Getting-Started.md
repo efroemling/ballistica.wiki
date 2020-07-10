@@ -56,4 +56,4 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * Type `make update` to update the project structure for any changes you have made. This includes updating asset lists, Makefiles, and other project files for the current state of the project tree. It is a good idea to do this any time you add, remove, or rename game scripts or other assets so they are properly included in subsequent builds. If you can't figure out why importing your shiny new Python module from within the game is failing, you probably forgot to do this.
 
 # Preflighting
-* Type `make preflight` to preflight the project. This essentially is the same as formatting, updating, and then running checks and tests. This is a good final step to perform before pushing commits, minimizing the likelihood that you will trip a CI check on the GitHub server.
+* Type `make preflight` to preflight the project. This essentially is the same as formatting, updating, and then running checks and tests. This is a good final step to perform before pushing commits, minimizing the likelihood that your commits will fail CI testing when they hit the GitHub server.
