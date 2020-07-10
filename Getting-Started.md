@@ -9,9 +9,8 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * To install necessary dependencies, run `brew install libogg libvorbis sdl2 python@3.7`
 * You will need `python3.7` available in your PATH (try running `which python3.7`). At this time, homebrew's 'python' package makes only 3.8 visible by default, so you have a few options to get 3.7 visible too:
   * You can run `brew switch python 3.7` to make 3.7 the default for your system. (To me this seems dangerous though; I'd rather let homebrew do its default thing)
-  * You can make symlinks for 3.7: `cd /usr/local/bin && ln -s /usr/local/Cellar/python@3.7/3.7.8/bin/python3.7* .`
-  * You can add `/usr/local/Cellar/python@3.7/3.7.8/bin` to your PATH which has a similar effect (though make sure to add it at the end so commands like `python3` still resolve to the latest version)
-  * Note that with the last 2 options you'll need to redo them if/when a new version of 3.7.x comes down the pipe from homebrew since the paths will change.
+  * You can make symlinks for 3.7: `cd /usr/local/bin && ln -s /usr/local/opt/python@3.7/bin/python3.7* .`
+  * You can add `/usr/local/opt/python@3.7/bin` to your PATH which has a similar effect (though make sure to add it at the end so commands like `python3` still resolve to the newer version)
 
 ### Linux
 * Linux test binaries are built on Ubuntu 18.04 for x86-64, so you will need that or something newer. My general plan is to always build the game on the latest Ubuntu LTS release and the newest version of Python available on that release (I will update for 20.04 once its .1 release is out).
