@@ -5,12 +5,16 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 
 ### Mac
 * You should be running the latest macOS, since that's what my test binaries get built on.
-* Test binaries are built against libraries from [Homebrew](https://brew.sh), so you will probably need that too.
-* To install necessary dependencies, run `brew install libogg libvorbis sdl2`
-* You will also need to have Python 3.7 available. Run `which python3.7` to see if you have it. It's possible that Homebrew's 'python' formula will give you a newer version, so you may need to explicitly download an older installer from [python.org](https://www.python.org) or use something like [pyenv](https://github.com/pyenv/pyenv).
+* Test binaries are built against libraries from [Homebrew](https://brew.sh), so you will need that too.
+* To install necessary dependencies, run `brew install libogg libvorbis sdl2 python@3.7`
+* You will need `python3.7` available in your path. At this time, homebrew's 'python' package makes only 3.8 visible by default, so you have a few options to get 3.7 visible too:
+  * You can run `brew switch python 3.7` to make 3.7 the default for your system. (To me this seems like overkill though)
+  * You can simply make symlinks for 3.7: `cd /usr/local/bin && ln -s /usr/local/Cellar/python@3.7/3.7.8/bin/python3.7* .`
+  * You can add `/usr/local/Cellar/python@3.7/3.7.8/bin` to your PATH which has a similar effect (though make sure to add it at the end so `python3` still gets you the latest version)
+  * Note that with the last 2 options you'll need to redo them if/when a new version of 3.7.x comes along from homebrew since the paths will change.
 
 ### Linux
-* Linux test binaries are built on Ubuntu 18.04 for x86-64, so you will need that or something newer. My plan is to always build the game on the latest Ubuntu LTS release and the newest version of Python available on that release.
+* Linux test binaries are built on Ubuntu 18.04 for x86-64, so you will need that or something newer. My general plan is to always build the game on the latest Ubuntu LTS release and the newest version of Python available on that release.
 * To install necessary dependencies, run `sudo apt update && sudo apt dist-upgrade && sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools libopenal-dev libsdl2-dev libvorbis-dev cmake`
 * You may have to fix one bit of breakage: try launching `python3.7` and typing an invalid command such as `foo`. If you see a long traceback containing "ModuleNotFoundError: No module named 'apt_pkg'", your environment needs to be fixed. Try the following to fix it: `cd /usr/lib/python3/dist-packages && sudo ln -s apt_pkg.cpython-36m-x86_64-linux-gnu.so apt_pkg.so`. More info about this problem/workaround can be found [here](https://stackoverflow.com/questions/13708180/python-dev-installation-error-importerror-no-module-named-apt-pkg).
 
