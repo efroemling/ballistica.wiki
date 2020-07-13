@@ -34,7 +34,7 @@ class SoundActor(ba.Actor):
     ba.playsound(self.factory.birthsound)
 
   def handlemessage(self, msg: Any) -> Any:
-    if is instance(msg, ba.DieMessage):
+    if instance(msg, ba.DieMessage):
       ba.playsound(self.factory.deathsound)
 
 
