@@ -64,7 +64,7 @@ It will only show Syntax errors. User Error and Runtime Error has to be handled 
 
 # Formatting code
 
-Follow the Coding Style Guide.
+Follow the [Coding Style Guide](https://github.com/efroemling/ballistica/wiki/Coding-Style-Guide).
 
 To automatically format your code to PEP8, open Terminal in Pydroid 3. Use cd to go to the folder where script is there(Downloads/Froemling/python).
 
