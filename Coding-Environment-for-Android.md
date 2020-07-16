@@ -1,12 +1,12 @@
 # Overview
-This page will help you to set up Coding Environment on Android. You can create, compile, debug, and format your mods in this environment. 
+This page will help you to _**Set up Coding Environment on Android**_. You can **create, compile, debug, and format your mods** in this environment. _You can also create computer-like IDE on your Device_. 
 
-Note: This isn't the info of how to 'make prefab' for Android. 
+Note: **This isn't the info of how to '_make prefab_' for Android.**
 
 # Requirements
 
 * You need to have little knowledge of how to **change directory** using _cd_.
-* Your Device must have **_400+ mb of space._**
+* Your Device must have **_500+ mb of space._**
 * Have BombSquad installed on your Device.
 * You have to install:
   1. My App Sharer (By Jones Chi), 
@@ -28,8 +28,8 @@ After installing ES File Explorer, **Restrict the app's Data and Wifi Usage** an
 Here we **saved the BombSquad apk**. 
 
 ### Step 2
-* Open Es File Explorer.
-* Go to Downloads, Long Click on BombSquad apk, A list of options will appear on bottom screen, Click on More, Open as, Other, Es Zip Viewer,  This time only.
+* Open ES File Explorer.
+* Go to Downloads, Long Click on BombSquad apk, A list of options will appear on bottom screen, Click on More, Open as, Other, ES Zip Viewer,  This time only.
 * Now Click on assets, ballistica_files, ba_data, Long click on python and with it select python-site-packages and data. 
 * Tap on Extract and then on Ok. 
 
@@ -55,23 +55,57 @@ Here we have downloaded _ba.py, which is a dummy module. **The actual real _ba.p
 
 ### Step 5
 * Open Pydroid 3, Click on 3 horizontal dots in the top left corner, Click on Terminal.A screen will appear.
-* Type ```pip install pylib``` and press done. Now wait till pylib is installed. After that type ```pip install autopep8```.
+* Type ```pip install pylib``` and press enter. Now wait till pylib is installed. After that type ```pip install autopep8```.
 * After both are installed you can exit Pydroid 3.
 
 Here we have **downloaded all the necessary packages** to work with compiling of scripts. 
 
+
+If you have **experience with Pycharm or any other IDE**, and _want to use computer-like IDEs_ on your Device, continue to follow the following steps. 
+
+### Step 6
+* Open Pydroid Terminal and type ```pip install nodejs```. After this is installed type ```pip install ipynb-py-convert```. 
+
+Here we have **downloaded necessary packages** to work with IDE called JupyterLab. 
+
+### Step 7
+* Type ```pip install jupyterlab```. 
+
+Here we have **installed our IDE**.
+
 Now your Setup is Ready for Coding.
 
-# Coding IDE
-You can open and edit .py files on both Es File Explorer(Editor) and Pydroid 3(IDE)
+# Coding in IDE
+### ES File Explorer
+It is a Editor not IDE. You can use it to edit .py files but to run file, you will need Pydroid 3 or JupyterLab. 
 
-I(Benefit-Zebra) usually prefers to use Es File Explorer. But then, its your choice.
+### Pydroid 3
+You can code and run the script in this IDE itself. It also has dark mode. 
+
+### JupyterLab
+To use Jupyter Lab you will need to do the following steps. 
+
+* Open Pydroid 3 Terminal and type ```jupyter lab```. A Chrome page will open. Chooose desktop site on Chrome. This page will be your IDE. 
+* Now navigate to your workspace. 
+
+If you are going to use existing file, go to your Workspace where file is present using cd in terminal and type ```ipynb-py-convert <filename>.py <filename>.ipynb``` (This is to be done because this IDE can only open .ipynb files. No code data will be lost) 
+Else you can create a new file in JupyterLab. 
+
+* After editing code, you can [compile and run](#jupyterlab-1) the code. 
+* After Saving the file, you will need to convert the file back to .py.To do that, go to your workspace where file is present using cd in Pydroid Terminal. Type ```ipynb-py-convert <filename>.ipynb <filename>.py```
+
+JupyterLab also has dark theme. 
+
+Now it depends on you which IDE to use. If you are familoar with computer IDEs, go with JupyterLab which will give you a good experience. Else you can use Pydroid 3.And to edit code, you can use any of the three. I(Benefit-Zebra) usually uses ES File Explorer to edit my code. 
 
 # Compilation and Debugging
-
+### Pydroid 3
 Once you have written your code, move your file to Downloads/Froemling/python. Open your file in Pydroid 3 and click on Run/Play Button.
 
 If there are no errors, it will show [program finished].
+
+### JupyterLab
+On JupyterLab, you can tap on the Run button in the Top Bar.
 
 It will only show Syntax errors. User Error and Runtime Error has to be handled by you as usual.
 
