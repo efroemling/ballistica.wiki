@@ -96,7 +96,7 @@ Else you can create a new file in JupyterLab.
 
 JupyterLab also has dark theme. 
 
-Now it depends on you which IDE to use. If you are familoar with computer IDEs, go with JupyterLab which will give you a good experience. Else you can use Pydroid 3. And to edit code, you can use any of the three. I(Benefit-Zebra) prefers to use ES File Explorer to edit your code over Pydroid 3.
+Now it depends on you which IDE to use. If you are familiar with computer IDEs, go with JupyterLab which will give you a good experience. Else you can use Pydroid 3. And to edit code, you can use any of the three. I(Benefit-Zebra) prefers to use ES File Explorer to edit your code over Pydroid 3.
 
 # Compilation and Debugging
 ### Pydroid 3
