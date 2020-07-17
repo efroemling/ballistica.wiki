@@ -59,5 +59,5 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * Type `make preflight` to preflight the project. This essentially is the same as formatting, updating, and then running checks and tests. This is a good final step to perform before pushing commits, minimizing the likelihood that your commits will fail CI testing when they hit the GitHub server.
 
 # Other Environments
-While the 'full' ballistica development environment is only officially supported on the above platforms, some types of development are still possible on other platforms. The following are examples (feel free to add to this is you have a workflow that works for you)
+Aside from the 'full' ballistica development environment described above, other limited development environments may be available depending on your platform. The following are examples (feel free to add to this is you have a workflow that works for you)
 - [[Coding Environment for Android]]
