@@ -1,7 +1,7 @@
 This repository contains not only sources for the game, but also an environment for automatically downloading and running game binaries, type-checking and formatting code, and other handy functionality.
 
 # Preparing Your Environment
-You will need an up-to-date Mac, Windows, or Linux machine to work with Ballistica. You will also need a basic understanding of a Unix command line. Per-platform details as follows:
+You will need an up-to-date Mac, Windows, or Linux machine to work with Ballistica. (though limited development may be possible in [other environments](#other-environments)). You will also need a basic understanding of a Unix command line. Per-platform details as follows:
 
 ### Mac
 * You should be running the latest macOS, since that's what my test binaries get built on.
@@ -57,3 +57,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 
 # Preflighting
 * Type `make preflight` to preflight the project. This essentially is the same as formatting, updating, and then running checks and tests. This is a good final step to perform before pushing commits, minimizing the likelihood that your commits will fail CI testing when they hit the GitHub server.
+
+# Other Environments
+While the 'full' ballistica development environment is only officially supported on the above platforms, some types of development are still possible on other platforms. The following are examples (feel free to add to this is you have a workflow that works for you)
+- [[Coding Environment for Android]]
