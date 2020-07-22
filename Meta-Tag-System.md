@@ -32,6 +32,7 @@ To inform ballistica that your module/package defines a game type, insert this l
 class MyGame(ba.GameActivity):
   """My super awesome game type."""
 ```
+Exported game types will be made available to the user when creating custom game playlists/etc.
 
 ### Plugin Exports
 
@@ -41,6 +42,7 @@ To inform ballistica that your module/package defines a plugin, insert this line
 class MyPlugin(ba.Plugin):
   """My super awesome plugin."""
 ```
+Exported plugin types will show up in the plugins UI at Settings->Advanced->Plugins where they can be enabled/disabled by the user. Note that plugins are not enabled by default (but the user will see a notification that new plugin has been discovered).
 
 ### Debugging
 
