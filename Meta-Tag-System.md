@@ -26,11 +26,20 @@ To determine what changed between api-versions, look up version/build numbers li
 
 ### Game Exports
 
-To inform ballistica that your module/package contains a game type, insert this line above where you declare a GameActivity subclass:
+To inform ballistica that your module/package defines a game type, insert this line above where you declare a [ba.GameActivity](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md#class_ba_GameActivity) subclass:
 ```python
 # ba_meta export game
 class MyGame(ba.GameActivity):
   """My super awesome game type."""
+```
+
+### Plugin Exports
+
+To inform ballistica that your module/package defines a plugin, insert this line above where you declare a [ba.Plugin](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md#class_ba_Plugin) subclass:
+```python
+# ba_meta export plugin
+class MyPlugin(ba.Plugin):
+  """My super awesome plugin."""
 ```
 
 ### Debugging
