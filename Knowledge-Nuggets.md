@@ -128,7 +128,7 @@ In BombSquad 1.4.x, all scripts in the mods directory were executed at launch, w
 - Make sure the file is saved, run `make update` to add this new file to the build, run `make check` if you want to make sure your code is ok, and then run `make prefab-debug` to build and run the game.
 - If everything worked, you should hear a ding and see a screen-message saying 'New plugin(s) detected...' at launch.
 - Now go into Settings->Advanced->Plugins and you should see 'myplugin.MyPlugin' which is disabled by default. Enable it and quit/restart the app.
-- On the next launch, you should see 'HELLO WORLD FROM MYPLUGIN!!!!' printed on the screen as the game launches. Hooray!
+- On the next launch, you should see 'HELLO WORLD FROM MYPLUGIN!!!!' printed on the screen as the game launches. 🥳
 
 
 
