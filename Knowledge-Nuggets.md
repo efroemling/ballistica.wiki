@@ -3,6 +3,7 @@ Feel free to add your own here or expand on existing ones.
 
 ### Nugget List:
 - [Hello World: Creating a New Game Type](#hello-world-creating-a-new-game-type)
+- [Hello World 2: Creating a New Plugin](#hello-world-2-creating-a-new-plugin)
 - [Hooray For Auto-Formatting!](#hooray-for-auto-formatting)
 - [Mypy: Getting a Variable's Type](#mypy-getting-a-variables-type)
 - [Debug-Only Python Code](#debug-only-python-code)
@@ -27,7 +28,7 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
 - First, make sure you've got Ballistica working by following the steps in [[Getting Started]]. You should be able to run `make prefab-debug` or `make prefab-release` and get a running game.
 - Now create a file at `assets/src/ba_data/python/mygame.py` (or whatever name you want to use). Paste the following code into it:
     ```python
-    """Hello world example module."""
+    """Define a simple example game."""
 
     # ba_meta require api 6
 
@@ -86,6 +87,50 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
     - These sort of checks can help you write code much more efficiently since you don't need to launch the game to catch many errors. Learn more about checks [here](https://github.com/efroemling/ballistica/wiki/Getting-Started#checking) or in other tips on this page.
 
 - Enjoy!! You may now want to read through some of the remaining tips on this page to learn more about the typing system and other changes in Ballistica compared to old BombSquad.
+
+
+## Hello World 2: Creating a New Plugin
+To follow that up, let's now create a new 'Plugin'.
+A plugin is a special type of mod that modifies the app in some arbitrary way. They are imported and run at specific times throughout the app lifecycle, allowing them to augment or override default behavior, and they can be explicitly enabled or disabled by the user.
+
+Note that plugins were added in version 1.5.23, so make sure you are up to date.
+
+For this example, we'll create a plugin that simply prints a 'Hello World' message when the app launches.
+
+First, a bit of history:
+In BombSquad 1.4.x, all scripts in the mods directory were executed at launch, which made doing things such as this rather trivial, but which also led to inefficiencies and hard-to-debug errors. Now, in 1.5, all modules are only imported when they are actually needed, so we have to explicitly tell the game that we have code that it should import and run at launch. We can do this by defining a [ba.Plugin](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md#baplugin) type.
+
+- Make sure you've run the [previous tutorial](#hello-world-creating-a-new-game-type) and are familiar with the concepts there.
+- Now create a file at `assets/src/ba_data/python/myplugin.py` (or whatever name you want to use), and paste the following code into it:
+    ```python
+    """Define a simple example plugin"""
+
+    # ba_meta require api 6
+
+    from __future__ import annotations
+
+    from typing import TYPE_CHECKING
+
+    import ba
+
+    if TYPE_CHECKING:
+        pass
+
+
+    # ba_meta export plugin
+    class MyPlugin(ba.Plugin):
+        """My first ballistica plugin!"""
+
+        def on_app_launch(self) -> None:
+            ba.screenmessage('HELLO WORLD FROM MYPLUGIN!!!!', color=(0, 1, 0))
+
+    ```
+- Make sure the file is saved, `make update` to add the file to the build, and then run `make prefab-debug` to build and run the game.
+- If everything worked, you should see a screen-message saying 'New plugin(s) detected...' at launch.
+- Now go into Settings->Advanced->Plugins and you should see 'myplugin.MyPlugin' which is disabled by default. Enable it and quit/restart the app.
+- On the next launch, you should see 'HELLO WORLD FROM MYPLUGIN!!!!' printed on the screen as the game launches. Hooray!
+
+
 
 
 ## Hooray For Auto Formatting!
