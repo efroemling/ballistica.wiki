@@ -582,7 +582,7 @@ See the [enumerations docs](https://docs.python.org/3/library/enum.html) for mor
 
 
 ## Avoid Reference Loops
-Python has two ways of cleaning up objects; simple reference counting and a cyclical garbage collector. 
+Python has two ways of cleaning up objects: simple reference counting and a cyclical garbage collector. 
 It is useful to know some details about how these work, since some behavior in Ballistica can depend on it. [Activities](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md#class_ba_Activity), for example, will not cleanly exit while any objects hold references to them, and [Actors](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md#class_ba_Actor) will automatically 'die' when no longer referenced.
 
 The following code demonstrates simple reference counting:
