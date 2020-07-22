@@ -340,7 +340,7 @@ func handle_thingies(thingies: Dict):
    # This argument declaration doesn't specify the types the 'thingies' dict
    # contains, so Mypy will consider its members to be 'Any'.
    # If we had instead declared 'thingies: Dict[str, int]' then Mypy
-   # would expect the dict to contain string keys pointing to int values.
+   # would assume the dict contains string keys pointing to int values.
 
    thingie1 = thingies['first']
    reveal_type(thingie1)  # <-- Mypy will tell us thingie1 is 'Any' here.
@@ -349,13 +349,13 @@ func handle_thingies(thingies: Dict):
    # it doesn't know what type thingie1 is, so it has no idea what is ok to do.
    # We won't know about this problem until we hit it at runtime, which is what
    # type-checking is supposed to save us from.
-   thingie1.method_that_doesnt_exist()  # <-- 'this is fine!' says Mypy.
+   thingie1.method_that_doesnt_exist()  # <-- 'this is fine!' says Mypy. :(
 
    # We can improve the situation by telling Mypy what type thingie1 is. One
    # way to do this is with the 'assert' statement, (as discussed in a previous
    # example). This has the added benefit of double-checking at runtime that
    # the object is actually the type we think it is. (but only in debug builds,
-   # so don't worry about adding overhead with these statements; they're 'free')
+   # so we can consider such statements to be 'free')
    assert isinstance(thingie1, Thingie)
    reveal_type(thingie1)  # <-- Now Mypy knows thingie1 is a Thingie; hooray!
    thingie1.method_that_doesnt_exist()  # <-- Now Mypy will correctly error here.
@@ -378,9 +378,9 @@ func handle_thingies(thingies: Dict):
    # At runtime this simply returns the object passed to it, but in type checking
    # it changes the type an object is considered to be.
    from typing import cast, List
-   extra_thingies = thingies['extras']
-   reveal_type(extra_thingies)  # <-- Once again Mypy thinks this is 'Any'.
-   casted = cast(List[Thingie], extra_thingies)
+   child_thingies = thingies['children']
+   reveal_type(child_thingies)  # <-- Once again Mypy thinks this is 'Any'.
+   casted = cast(List[Thingie], child_thingies)
    reveal_type(casted)  # <-- Mypy says this is a List[Thingie].
 ```
 So the basic moral of the story is: hunt down and destroy all occurrences of 'Any' in your code and you will get the maximum benefit from type checking.
@@ -428,7 +428,7 @@ my_thingie: "Optional[Thingie]" = None
 class Thingie:
     pass
 ```
-Now the annotation is just a string so nothing is undefined, but the type-checker is still able to understand it. This code will work, but it makes the annotation look ugly. Luckily, because Ballistica uses Python 3.7+, we can make this cleaner by using [Postponed Evaluation of Annotations](https://www.python.org/dev/peps/pep-0563/). This essentially turns **all** annotations into strings under-the-hood, so we can write more natural looking code but still forward-declare things. This also makes things more efficient since Python doesn't have to evaluate complex annotation code such as `List[Dict[str, Optional[Thingie]]` at runtime; it simply sees that whole thing as a string. This behavior will be default in a future version of Python, but for now we have to use a [\_\_future\_\_ import](https://docs.python.org/3/library/__future__.html) to get it.
+Now the annotation is just a string so nothing is undefined, but the type-checker is still able to understand it. This code will work, but it makes the annotation look ugly. Luckily, because Ballistica uses Python 3.7+, we can make this cleaner by using [Postponed Evaluation of Annotations](https://www.python.org/dev/peps/pep-0563/). This essentially turns **all** annotations into strings under-the-hood, so we can write more natural looking code but still forward-declare things. This also makes things more efficient since Python doesn't have to evaluate complex annotation code such as `List[Dict[str, Optional[Thingie]]` at runtime; it simply sees that whole thing as a string. This behavior will be default in a future version of Python (3.10), but for now we have to use a [\_\_future\_\_ import](https://docs.python.org/3/library/__future__.html) to get it.
 
 So now our code looks like:
 ```python
@@ -441,7 +441,7 @@ my_thingie: Optional[Thingie] = None
 class Thingie:
     pass
 ```
-This code runs and isn't too ugly (aside from the \_\_future\_\_ bit which we will eventually be able to get rid of). But there is one final issue. Running `make check` on this code will give us an error, with [Pylint](https://www.pylint.org) telling us that the imported 'Optional' is unused here. This is technically true because my_thingie's annotation is really just a string now; no actual runtime code is using Optional. However it **is** needed by the type-checker; if we remove that line and run `make check` again, then Mypy type checking will fail saying Optional is not defined. So how do we make everyone happy here?
+This code runs and isn't too ugly (aside from the \_\_future\_\_ bit which we will eventually be able to get rid of). But there is one final issue. Running `make check` on this code will give us an error, with [Pylint](https://www.pylint.org) telling us that the imported 'Optional' is unused here. This is technically true because my_thingie's `Optional[Thingie]` annotation is really just a string now; no actual runtime code is using Optional. However it **is** needed by the type-checker; if we remove that line and run `make check` again, then Mypy type checking will fail saying Optional is not defined. So how do we make everyone happy here?
 
 The answer is to define such things **only** for the type checker. We can do that using a special TYPE_CHECKING constant provided by the typing module. So the final form of our code is this:
 ```python
