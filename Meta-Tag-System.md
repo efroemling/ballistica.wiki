@@ -42,7 +42,7 @@ To inform ballistica that your module/package defines a plugin, insert this line
 class MyPlugin(ba.Plugin):
   """My super awesome plugin."""
 ```
-Exported plugin types will show up in the plugins UI at Settings->Advanced->Plugins where they can be enabled/disabled by the user. Note that plugins are not enabled by default (but the user will see a notification that new plugin has been discovered).
+Exported plugin types will show up in the plugins UI at Settings->Advanced->Plugins where they can be enabled/disabled by the user. Note that newly-discovered plugins are not enabled by default, but the user is informed that they were found so they can be enabled if desired.
 
 ### Debugging
 
