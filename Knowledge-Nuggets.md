@@ -578,7 +578,7 @@ enumval = SpawnPos.TOP_LEFT  # This is an enum object.
 rawval = spawnpos.value  # This gives us the string value 'tl'.
 enumval2 = SpawnPos(rawval)  # Recreate SpawnPos.TOP_LEFT from 'tl'.
 ```
-See the [enumerations docs](https://docs.python.org/3/library/enum.html) for more tricks.
+See the [enumerations docs](https://docs.python.org/3/library/enum.html) for more information.
 
 
 ## Avoid Reference Loops
