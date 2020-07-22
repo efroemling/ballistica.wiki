@@ -103,7 +103,7 @@ In BombSquad 1.4.x, all scripts in the mods directory were executed at launch, w
 - Make sure you've run the [previous tutorial](#hello-world-creating-a-new-game-type) and are familiar with the concepts there.
 - Now create a file at `assets/src/ba_data/python/myplugin.py` (or whatever name you want to use), and paste the following code into it:
     ```python
-    """Define a simple example plugin"""
+    """Define a simple example plugin."""
 
     # ba_meta require api 6
 
