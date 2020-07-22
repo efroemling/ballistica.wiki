@@ -297,7 +297,7 @@ if __debug__:
 
 Note that only statements with the exact form of `if __debug__:` appear to get optimized out; more complex expressions such as `if __debug__ and ENABLE_MY_DEBUG_CHECKS:` will remain and get evaluated at runtime (even if they logically can never evaluate to True).
 
-Always remember: it is extremely important that no actual logic be affected as a side-effect of code such as this since it will not run at all in release builds. It should be only for testing and validation.
+Always remember: it is extremely important that no actual logic be affected as a side-effect of code such as this since it will never run in release builds. The code should only perform testing and validation.
 
 
 ## Explicitly Disable Code
