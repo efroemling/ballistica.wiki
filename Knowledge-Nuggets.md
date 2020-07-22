@@ -86,6 +86,8 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
     - Now let's add an error. Rename the ba.screenmessage() call to something incorrect like ba.zcreenmessage() and run `make check` again. You should see that both [Mypy](https://mypy-lang.org) and [Pylint](https://www.pylint.org) inform you that module 'ba' has no 'zcreenmessage' member.
     - These sort of checks can help you write code much more efficiently since you don't need to launch the game to catch many errors. Learn more about checks [here](https://github.com/efroemling/ballistica/wiki/Getting-Started#checking) or in other tips on this page.
 
+- Note: in this example we added our module under ba_data/python and used `make update` to incorporate it into the Ballistica build, but this is not strictly necessary. If we were to take our `mygame.py` file and simply drop it into the mods folder on, say, an Android device, it would still work. But adding it to the build like this lets us use all the nice features such as `make check` and `make format` while working on it.
+
 - Enjoy!! You may now want to read through some of the remaining tips on this page to learn more about the typing system and other changes in Ballistica compared to old BombSquad.
 
 
@@ -129,6 +131,7 @@ In BombSquad 1.4.x, all scripts in the mods directory were executed at launch, w
 - If everything worked, you should hear a ding and see a screen-message saying 'New plugin(s) detected...' at launch.
 - Now go into Settings->Advanced->Plugins and you should see 'myplugin.MyPlugin' which is disabled by default. Enable it and quit/restart the app.
 - On the next launch, you should see 'HELLO WORLD FROM MYPLUGIN!!!!' printed on the screen as the game launches. 🥳
+- Note: in this example we added our module under ba_data/python and used `make update` to incorporate it into the Ballistica build, but this is not strictly necessary. If we were to take our `myplugin.py` file and simply drop it into the mods folder on, say, an Android device, it would still work. But adding it to the build like this lets us use all the nice features such as `make check` and `make format` while working on it.
 
 
 
@@ -292,7 +295,7 @@ if __debug__:
         do_some_expensive_sanity_checks(node)
 ```
 
-Note that only statements with the exact form of `if __debug__:` appear to get optimized out; more complex expressions such as `if __debug__ and ENABLE_MY_DEBUG_CHECKS:` will remain and get evaluated at runtime (even if they logically may never evaluate to True).
+Note that only statements with the exact form of `if __debug__:` appear to get optimized out; more complex expressions such as `if __debug__ and ENABLE_MY_DEBUG_CHECKS:` will remain and get evaluated at runtime (even if they logically can never evaluate to True).
 
 Always remember: it is extremely important that no actual logic be affected as a side-effect of code such as this since it will not run at all in release builds. It should be only for testing and validation.
 
