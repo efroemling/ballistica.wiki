@@ -572,7 +572,7 @@ spawn_bomb(SpawnPos.CENTER_LEFT)  # OOPS; not a valid value (says Mypy).
 ```
 Now `make check` should ensure that all calls to spawn_bomb() are getting passed valid SpawnPos values, so if we add or remove values from SpawnPos we can instantly see which code needs to be updated.
 
-The values associated with enums can have basic types such as int, str, etc. and can be useful when storing the enum as JSON, passing it over the network, etc.
+The values associated with enums can have basic types such as int, str, etc. and can be useful when storing enums as JSON, passing them over the network, etc.
 ```python
 enumval = SpawnPos.TOP_LEFT  # This is an enum object.
 rawval = spawnpos.value  # This gives us the string value 'tl'.
