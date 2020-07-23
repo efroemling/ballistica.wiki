@@ -5,7 +5,7 @@ I'm going to attempt to keep this pretty freeform and open to the public, so ple
 If you're brand new to Ballistica, head over to the [README](https://github.com/efroemling/ballistica/blob/master/README.md) for an introduction. Otherwise you're in the right place.
 # News:
 
-## New Plugins System in 1.5.23
+## New Plugin System in 1.5.23
 A common request since 1.5 has been the ability for mods to automatically execute at launch (1.4 would run everything in the mods folder at launch but 1.5 doesn't). So I'm happy to announce that as of 1.5.23 it is once again possible to run code at launch via the new 'plugins' system. [Learn more](https://github.com/efroemling/ballistica/wiki/Knowledge-Nuggets#hello-world-2-creating-a-new-plugin).
 
 ## BombSquad 1.5 Full Rollout
