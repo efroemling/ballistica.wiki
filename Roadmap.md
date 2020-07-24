@@ -1,6 +1,6 @@
 Note: versions listed here are for the Ballistica engine, but there will be corresponding BombSquad releases for each.
 
-# Ballistica 1.5
+# Ballistica 1.5 (done!)
 Currently being slowly rolled out (and bug-fixed as needed).
 
 ### Goals:
@@ -9,7 +9,7 @@ Currently being slowly rolled out (and bug-fixed as needed).
 
 Note that if you are a mod developer, you may want to instruct your players to freeze their installations and avoid updating to 1.5 for now so that your mods continue to work. You are also more than welcome to port your mods to work with 1.5, though I expect that APIs will still be shifting around significantly until 1.8, so you need to be prepared for this if you choose to do start porting now.
 
-# Ballistica 1.6
+# Ballistica 1.6 (in progress)
 This relatively minor update will be released as soon as possible after the 1.5 release.
 
 ### Goals:
