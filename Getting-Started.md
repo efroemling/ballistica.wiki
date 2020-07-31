@@ -6,26 +6,21 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 ### Mac
 * You should be running the latest macOS, since that's what my test binaries get built on.
 * Test binaries are built against libraries from [Homebrew](https://brew.sh), so you will need that too.
-* To install necessary dependencies, run `brew install libogg libvorbis sdl2 python@3.7`
-* You will need `python3.7` available in your PATH (try running `which python3.7`). At this time, homebrew's 'python' package makes only 3.8 visible by default, so you have a few options to make 3.7 available too:
-  * You can run `brew switch python 3.7` to make 3.7 the default for your system. (To me this seems dangerous though; I'd rather let homebrew do its default thing)
-  * You can make symlinks for 3.7: `cd /usr/local/bin && ln -s /usr/local/opt/python@3.7/bin/python3.7* .`
-  * You can add `/usr/local/opt/python@3.7/bin` to your PATH which has a similar effect (though make sure to add it at the end so commands like `python3` still resolve to the newer version)
+* To install necessary dependencies, run `brew install libogg libvorbis sdl2 python`
+* You will need `python3.8` available in your PATH (try running `which python3.8`). The `brew install python` from the line above should give you this, but once a newer default Python is available through homebrew then you may need to do something like `brew install python@3.8`.
 
 ### Linux
-* Linux test binaries are built on Ubuntu 18.04 for x86-64, so you will need that or something newer. My general plan is to always build the game on the latest Ubuntu LTS release and the newest version of Python available on that release (I will update for 20.04 once its .1 release is out).
-* To install necessary dependencies, run `sudo apt update && sudo apt dist-upgrade && sudo apt install python3.7 python3.7-dev python3-pip python3-setuptools libopenal-dev libsdl2-dev libvorbis-dev cmake`
-* You may have to fix one bit of breakage: try launching `python3.7` and typing an invalid command such as `foo`. If you see a long traceback containing "ModuleNotFoundError: No module named 'apt_pkg'", your environment needs to be fixed. Try the following to fix it: `cd /usr/lib/python3/dist-packages && sudo ln -s apt_pkg.cpython-36m-x86_64-linux-gnu.so apt_pkg.so`. More info about this problem/workaround can be found [here](https://stackoverflow.com/questions/13708180/python-dev-installation-error-importerror-no-module-named-apt-pkg).
+* Linux test binaries are built on Ubuntu 20.04 for x86-64, so you will need that or something newer. My current plan is to always build the game on the latest Ubuntu LTS release and the newest version of Python available on that release.
+* To install necessary dependencies, run `sudo apt update && sudo apt dist-upgrade && sudo apt install libopenal-dev libsdl2-dev libvorbis-dev cmake`
 
 ### Windows
-* The workflow in Windows involves the same Unix tools as on Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) which is available in Windows 10. Follow the instructions to install WSL, and then install the Ubuntu 18.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
+* The workflow in Windows involves the same Unix tools as on Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) which is available in Windows 10. Follow the instructions to install WSL, and then install the Ubuntu 20.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
 * Note that as of Windows 10 build 2004 (released spring 2020) WSL version 2 is available which runs MUCH faster for our purposes. Follow your instructions [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10) to upgrade your setup if you'd like (though everything should still work under WSL 1).
-* To install necessary dependencies, run `sudo apt update && sudo apt dist-upgrade && sudo apt install python3.7 python3-pip python3-setuptools make`
-* Check step 3 in the Linux list above (look for missing 'apt_pkg'). The same problem/solution may apply here.
+* To install necessary dependencies, run `sudo apt update && sudo apt dist-upgrade && sudo apt install make`
 
 
 ### Wrapping Up
-* At this point, no matter the platform, you should have a working Unix terminal, and typing `which python3.7` should show you the path to a working Python binary.
+* At this point, no matter the platform, you should have a working Unix terminal, and typing `which python3.8` should show you the path to a working Python binary.
 * Clone the Ballistica repo: `git clone https://github.com/efroemling/ballistica.git` (or with ssh: `git clone git@github.com:efroemling/ballistica.git`)
 * Now `cd ballistica` to jump into the project root. Tools and commands should always be run from the project root unless they state otherwise.
 * Lastly, you'll need to install a few Python modules used by the game and tools. To list them, run `tools/pcommand list_pip_reqs`. To install them, run `tools/pcommand install_pip_reqs`
