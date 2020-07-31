@@ -11,12 +11,12 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 
 ### Linux
 * Linux test binaries are built on Ubuntu 20.04 for x86-64, so you will need that or something newer. My current plan is to always build the game on the latest Ubuntu LTS release and the newest version of Python available on that release.
-* To install necessary dependencies, run `sudo apt update && sudo apt dist-upgrade && sudo apt install libopenal-dev libsdl2-dev libvorbis-dev cmake`
+* To install necessary dependencies, run `sudo apt update && sudo apt dist-upgrade && sudo apt install python3-pip libopenal-dev libsdl2-dev libvorbis-dev cmake`
 
 ### Windows
 * The workflow in Windows involves the same Unix tools as on Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) which is available in Windows 10. Follow the instructions to install WSL, and then install the Ubuntu 20.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
 * Note that as of Windows 10 build 2004 (released spring 2020) WSL version 2 is available which runs MUCH faster for our purposes. Follow your instructions [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10) to upgrade your setup if you'd like (though everything should still work under WSL 1).
-* To install necessary dependencies, run `sudo apt update && sudo apt dist-upgrade && sudo apt install make`
+* To install necessary dependencies, run `sudo apt update && sudo apt dist-upgrade && sudo apt install python3-pip make`
 
 
 ### Wrapping Up
