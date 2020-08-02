@@ -37,9 +37,9 @@ Here we now have **extracted the inner files/scripts of BombSquad** which we nee
 
 ### Step 3
 * Now a new folder will be there in the Downloads with name **net.froemling.bombsquad**. 
-* Rename the folder to whichever name you want (Let us suppose the name _Froemling_). 
-* Open Froemling, click on assets, ballistica_files, ba_data, python-site-packages.
-* Move all the contents of folder to folder python and delete folder _python-site-packages_. Now move python and data folder to Downloads/Froemling.
+* Rename the folder to whichever name you want (Let us suppose the name _BsMods_). 
+* Open BsMods, click on assets, ballistica_files, ba_data, python-site-packages.
+* Move all the contents of folder to folder python and delete folder _python-site-packages_. Now move python and data folder to Downloads/BsMods.
 * Now delete _assets_ folder.
 
 Here we have **simplified the directory structure**. 
@@ -49,13 +49,13 @@ Here we have **simplified the directory structure**.
 * Click on assets, src, ba_data/python, _ba.py.
 * Click on Raw Button, Now click on 3 vertical dots in the up left corner and then click on download webpage button.
 * Now _ba.py will be downloaded in the Downloads Folder.
-* Open Downloads folder in File Explorer and copy _ba.py to the python folder which is there in Froemling Folder.
+* Open Downloads folder in File Explorer and copy _ba.py to the python folder which is there in BsMods Folder.
 
 Here we have downloaded _ba.py, which is a dummy module. **The actual real _ba.py** _exists inside the game_. **Without having the dummy _ba.py in our python folder**, our _IDEs would not work and give errors_. Nutshell: It helps our IDEs to work properly while compiling scripts. 
 
 ### Step 5
 * Open Pydroid 3, Click on 3 horizontal dots in the top left corner, Click on Terminal.A screen will appear.
-* Type ```pip install pylib``` and press enter. Now wait till pylib is installed. After that type ```pip install autopep8```.
+* Type ```pip install pylib yapf``` and press Enter.
 * After both are installed you can exit Pydroid 3.
 
 Here we have **downloaded all the necessary packages** to work with compiling of scripts. 
@@ -64,7 +64,7 @@ Here we have **downloaded all the necessary packages** to work with compiling of
 If you have **experience with Pycharm or any other IDE**, and _want to use computer-like IDEs_ on your Device, continue to follow the following steps. 
 
 ### Step 6
-* Open Pydroid Terminal and type ```pip install nodejs```. After this is installed type ```pip install ipynb-py-convert```. 
+* Open Pydroid Terminal and type ```pip install ipynb-py-convert```. 
 
 Here we have **downloaded necessary packages** to work with IDE called JupyterLab. 
 
@@ -93,6 +93,7 @@ Else you can create a new file in JupyterLab.
 
 * After editing code, you can [compile and run](#jupyterlab-1) the code. 
 * After Saving the file, you will need to convert the file back to .py.To do that, go to your workspace where file is present using cd in Pydroid Terminal. Type ```ipynb-py-convert <filename>.ipynb <filename>.py```
+* After this remove the starting and ending modulus(%) sign in your code file. 
 
 JupyterLab also has dark theme. 
 
@@ -100,7 +101,7 @@ Now it depends on you which IDE to use. If you are familiar with computer IDEs, 
 
 # Compilation and Debugging
 ### Pydroid 3
-Once you have written your code, move your file to Downloads/Froemling/python. Open your file in Pydroid 3 and click on Run/Play Button.
+Once you have written your code, move your file to Downloads/BsMods/python. Open your file in Pydroid 3 and click on Run/Play Button.
 
 If there are no errors, it will show [program finished].
 
@@ -113,9 +114,9 @@ It will only show Syntax errors. User Error and Runtime Error has to be handled 
 
 Follow the [Coding Style Guide](https://github.com/efroemling/ballistica/wiki/Coding-Style-Guide).
 
-To automatically format your code to PEP8, open Terminal in Pydroid 3. Use cd to go to the folder where script is there(Downloads/Froemling/python).
+To automatically format your code to PEP8, open Terminal in Pydroid 3. Use cd to go to the folder where script is there(Downloads/BsMods/python).
 
-After this, type ```autopep8 --in-place --aggressive --aggressive <filename>```
+After this, type ```yapf -i <filename>```
 
 # Doubts 
 For any doubts, Contact [me](https://github.com/Benefit-Zebra)(Benefit-Zebra).
