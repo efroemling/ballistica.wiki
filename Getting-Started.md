@@ -1,7 +1,7 @@
 This repository contains not only sources for the game, but also an environment for automatically downloading and running game binaries, type-checking and formatting code, and other handy functionality.
 
 # Preparing Your Environment
-You will need an up-to-date Mac, Windows, or Linux machine to work with Ballistica. On Android, you will need a high speed phone with 2.5 gb of free space. You will also need a basic understanding of a Unix command line. Per-platform details as follows:
+You will need an up-to-date Mac, Windows, or Linux machine to work with Ballistica. On Android, you will need a high speed phone with 3 gb of free space. You will also need a basic understanding of a Unix command line. Per-platform details as follows:
 
 ### Mac
 * You should be running the latest macOS, since that's what my test binaries get built on.
@@ -21,7 +21,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 ### Android
 * Download Termux from Play Store. Open Termux and type `apt update && apt upgrade`. After this type `pkg install proot && pkg install proot-distro`, after this type `proot-distro install ubuntu`.
 * Now type `proot-distro login ubuntu`. This will be your workspace.
-* Now type `apt-get install software-properties-common`. Now type `add-apt-repository ppa:deadsnakes/ppa.
+* Now type `apt-get install software-properties-common`. Now type `add-apt-repository ppa:deadsnakes/ppa.`
 * Now type `apt update && apt dist-upgrade && apt install python3-pip libopenal-dev libsdl2-dev libvorbis-dev cmake git`
 
 
