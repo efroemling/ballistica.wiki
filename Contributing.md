@@ -8,7 +8,7 @@ Some of Ballistica's code dates back to 2004(!) and so there are numerous places
 Depending on how significant of a cleanup/refactoring project you decide to tackle, it may be a good idea to post a discussion in the [Issues](https://github.com/efroemling/ballistica/issues) section first to get feedback/pre-approval for your change.
 
 ## Wiki Additions:
-Tutorials, tips, etc. are all welcome here on the Wiki. A useful example would be porting some of the [old 1.4 tutorials](https://www.froemling.net/docs/bombsquad-modding-guide) to account for the new 1.5 APIs. I may edit or relocate your contributions, but they are all welcome. Feel free to open an [Issue](https://github.com/efroemling/ballistica/issues) if you aren't sure where to put something.
+Tutorials, tips, etc. are all welcome here on the Wiki. A useful example would be porting some of the [old 1.4 tutorials](https://www.froemling.net/docs/bombsquad-modding-guide) to account for the [changes in 1.5](https://github.com/efroemling/ballistica/wiki/Python-Overview#ballistica-vs-original-bombsquad). I may edit or relocate your contributions, but they are all welcome. Feel free to open an [Issue](https://github.com/efroemling/ballistica/issues) if you aren't sure where to put something.
 
 ## Tool/Pipeline Improvements:
 There is lots that could be useful here. Some examples:
