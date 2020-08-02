@@ -10,6 +10,14 @@ Depending on how significant of a cleanup/refactoring project you decide to tack
 ## Wiki Additions:
 Tutorials, tips, etc. are all welcome here on the Wiki. I may edit or relocate your contributions, but they are all welcome. Feel free to open an [Issue](https://github.com/efroemling/ballistica/issues) if you aren't sure where to put something.
 
+## Tool/Pipeline Improvements:
+There is lots that could be useful here. Some examples:
+- Scripts to generate [Snap Packages](https://snapcraft.io) or other common linux package types from linux prefab builds.
+- Scripts to generate a signed Android APK using Ballistica assets and a preexisting BombSquad apk.
+
+## External Projects:
+- Setting up a web based editor using [Theia](https://theia-ide.org) or [Atom](https://atom.io) tied into the Ballistica SDK to allow editing of script files with code-completion, live Mypy/Pylint corrections, etc. In the future perhaps we could tie this into the cloud server system to allow scripting and launching online games purely though a browser.
+
 # Things NOT to Contribute:
 While all forms of tinkering are fully encouraged in the Ballistica/BombSquad community, some things are better done externally (or with explicit approval beforehand):
 - ### MiniGames, Maps, and other Mods
