@@ -23,6 +23,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * Now type `proot-distro login ubuntu`. This will be your workspace.
 * Now type `apt-get install software-properties-common`. Now type `add-apt-repository ppa:deadsnakes/ppa.`
 * Now type `apt update && apt dist-upgrade && apt install python3-pip libopenal-dev libsdl2-dev libvorbis-dev cmake git`
+* Note: at this time, there are no 'prefab' targets to build Android versions of the game (this may be added in time), but most other pipeline functionality such as formatting and checking code should work.
 
 
 ### Wrapping Up
