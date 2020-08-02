@@ -1,7 +1,7 @@
 This repository contains not only sources for the game, but also an environment for automatically downloading and running game binaries, type-checking and formatting code, and other handy functionality.
 
 # Preparing Your Environment
-You will need an up-to-date Mac, Windows, or Linux machine to work with Ballistica. (though limited development may be possible in [other environments](#other-environments)). You will also need a basic understanding of a Unix command line. Per-platform details as follows:
+You will need an up-to-date Mac, Windows, or Linux machine to work with Ballistica. On Android, you will need a high speed phone with 2.5 gb of free space. You will also need a basic understanding of a Unix command line. Per-platform details as follows:
 
 ### Mac
 * You should be running the latest macOS, since that's what my test binaries get built on.
@@ -18,6 +18,12 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * Note that as of Windows 10 build 2004 (released spring 2020) WSL version 2 is available which runs MUCH faster for our purposes. Follow your instructions [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10) to upgrade your setup if you'd like (though everything should still work under WSL 1).
 * To install necessary dependencies, run `sudo apt update && sudo apt dist-upgrade && sudo apt install python3-pip make`
 
+### Android
+* Download Termux from Play Store. Open Termux and type `apt update && apt upgrade`. After this type `pkg install proot && pkg install proot-distro`, after this type `proot-distro install ubuntu`.
+* Now type `proot-distro login ubuntu`. This will be your workspace.
+* Now type `apt-get install software-properties-common`. Now type `add-apt-repository ppa:deadsnakes/ppa.
+* Now type `apt update && apt dist-upgrade && apt install python3-pip libopenal-dev libsdl2-dev libvorbis-dev cmake git`
+
 
 ### Wrapping Up
 * At this point, no matter the platform, you should have a working Unix terminal, and typing `which python3.8` should show you the path to a working Python binary.
@@ -30,6 +36,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * Most high level functionality is contained in the Makefile at the project root. Run `make help` or simply `make` to print a list of available targets that can be run along with short descriptions for them.
 
 # Running
+* Unfortunately Android Users can't do this until a pipeline for android-build is released.
 * To run the game, type `make prefab-debug`. This should download any required asset files and prebuilt binaries for the current platform and then build and launch the game.
 * You can edit game scripts under assets/src/ba_data/python and then run the same command again to see your changes.
 * You can use targets such as 'prefab-debug-build' to build the game without running it.
