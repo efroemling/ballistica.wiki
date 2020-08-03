@@ -4,7 +4,7 @@ This page is intended to cover specifics of using different editors with the pro
 
 # PyCharm
 
-[PyCharm](https://www.jetbrains.com/pycharm/) by Jetbrains is a great Python IDE, and it should work 'out of the box' with the Ballistica project, as it is one of the primary ones I (Eric) use. The free community edition provides everything needed to work with the project. You should be able to simply open the Ballistica root directory in PyCharm and all paths/etc should be set up already.
+[PyCharm](https://www.jetbrains.com/pycharm/) by Jetbrains is a great Python IDE, and it should work 'out of the box' with the Ballistica project, as it is one of the primary ones I (Eric) use. The free community edition provides everything needed to work with the project. You should be able to simply open the Ballistica root directory in PyCharm and all paths/etc should be set up already. You may need to set up PyCharm's interpreter to match the one Ballistica expects. You can run `tools/pcommand pyver` in the project root dir to see what Python version Ballistica is currently targeting.
 
 <a href="https://files.ballistica.net/ballistica_media/wiki/pycharm.png"><img src="https://files.ballistica.net/ballistica_media/wiki/pycharm.png" width="1720"></a>
 Here you can see the built-in error checking pointing out that a function-call does not exist. At the bottom you can also see the [Mypy (Official)](https://plugins.jetbrains.com/plugin/13348-mypy-official-) plugin on the left and the [Pylint](https://plugins.jetbrains.com/plugin/11084-pylint) plugin on the right reporting the same thing.
