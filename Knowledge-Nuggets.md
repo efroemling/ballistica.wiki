@@ -4,6 +4,7 @@ Feel free to add your own here or expand on existing ones.
 ### Nugget List:
 - [Hello World: Creating a New Game Type](#hello-world-creating-a-new-game-type)
 - [Hello World 2: Creating a New Plugin](#hello-world-2-creating-a-new-plugin)
+- [Hello World 3: Creating a New Keyboard](#hello-world-3-creating-a-new-keyboard)
 - [Hooray For Auto-Formatting!](#hooray-for-auto-formatting)
 - [Mypy: Getting a Variable's Type](#mypy-getting-a-variables-type)
 - [Debug-Only Python Code](#debug-only-python-code)
@@ -134,7 +135,38 @@ In BombSquad 1.4.x, all scripts in the mods directory were executed at launch, w
 - Note: in this example we added our module under assets/src/ba_data/python and used `make update` to incorporate it into our Ballistica build, but this is not strictly necessary. If we were to take our `myplugin.py` file and simply drop it into, say, the mods folder on an Android device running BombSquad, it would still work. But adding it to our Ballistica build like this lets us use all the nice features such as `make check` and `make format` while working on it.
 
 
+## Hello World 3: Creating a New Keyboard
+As a continuation of our "Hello World" series, let's create a new keyboard. Note: you can find default one at assets/src/ba_data/python/bastd/keyboards/englishkeyboard.py
 
+- Create new file mathkeyboard.py in assets/src/ba_data/python/
+  ```python
+  """Defines my math keyboard."""
+  
+  # ba_meta require api 6
+  
+  from __future__ import annotations
+  
+  from typing import TYPE_CHECKING
+  
+  import ba
+  
+  if TYPE_CHECKING:
+      from typing import Iterable, List, Tuple, Dict
+  
+  
+  # ba_meta export keyboard
+  class MathKeyboard(ba.Keyboard):
+      """Math keyboard with some extra symbols."""
+      name = 'Math'
+      chars = [('+', '-', '*', '=', '&', '_'),
+               ('/', '%', '.', '^', '#'),
+               ('(', ')', '?', '$')]
+      nums = ('1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '!', '`', '~', '@')
+      pages: Dict[str, Tuple[str, ...]] = {}
+  ```
+- Run `make update` and `make prefab-debug`.
+- Now, when you will use on-screen keyboard, you should be able to change keyboard to 'Math'.
+- Haha, looks very funny, right?
 
 ## Hooray For Auto Formatting!
 If you're like me, you like to keep your code consistent; perhaps to the point of slight OCD. I used to waste lots of time manually updating code whenever my style choices would evolve: adding spaces after commas in argument lists, lining multi-line statements up cleanly, etc.
