@@ -697,7 +697,8 @@ prefab-linux-release-build    prefab-windows-debug-build
 prefab-mac-debug              prefab-windows-release
 prefab-mac-debug-build        prefab-windows-release-build
 ```
-The same functionality should be possible with other shells such as bash, but I will leave that as an exercise for the user (feel free to expand this tip).
+The same functionality should be possible with other shells such as bash, but I will leave that as an exercise for the user.
+Update: Actually, in testing Linux distros such as Ubuntu, it appears that Makefile autocompletion works 'out of the box' there. Woohoo!
 
 
 ## Python Cache Files Gotcha
