@@ -136,7 +136,8 @@ In BombSquad 1.4.x, all scripts in the mods directory were executed at launch, w
 
 
 ## Hello World 3: Creating a New Keyboard
-As a continuation of our "Hello World" series, let's create a new keyboard. Note: you can find default one at assets/src/ba_data/python/bastd/keyboards/englishkeyboard.py
+As a continuation of our "Hello World" series, let's create a new on-screen keyboard.
+Note: you can find the default one at assets/src/ba_data/python/bastd/keyboards/englishkeyboard.py
 
 - Create new file mathkeyboard.py in assets/src/ba_data/python/
   ```python
@@ -151,7 +152,7 @@ As a continuation of our "Hello World" series, let's create a new keyboard. Note
   import ba
   
   if TYPE_CHECKING:
-      from typing import Iterable, List, Tuple, Dict
+      from typing import Tuple, Dict
   
   
   # ba_meta export keyboard
@@ -165,6 +166,7 @@ As a continuation of our "Hello World" series, let's create a new keyboard. Note
       pages: Dict[str, Tuple[str, ...]] = {}
   ```
 - Run `make update` and `make prefab-debug`.
+- You may want to turn on 'Always Use Internal Keyboard' in Settings->Advanced. By default the internal keyboard is only used for game controllers and the rest of the time it relies on hardware keyboards, the standard Android on-screen keyboard, etc.
 - Now, when you will use on-screen keyboard, you should be able to change keyboard to 'Math'.
 - Haha, looks very funny, right?
 
