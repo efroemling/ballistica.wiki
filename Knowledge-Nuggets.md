@@ -370,7 +370,7 @@ Once you have familiarized yourself with [checking variable types](#mypy-getting
 One common example is objects contained in a dict:
 ```python
 
-func handle_thingies(thingies: Dict):
+def handle_thingies(thingies: Dict):
    # This argument declaration doesn't specify the types the 'thingies' dict
    # contains, so Mypy will consider its members to be 'Any'.
    # If we had instead declared 'thingies: Dict[str, int]' then Mypy
