@@ -63,17 +63,16 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
 
 - We now have to tell the build system to look for new files so that our script gets added to the build. To do that, we simply run `make update` in a terminal. See [this](https://github.com/efroemling/ballistica/wiki/Getting-Started#updating) for more about the update command. However, this command will result in the following error:
     ```
-    Found erroneous lines requiring manual correction:
-    assets/src/ba_data/python/mygame.py:1: Expected line to be:
-      # Copyright (c) 2011-2020 Eric Froemling
-    NOTE: You can disable copyright checks by adding "copyright_checks": false
+    License text not found at 'assets/src/ba_data/python/mygame.py' line 1; please correct.
+    Expected text is: # Released under the MIT License. See LICENSE for details.
+    NOTE: You can disable copyright checks by adding "license_line_checks": false
     to the root dict in config/localconfig.json.
-    see https://github.com/efroemling/ballistica/wiki/Knowledge-Nuggets#hello-world-creating-a-new-game-type
+    see https://ballistica.net/wiki/Knowledge-Nuggets#hello-world-creating-a-new-game-type
     ```
-   The updater script also checks to make sure that all scripts in the game contain the standard copyright lines, and it is complaining that they are missing here. As a modder, you shouldn't need to care about this, so you can disable this check by creating a config/localconfig.json file containing the following:
+   The updater script also checks to make sure that all scripts in the game contain the standard license line, and it is complaining that they are missing here. As a modder, you shouldn't need to care about this, so you can disable this check by creating a config/localconfig.json file containing the following:
     ```json
     {
-      "copyright_checks": false
+      "license_line_checks": false
     }
     ```
     Now if we run `make update` again, it should go through. Hooray!
