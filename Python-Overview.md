@@ -16,19 +16,19 @@ In original BombSquad, game scripts were contained in a single flat directory of
 Project dependencies. A given component should only import/use components below it.
 
 - ### bastd
-  The Ballistica Standard Library. This is only available in-engine, and contains most all UIs, game types, actor types, and other components for the current incarnation of BombSquad. One should be able to create mods or completely new games by replacing or augmenting this package. *(Note: this reorganization is still a work in progress so that is not entirely the case yet)*
+  The Ballistica Standard Library. This is only available at runtime, and contains most all UIs, game types, actor types, and other components for the current incarnation of BombSquad. One should be able to create mods or completely new games by replacing or augmenting this package. *(Note: this reorganization is still a work in progress so that is not entirely the case yet)*
 
 - ### ba
-  The core in-engine Ballistica package. This encapsulates engine functionality and base types, and acts as a wrapper to the low-level C++ layer. It is documented [here](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md). The goal for this package is to contain only foundational pieces that should never need to be touched by modders and that everything else should be in [bastd](#bastd). *(Note: this reorganization is still a work in progress so that is not entirely the case yet)*
+  The core runtime Ballistica package. This encapsulates engine functionality and base types, and acts as a wrapper to the low-level C++ layer. It is documented [here](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md). The goal for this package is to contain only foundational pieces that should never need to be touched by modders and that everything else should be in [bastd](#bastd). *(Note: this reorganization is still a work in progress so that is not entirely the case yet)*
 
 - ### bacommon
-  This package contains types and values accessible in-engine but also by server or tool components. Modders generally should not need to touch this package.
+  This package contains types and values accessible at runtime but also by server or tool components. Modders generally should not need to touch this package.
 
 - ### batools
-  This package contains functionality only used in builds/tests/etc. It is **not** present in-engine so can be a little less clean and organized than those components. Tools functionality that is specific to the Ballistica project should go here (anything containing specific paths, names, etc.) and tools functionality that is more general can go into the [efrotools](#efrotools) package instead.
+  This package contains functionality only used in builds/tests/etc. It is **not** present at runtime so can be a little less clean and organized than those components. Tools functionality that is specific to the Ballistica project should go here (anything containing specific paths, names, etc.) and tools functionality that is more general can go into the [efrotools](#efrotools) package instead.
 
 - ### efrotools
-   This package contains functionality that might be useful by build-tools across multiple projects, not just Ballistica. Like [batools](#batools), it is **not** present in-engine so can be a bit less clean and organized, though perhaps a bit more so than [batools](#batools) code due to its cross-project nature. Code placed here should never contain any ballistica-specific names or paths; that code should live in [batools](#batools).
+   This package contains functionality that might be useful by build-tools across multiple projects, not just Ballistica. Like [batools](#batools), it is **not** present at runtime so can be a bit less clean and organized, though perhaps a bit more so than [batools](#batools) code due to its cross-project nature. Code placed here should never contain any ballistica-specific names or paths; that code should live in [batools](#batools).
 
 - ### efro
-  This package contains core functionality usable by all components (both in-engine and tools), as well as other projects. Any code in here should be well hardened and covered by unit-testing since a lot depends on it. Please consult me before making changes or additions here.
+  This package contains core functionality usable by all components (both runtime and tools), as well as other projects. Any code in here should be well hardened and covered by unit-testing since a lot depends on it. Please consult me before making changes or additions here.
