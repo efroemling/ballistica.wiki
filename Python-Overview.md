@@ -9,7 +9,7 @@ This is a high level list of some of the tech changes in Ballistica vs. the orig
 - Ballistica's APIs have been reshuffled a bit and split into several Python packages containing a hierarchy of smaller, more maintainable modules. See the [Python Package Overview](#python-package-overview) section below for details.
 
 ## Python Package Overview
-In original BombSquad, game scripts were contained in a single flat directory of Python modules. There were getting to be a lot of these, and some of them had grown in size over time to become extremely unwieldy, so a reorganization was in order. They have now been split into much smaller, more manageable modules and organized into several [Packages](https://docs.python.org/3/tutorial/modules.html#packages). These are described below.
+In original BombSquad, game scripts were contained in a single flat directory of Python modules. There were getting to be a lot of these, and some of them had grown in size over time to become extremely unwieldy, so a reorganization was in order. They have now been split into much smaller, more manageable modules and organized into several [packages](https://docs.python.org/3/tutorial/modules.html#packages). These are described below.
 
 <img src="https://files.ballistica.net/ballistica_media/wiki/ballistica_dep_graph.svg" width="800">
 
