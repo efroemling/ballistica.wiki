@@ -156,8 +156,8 @@ The root project Makefile contains several targets used to check code. You can r
         for i, p in enumerate(player.team.players):
             print(f'teammate {i} score is {p.score}')
 
-            # reveal_type(p) will display 'MyPlayer' here which shows
-            # that the generics are working and the type checker can
+            # reveal_type(p) will display 'MyPlayer' here, which is
+            # a concrete bound type. So the type checker can properly
             # check all of this code.
 
             # ..and thus this code will properly be caught as an error.
