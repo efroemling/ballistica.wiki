@@ -1,11 +1,10 @@
 ## Motivation
-One principle in the Ballistica project as compared to the original BombSquad code is more organized code and coding conventions. When I started writing BombSquad I was not very concerned with such things since it was just me, but now my hope is to get more people involved, and in my experience it is good to enforce common standards in group projects to keep things consistent and equally accessible to all. Some of this can be enforced automatically via linters, but some more stylistic and philosophical choices cannot be. This page will serve as a list of those. If you plan to contribute to the project, please look over these and try to be a 'good citizen'. And if you feel that something should be added or changed here, let's discuss it.
+One principle in the Ballistica project as compared to the original BombSquad code is more organized code and coding conventions. When I started writing BombSquad I was not very concerned with such things since it was just me, but now my hope is to get more people involved, and in my experience it is good to enforce common standards in group projects to keep things consistent and equally accessible to all. Some of this can be enforced automatically via linters, but some more stylistic and philosophical choices cannot be. This page will serve as a list of those. If you plan to contribute to the project, please look over these and try to be a 'good citizen' by conforming as much as possible to these conventions. And if you feel that something should be added or changed here, let's discuss it.
 
 ## Lint Checks
 The root project Makefile contains several targets used to check code. You can run `make check` to run them all, or run `make help` and look under the 'Checking' section for individual ones, which can be more efficient. For instance, `make pylint` will run only PyLint checks, which encompasses most style-related checks. Note that in order for code to be accepted into the project it will need to pass all of these tests. (if `make preflight` passes, you can be pretty certain your code is acceptable).
 
 ## Python Guidelines
-If you plan on contributing code to the project, please familiarize yourself with these guidelines, as I may ask you to rework code that does not conform to them. If you are simply hacking around for fun, feel free to ignore all of this (though I would still recommend reading them for personal benefit).
 
 ### Base Guidelines
 1. Follow all rules in [PEP-8](https://www.python.org/dev/peps/pep-0008/), Python's official style guide. This covers many areas such as capitalization, spacing, and naming conventions.
@@ -288,4 +287,10 @@ If you plan on contributing code to the project, please familiarize yourself wit
     The moral of this story is to try and encourage strong typing in a fashion that fits the use-case. Because messages are passed as opaque objects and player types are constant across a given game, explicitly asking for the player type is a good solution here. In other cases generic classes may be more elegant, or hard-coding a concrete player type might be. Just consider the situation and try to avoid propagating that dreaded `Any`.
 
 ## C++ Guidelines
-C++ code in the project adheres as much as possible to the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
+
+### Base Guidelines
+1. As much as possible, follow the advice in the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html) except for the overrides noted below.
+
+### Exceptions, Clarifications, and Additions:
+1. #### C++ Exceptions Allowed
+    Google's [guidelines](https://google.github.io/styleguide/cppguide.html#Exceptions) disallow the use of C++ exceptions largely in order to play nicely with existing non-exception-friendly code. Because we are a monolithic codebase and do not have this concern, their use is allowed.
