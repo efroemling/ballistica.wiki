@@ -151,11 +151,13 @@ The root project Makefile contains several targets used to check code. You can r
         def __init__(self) -> None:
             self.score = 0
 
-    # This function properly uses complete types:
+    # This function properly uses concrete bound types:
     def print_teammate_scores(player: MyPlayer) -> None:
         for i, p in enumerate(player.team.players):
             print(f'teammate {i} score is {p.score}')
 
+            # Mypy knows that MyPlayer players belong to a MyTeam team
+            # and that MyTeam teams contain MyPlayer players. Thus,
             # reveal_type(p) will display 'MyPlayer' here, which is
             # a concrete bound type. So the type checker can properly
             # check all of this code.
