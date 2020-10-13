@@ -288,4 +288,4 @@ If you plan on contributing code to the project, please familiarize yourself wit
     The moral of this story is to try and encourage strong typing in a fashion that fits the use-case. Because messages are passed as opaque objects and player types are constant across a given game, explicitly asking for the player type is a good solution here. In other cases generic classes may be more elegant, or hard-coding a concrete player type might be. Just consider the situation and try to avoid propagating that dreaded `Any`.
 
 ## C++ Guidelines
-(will fill this out when c++ code starts to appear in this project)
+C++ code in the project adheres as much as possible to the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
