@@ -4,7 +4,7 @@ Ballistica consists of two layers; a low level 'native' layer written mostly in 
 While the easiest way to run Ballistica is to use the [prefab](https://github.com/efroemling/ballistica/wiki/Getting-Started#running) Makefile targets, it is also possible to compile most of the native layer from the source files contained in this repo. 
 
 First, a few caveats:
-- Some portions of the game/engine source remain closed; namely parts dealing with sensitive areas such as user accounts, network protocols, etc. The build pipelines here will automatically fetch precompiled libraries for these parts (you may notice names such as libballisticacore_internal.a) and the rest will be compiled locally. I will work to minimize the parts that need to be kept closed, and in the future I hope it will become possible to compile and run a 100% open-sourced version (perhaps just with some functionality missing).
+- Some portions of the game/engine source remain closed; namely parts dealing with sensitive areas such as user accounts, network protocols, etc. The build pipelines here will automatically fetch precompiled libraries for these parts (you may notice names such as libballisticacore_internal.a) and the rest will be compiled locally. I will work to minimize the parts that need to be kept closed, and in the future I hope it will become possible to compile and run a 100% open-sourced version (perhaps with some functionality missing).
 - Building from source is only supported on a few platforms currently (see below for specifics). Hopefully this can expand over time. However note that any contributions made here will make their way back to all supported platforms.
 
 ### Building with CMake
