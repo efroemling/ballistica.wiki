@@ -156,11 +156,11 @@ The root project Makefile contains several targets used to check code. You can r
         for i, p in enumerate(player.team.players):
             print(f'teammate {i} score is {p.score}')
 
-            # Mypy knows that MyPlayer players belong to a MyTeam team
-            # and that MyTeam teams contain MyPlayer players. Thus,
-            # reveal_type(p) will display 'MyPlayer' here, which is
-            # a concrete bound type. So the type checker can properly
-            # check all of this code.
+            # Because Mypy knows that player is a MyPlayer, it knows
+            # that player.team is a MyTeam and thus that
+            # player.team.players is a list of MyPlayers. Thus,
+            # reveal_type(p) will display 'MyPlayer' here and Mypy
+            # can properly type check its use.
 
             # ..and thus this code will properly be caught as an error.
             # "MyPlayer has no 'total_score' attribute"
