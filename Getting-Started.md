@@ -41,12 +41,13 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 # Basics
 * Most high level functionality is contained in the Makefile at the project root. Run `make help` or simply `make` to print a list of available targets that can be run along with short descriptions for them.
 
-# Running
+# Building/Running
 * To run the game, type `make prefab-debug`. This should download any required asset files and prebuilt binaries for the current platform and then build and launch the game.
 * You can edit game scripts under assets/src/ba_data/python and then run the same command again to see your changes.
 * You can use targets such as 'prefab-debug-build' to build the game without running it.
 * To build for a platform other than the one you are running on, you can use targets such as 'prefab-windows-debug-build'. Run `make help` or look at the Makefile to see all the options under the 'Prefab' section.
 * Debug builds contain extra code to check for errors, so it is a good idea to use them while editing scripts. They run significantly slower than release builds, however. To run an optimized, full-speed version of the game, do: `make prefab-release`.
+* In some cases you may be able to compile most of the game from source instead of using prebuilt binaries. See [this post](https://github.com/efroemling/ballistica/wiki/Native-Layer-Overview) for details.
 
 # Formatting
 * Type `make format` to run auto-formatting on all code in the project. This can take a while the first time but should be much faster on subsequent runs (it only visits files that have changed since the last run).
