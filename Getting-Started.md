@@ -47,7 +47,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * You can use targets such as 'prefab-debug-build' to build the game without running it.
 * To build for a platform other than the one you are running on, you can use targets such as 'prefab-windows-debug-build'. Run `make help` or look at the Makefile to see all the options under the 'Prefab' section.
 * Debug builds contain extra code to check for errors, so it is a good idea to use them while editing scripts. They run significantly slower than release builds, however. To run an optimized, full-speed version of the game, do: `make prefab-release`.
-* In some cases you may be able to compile most of the game from source instead of using prebuilt binaries. See [this post](https://github.com/efroemling/ballistica/wiki/Native-Layer-Overview) for details.
+* On certain platforms you can compile most of the game from source instead of using prebuilt binaries if you'd like to poke around at the lower level code. See [this post](https://github.com/efroemling/ballistica/wiki/Native-Layer-Overview) for details.
 
 # Formatting
 * Type `make format` to run auto-formatting on all code in the project. This can take a while the first time but should be much faster on subsequent runs (it only visits files that have changed since the last run).
