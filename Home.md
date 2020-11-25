@@ -6,7 +6,7 @@ If you're brand new to Ballistica, head over to the [README](https://github.com/
 # News:
 
 ## Native M1 Mac Support
-Ballistica now supports native Arm-64 builds on the new M1 Macs (both via the 'Prefab' targets and building from source). See the updated [getting started section](https://github.com/efroemling/ballistica/wiki/Getting-Started#mac) for details. A full build from source on an M1 takes approximately 19 seconds 😎.
+Ballistica now supports native Arm-64 builds on the new M1 Macs (both via the 'Prefab' targets and building from source). See the updated [getting started section](https://github.com/efroemling/ballistica/wiki/Getting-Started#mac) for details. A full [build from source](https://github.com/efroemling/ballistica/wiki/Native-Layer-Overview#building-from-source) on an M1 takes approximately 19 seconds 😎.
 
 ## C++ Layer Now (Mostly) Open Sourced
 I finally took some time and got most of the engine C++ code up here, so it is now possible to build from sources instead of using only pre-built binaries. So if anyone would like to muck around with low level code such as the rendering or physics engines, it is now possible. See [[Native Layer Overview]] for details.
