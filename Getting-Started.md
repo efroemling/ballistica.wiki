@@ -7,7 +7,9 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * You should be running the latest macOS, since that's what my test binaries get built on.
 * Test binaries are built against libraries from [Homebrew](https://brew.sh), so you will need that too.
 * To install necessary dependencies, run `brew install libogg libvorbis sdl2 python@3.8 cmake`
-* You will need `python3.8` available in your PATH (try running `which python3.8`). It may not be there if homebrew's default python is a newer version (try `python3 --version` to see what you have).  See [this post](https://discourse.brew.sh/t/how-to-default-python-3-8-on-my-mac-using-homebrew/7050/2) for a clean way to get python3.8 into your path (in a nutshell: `brew install python@3.8` and then add `export PATH="/usr/local/opt/python@3.8/bin:$PATH"` to your .zshrc file.
+* You will need `python3.8` available in your PATH (try running `which python3.8`). It may not be there if homebrew's default python is a newer version (try `python3 --version` to see what you have).  See [this post](https://discourse.brew.sh/t/how-to-default-python-3-8-on-my-mac-using-homebrew/7050/2) for a clean way to get python3.8 into your path. In a nutshell: run `brew install python@3.8` and then add the following line to your .zshrc file:
+  * Intel Macs: `export PATH="/usr/local/opt/python@3.8/bin:$PATH"`
+  * Arm Macs: `export PATH="/opt/homebrew/opt/python@3.8/bin/$PATH"`
 
 ### Linux
 * Linux test binaries are built on Ubuntu 20.04 for x86-64, so you will need that or something newer. My current plan is to always build the game on the latest Ubuntu LTS release and the newest version of Python available on that release (currently 3.8).
