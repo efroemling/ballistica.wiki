@@ -4,8 +4,8 @@ This repository contains not only sources for the game, but also an environment 
 You will need an up-to-date Mac, Windows, or Linux machine to work with Ballistica. On Android, you will need a high speed phone with 3 gb of free space. You will also need a basic understanding of a Unix command line. Per-platform details as follows:
 
 ### Mac
-* You should be running the latest macOS and XCode releases, since that's what prebuilt ballistica binaries/libs get built against.
-* Prebuilt binaries are linked against libraries from [Homebrew](https://brew.sh), so you will need that too.
+* You should be running the latest macOS and XCode releases, as that's what I am building/testing against.
+* Prebuilt components are linked against libraries from [Homebrew](https://brew.sh), so you will need that too.
   * On Intel Macs, install homebrew to the standard /usr/local location using the instructions at https://brew.sh.
   * On Arm Macs, homebrew's standard install location is /opt/homebrew. You can install there via the instructions found [here](https://docs.brew.sh/Installation#untar-anywhere), namely `mkdir /opt/homebrew && curl -L https://github.com/Homebrew/brew/tarball/master | tar xz --strip 1 -C /opt/homebrew`. Note that (as of November 2020) homebrew is [not yet officially supported on Arm Macs](https://github.com/Homebrew/brew/issues/7857), but it should be working well enough for our needs.
   * Make sure homebrew binaries are available in your PATH. (running `which brew` should show you a valid binary path). On Arm Macs you may need to add something like this to your .zshrc: `export PATH=/opt/homebrew/bin:$PATH`
