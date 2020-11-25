@@ -7,11 +7,11 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * You should be running the latest macOS and XCode releases, since that's what prebuilt ballistica binaries/libs get built against.
 * Prebuilt binaries are linked against libraries from [Homebrew](https://brew.sh), so you will need that too.
   * On Intel Macs, install homebrew to the standard /usr/local location using the instructions at https://brew.sh.
-  * On Arm Macs, homebrew's standard install location is /opt/homebrew. You can install there via the instructions found [here](https://docs.brew.sh/Installation#untar-anywhere), namely `mkdir /opt/homebrew && curl -L https://github.com/Homebrew/brew/tarball/master | tar xz --strip 1 -C /opt/homebrew`. Note that (as of November 2020) homebrew is not yet officially supported on Arm Macs, but it should be working well enough for our needs.
+  * On Arm Macs, homebrew's standard install location is /opt/homebrew. You can install there via the instructions found [here](https://docs.brew.sh/Installation#untar-anywhere), namely `mkdir /opt/homebrew && curl -L https://github.com/Homebrew/brew/tarball/master | tar xz --strip 1 -C /opt/homebrew`. Note that (as of November 2020) homebrew is [not yet officially supported on Arm Macs](https://github.com/Homebrew/brew/issues/7857), but it should be working well enough for our needs.
   * Make sure homebrew binaries are available in your PATH. (running `which brew` should show you a valid binary path). On Arm Macs you may need to add something like this to your .zshrc: `export PATH=/opt/homebrew/bin:$PATH`
 
 * To install necessary dependencies, run `brew install libogg libvorbis sdl2 python@3.8 cmake`
-* You will need `python3.8` available in your PATH (try running `which python3.8`). It may not be there if homebrew's default python is a newer version (try `python3 --version` to see what you have).  See [this post](https://discourse.brew.sh/t/how-to-default-python-3-8-on-my-mac-using-homebrew/7050/2) for a clean way to get python3.8 into your path. In a nutshell: run `brew install python@3.8` and then add the following line to your .zshrc file:
+* You will need `python3.8` available in your PATH (try running `which python3.8`). It may not be there if homebrew's default python is a newer version (try `python3 --version` to see what you have).  See [this post](https://discourse.brew.sh/t/how-to-default-python-3-8-on-my-mac-using-homebrew/7050/2) for a clean way to get python3.8 into your path in that case. In a nutshell, add the following line to your .zshrc file:
   * Intel Macs: `export PATH="/usr/local/opt/python@3.8/bin:$PATH"`
   * Arm Macs: `export PATH="/opt/homebrew/opt/python@3.8/bin/$PATH"`
 
