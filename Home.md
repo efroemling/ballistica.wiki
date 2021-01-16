@@ -10,13 +10,19 @@ November 25, 2020
 
 Ballistica now supports native Arm-64 builds on the new M1 Macs (both via the 'Prefab' targets and building from source). See the updated [getting started section](https://github.com/efroemling/ballistica/wiki/Getting-Started#mac) for details. A full [compile from source](https://github.com/efroemling/ballistica/wiki/Native-Layer-Overview#building-from-source) on an M1 takes approximately 19 seconds 😎.
 
-## C++ Layer Now (Mostly) Open Sourced
+## C++ Layer Now (Mostly) Open Sources
+October 13, 2020
+
 I finally took some time and got most of the engine C++ code up here, so it is now possible to build from sources instead of using only pre-built binaries. So if anyone would like to muck around with low level code such as the rendering or physics engines, it is now possible. See [[Native Layer Overview]] for details.
 
 ## Python 3.8
+August 1, 2020
+
 Ballistica/Bombsquad 1.5.24 has been upgraded from Python 3.7 to 3.8, which is (at the time of this post) the newest version available. This is nowhere near as big of a change as the 2.7 -> 3.7 upgrade was (all Python code that worked in 3.7 should still work in 3.8), but it may require adjustments to your development environment if you don't have Python 3.8 available currently, as the build tools are very specific in looking for that exact version. I will try to keep Ballistica generally up to date with the latest Python version so this transition will happen once every year or two. I'll be updating the 'getting started' docs and any other places that mention Python 3.7, and please holler if you come across outdated information elsewhere. (or feel free to correct it yourself).
 
 ## New Plugin System in 1.5.23
+July 23, 2020
+
 A common request since 1.5 has been the ability for mods to automatically execute at launch (1.4 would run everything in the mods folder at launch but 1.5 doesn't). So I'm happy to announce that as of 1.5.23 it is once again possible to run code at launch via the new 'plugin' system. [Learn more](https://github.com/efroemling/ballistica/wiki/Knowledge-Nuggets#hello-world-2-creating-a-new-plugin).
 
 ## BombSquad 1.5 Full Rollout
