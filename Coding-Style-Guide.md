@@ -205,8 +205,9 @@ The root project Makefile contains several targets used to check code. You can r
             # reveal_type(msg.player) will give 'ba.Player[Any]' here, and thus
             # reveal_type(msg.player.team) will give 'Any', which means the
             # following code is completely not type checked. If we later rename
-            # or remove the 'awesomeness' attribute from the team, we may not know
-            # this code is broken until we hit it at runtime.
+            # or remove the 'awesomeness' attribute from the team, or simply
+            # mistype it here, we will not know this code is broken until we
+            # hit it at runtime.
             msg.player.team.awesomeness += 1
     ```
     Technically we could improve type safety here be inserting an `assert isinstance(msg.player, MyPlayer)` before the last line, but most users would not think to do this and by default we would have silently un-typechecked code. So how do we improve this?
