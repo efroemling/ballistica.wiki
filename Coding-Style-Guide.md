@@ -119,7 +119,8 @@ The root project Makefile contains several targets used to check code. You can r
 
         # Print the player name in the future. However, they may have left
         # before our print fires, so we'll need to use ba.existing() to convert
-        # an invalid reference into None.
+        # an invalid reference into None (and static type Player to Optional[Player]
+        # in the eyes of the type-checker).
         ba.timer(1.0, lambda: print_possible_player(ba.existing(player)))
     ```
 1. #### Expose complete, strong types by default.
