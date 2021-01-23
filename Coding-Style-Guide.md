@@ -298,4 +298,4 @@ The root project Makefile contains several targets used to check code. You can r
 
 ### Exceptions, Clarifications, and Additions:
 1. #### C++ Exceptions Allowed
-    Google's [guidelines](https://google.github.io/styleguide/cppguide.html#Exceptions) disallow the use of C++ exceptions largely in order to play nicely with existing non-exception-friendly code. Because we are a monolithic codebase and can ensure consistent exception handling throughout, we allow their use.
+    Google's [guidelines](https://google.github.io/styleguide/cppguide.html#Exceptions) disallow the use of C++ exceptions largely in order to play nicely with existing non-exception-friendly code. Because we are a monolithic codebase and can ensure consistent exception handling throughout, we embrace their use.
