@@ -239,7 +239,7 @@ The root project Makefile contains several targets used to check code. You can r
     def handlemessage(msg: Any) -> None:
         if isinstance(msg, PlayerIsAwesomeMessage):
             # If you recall, extended type info such as generic
-            # type-arguments is not available at runtime. At Python runtime,
+            # type-arguments is not available at runtime. In Python's eyes,
             # there is a single PlayerIsAwesomeMessage type, and we can't do
             # something like `isinstance(msg, PlayerIsAwesomeMessage[MyPlayer]).`
             # So at this point in the code, reveal_type(msg) will give us
