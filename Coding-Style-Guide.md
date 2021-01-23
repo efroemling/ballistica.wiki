@@ -244,7 +244,8 @@ The root project Makefile contains several targets used to check code. You can r
             # something like `isinstance(msg, PlayerIsAwesomeMessage[MyPlayer]).`
             # So at this point in the code, reveal_type(msg) will give us
             # 'PlayerIsAwesomeType[Any]', and reveal_type(msg.player) now gives
-            # us 'Any', which is actually WORSE than our previous attempt.
+            # us 'Any', which is actually WORSE than our previous attempt which
+            # at least gave us ba.Player[Any].
             msg.player.this.code.will.not.be.typechecked(':(')
 
             # We could, once again, do `assert isinstance(msg.player, MyPlayer)`
