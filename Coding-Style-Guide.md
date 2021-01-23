@@ -190,7 +190,7 @@ The root project Makefile contains several targets used to check code. You can r
     As a real-world example, let's create a class designed to be sent as a 'message' between Actors, Activities, etc. We will start by doing it the wrong way:
     ```python
     class PlayerIsAwesomeMessage:
-        """Inform something that this player is, in fact, awesome."""
+        """Inform something that a specific player is, in fact, awesome."""
         def __init__(self, player: ba.Player) -> None:
 
             # We want these messages to be usable by any game type
