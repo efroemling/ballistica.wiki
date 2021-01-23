@@ -67,7 +67,7 @@ The root project Makefile contains several targets used to check code. You can r
               + fifth_value + sixth_value + seventh_value + eighth_value)
     ```
 1. #### Influence code layout with trailing commas.
-    Ballistica's auto-formatting is set up so trailing commas can be used to hint at code layout. Use your best judgement on what is more readable for your particular set of data, function call, etc. Remember, however, that in certain cases a trailing comma can change the meaning of code: `(1)` is simply an int within (unnecessary) parentheses while `(1,)` is a tuple containing a single int.
+    Ballistica's auto-formatting is set up so trailing commas can be used to hint at code layout. Use your best judgement on what is more readable for your particular set of data, function call, etc. There are corner cases where our auto-formatting looks unreadable by default but by futzing with trailing commas it can be much improved. Remember, however, that in certain cases a trailing comma can change the meaning of code: `(1)` is simply an int within (unnecessary) parentheses while `(1,)` is a tuple containing a single int.
     ```python
     # Running 'make format' will give the following results
     # without and with a trailing comma, respectively:
