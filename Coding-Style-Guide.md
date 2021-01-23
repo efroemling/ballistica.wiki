@@ -117,7 +117,7 @@ The root project Makefile contains several targets used to check code. You can r
         # (the caller needs to be fixed otherwise)
         assert player.exists()
 
-        # Print the player name in the future. However, they may have left
+        # Print the player name one second the future. However, they may have left
         # before our print fires, so we'll need to use ba.existing() to convert
         # an invalid reference into None (which changes its type from 'Player'
         # to 'Optional[Player]' in the type-checker's eyes).
