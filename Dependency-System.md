@@ -53,7 +53,7 @@ class SoundActorFactory(ba.DependencyComponent):
     return SoundActor(factory=self)
 ```
 
-Here we define the Actor class as well as a 'factory' class which is a `ba.DependencyComponent` containing its own sub-dependencies (an asset-package in this case). Note that we *declare* dependencies at the class level (`my_assets = XXX`) but *use* them at the instance level (`YYY = self.my_assets.ZZZ`). The engine will ensure all sub-dependencies of a ba.DependencyComponent have been made available before it can be instantiated.
+Here we define the Actor class as well as a 'factory' class which is a `ba.DependencyComponent` containing its own sub-dependencies (an asset-package in this case). Note that we *declare* dependencies at the class level (`my_assets = XXX`) but *use* them at the instance level (`YYY = self.my_assets.ZZZ`). The engine will ensure all sub-dependencies of a ba.DependencyComponent have been downloaded or otherwise made available before it can be instantiated.
 
 The one big side effect of the dependency system is that all classes that contain dependencies must inherit from DependencyComponent themselves and must be instantiated in a particular way (by being listed as a dependency on other DependencyComponent classes). This is the reason that we need to create a separate factory class above instead of adding ba.Dependencies to our actor class. Note that classes such as Games *do* inherit from DependencyComponent so we can add dependencies directly to those classes.
 
