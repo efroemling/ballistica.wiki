@@ -74,4 +74,4 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 
 # Other Environments
 Aside from the 'full' ballistica development environment described above, other limited development environments may be available depending on your platform. The following are examples (feel free to add to this is you have a workflow that works for you)
-- [[Coding Environment for Android]]
+- [[Coding Environment (Android)]]
