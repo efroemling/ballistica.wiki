@@ -1,7 +1,6 @@
 Note: versions listed here are for the Ballistica engine, but there will be corresponding BombSquad releases for each.
 
 # Ballistica 1.5 (done!)
-Currently being slowly rolled out (and bug-fixed as needed).
 
 ### Goals:
 - Transitioning all existing BombSquad 1.4 functionality to the Ballistica codebase, and squishing the inevitable resulting bugs. (see [Ballistica vs. Original BombSquad](https://github.com/efroemling/ballistica/wiki/Python-Overview#ballistica-vs-original-bombsquad))
@@ -10,6 +9,7 @@ Currently being slowly rolled out (and bug-fixed as needed).
 Note that if you are a mod developer, you may want to instruct your players to freeze their installations and avoid updating to 1.5 for now so that your mods continue to work. You are also more than welcome to port your mods to work with 1.5, though I expect that APIs will still be shifting around significantly until 1.8, so you need to be prepared for this if you choose to do start porting now.
 
 # Ballistica 1.6 (done!)
+(currently being rolled out with bug-fix releases as needed)
 
 ### Goals:
 - Adding in a basic 'host in the cloud' feature allowing anyone to spin up a private game online which friends can join. This is intended to replace the 'Google Play' connection option which was recently [discontinued](https://support.google.com/googleplay/android-developer/answer/9469745) and should allow friends to easily play together online while 2.0 is still in development.
