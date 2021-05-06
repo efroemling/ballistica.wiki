@@ -8,7 +8,7 @@ If you're brand new to Ballistica, head over to the [README](https://github.com/
 ## BombSquad 1.6!
 May 5, 2021
 
-1.6 builds of BombSquad are now starting to make their way to various platforms (as well as equivalent ballisticacore builds here). The big new feature is private hosting, which lets you spin up a game on a cloud server and share a simple code with friends to join it. This represents the first use of my new worldwide cloud-hosting setup I've been working on for many months, which will form the foundation for lots of fun stuff in upcoming versions (multiplayer tournaments, matchmaking, etc.) As always, please holler if you run into any issues, and enjoy!
+1.6 builds of BombSquad are now starting to make their way to various platforms (as well as equivalent ballisticacore builds here). The big new feature is private hosting, which lets you spin up a game on a cloud server and share a simple code with friends to join it. This represents the first use of my new worldwide cloud-hosting setup I've been working on for many months, which will form the foundation for lots of fun stuff in upcoming versions (multiplayer tournaments, matchmaking, etc.) See the [CHANGELOG](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md) for the full list of changes. As always, please holler if you run into any issues, and enjoy!
 
 ## Native M1 Mac Support
 November 25, 2020
