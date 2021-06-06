@@ -5,6 +5,11 @@ I'm going to attempt to keep this pretty freeform and open to the public, so ple
 If you're brand new to Ballistica, head over to the [README](https://github.com/efroemling/ballistica/blob/master/README.md) for an introduction. Otherwise you're in the right place.
 # News:
 
+## Compiling on Windows
+June 6, 2021
+
+For a while it has been possible to compile most of the game from source on Linux and Mac, and I am happy to say that this is now also possible on Windows. See the documentation [here](https://github.com/efroemling/ballistica/wiki/Native-Layer-Overview#building-with-visual-studio).
+
 ## BombSquad 1.6!
 May 5, 2021
 
