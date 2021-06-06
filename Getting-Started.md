@@ -5,7 +5,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 
 ### Mac
 * You should be running the latest macOS and XCode releases, as that's what I am building/testing against.
-* Prebuilt components are linked against libraries from [Homebrew](https://brew.sh), so you will need that too.
+* Development versions of the game link against libraries from [Homebrew](https://brew.sh), so you will need that too.
   * Use the instructions at https://brew.sh for a standard homebrew install; this will live at `/opt/homebrew` on Apple Silicon and `/usr/local` on Intel.
   * Make sure homebrew binaries are available in your PATH. (running `which brew` should show you a valid binary path).
 
