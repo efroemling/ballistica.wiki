@@ -8,8 +8,13 @@ First, a few caveats:
 - Building from source is only supported on a few platforms currently (see below for specifics). Hopefully this can expand over time. However note that any contributions made here will make their way back to all supported platforms (provided they apply to cross-platform portions of code).
 
 ### Building with CMake
-Builds for unix type systems have been set up using the [CMake](https://cmake.org) build system. These should work on x86-64 Mac, arm64 Mac, x86-64 Linux, and to a degree under x86-64 Windows (Linux builds via [WSL](https://docs.microsoft.com/en-us/windows/wsl/)). Other platforms/architectures may partially compile but will fail due to the lack of a precompiled 'ballisticacore_internal' library.
+Builds for Unix type systems have been set up using the [CMake](https://cmake.org) build system. These should work on x86-64 Mac, arm64 Mac, x86-64 Linux, and arm64 Linux. Other platforms/architectures may partially compile but will fail due to the lack of a precompiled 'ballisticacore_internal' library.
 - First off, make sure you have completed the platform setup in [[Getting Started]] and are able to run prefab builds successfully.
 - Now, from the project root, simply run `make cmake` or `make cmake-server` to build and run the full game or the server.
 - Run `make help` and check out the 'CMake' section (or just look in the Makefile) to see what other related make targets are available.
 - The 'CMAKE_BUILD_TYPE' environment variable can be set to 'Debug' or 'Release' to influence the build type (Debug is default). So to compile and run a release-mode server, one could do: `CMAKE_BUILD_TYPE=Release make cmake-server`
+
+### Building with Visual Studio
+Windows builds are set up using [Microsoft Visual Studio](https://visualstudio.microsoft.com). These should work on x86-64 machines running up-to-date builds of Windows 10.
+- First off, make sure you have completed the platform setup in [[Getting Started]], including [WSL](https://docs.microsoft.com/en-us/windows/wsl/about) installation, and are able to run prefab builds successfully.
+
