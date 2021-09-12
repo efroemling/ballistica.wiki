@@ -46,6 +46,6 @@ Exported plugin types will show up in the plugins UI at Settings->Advanced->Plug
 
 ### Debugging
 
-To see the complete set of metadata that was discovered at launch, look at the value of `ba.app.metascan`.
+To see the complete set of metadata that was discovered at launch, look at the value of `ba.app.meta.metascan`.
 Also, check the game's output for any notices of incorrectly formatted ba_meta lines, etc.
 
