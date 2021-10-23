@@ -51,7 +51,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * You can edit game scripts under assets/src/ba_data/python and then run the same command again to see your changes.
 * You can use targets such as `prefab-gui-debug-build` to build the game without running it.
 * To build for a platform other than the one you are running on, you can use targets such as `prefab-windows-x86-gui-debug-build`. Run `make help` or look at the Makefile to see all the options under the 'Prefab' section.
-* Debug builds contain extra code to check for errors, so it is a good idea to use them while editing scripts. They run significantly slower than release builds, however. To run an optimized, full-speed version of the game, do: `make prefab-release`.
+* Debug builds contain extra code to check for errors, so it is a good idea to use them while editing scripts. They run significantly slower than release builds, however. To run an optimized, full-speed version of the game, do: `make prefab-gui-release`.
 * On Windows, Mac, and Linux, you can compile most of the game from source instead of using prebuilt binaries if you'd like. See [this post](https://github.com/efroemling/ballistica/wiki/Native-Layer-Overview) for details.
 
 # Formatting
