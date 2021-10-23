@@ -10,7 +10,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
   * Make sure homebrew binaries are available in your PATH. (running `which brew` should show you a valid binary path).
 
 * To install necessary dependencies, run `brew install libogg libvorbis sdl2 python@3.9 cmake`
-* You will need `python3.9` available in your PATH (try running `which python3.9`). It likely will not be there due to homebrew's default Python version being a newer one (try `python3 --version` to see what you have).  See [this post](https://discourse.brew.sh/t/how-to-default-python-3-8-on-my-mac-using-homebrew/7050/2) for a clean way to get python3.9 into your path in that case (just substitute 3.9 for 3.8). In a nutshell, it involves `brew install python@3.9` and then adding the following line to your .zshrc file:
+* You will need `python3.9` available in your PATH (try running `which python3.9`). It likely will not be there due to homebrew's default Python version being a newer one (try `python3 --version` to see what you have).  See [this post](https://discourse.brew.sh/t/how-to-default-python-3-8-on-my-mac-using-homebrew/7050/2) for a nondestructive way to get python3.9 into your path in that case (just substitute 3.9 for 3.8). In a nutshell, it involves `brew install python@3.9` and then adding the following line to your .zshrc file:
   * Intel: `export PATH="/usr/local/opt/python@3.9/bin:$PATH"`
   * Apple Silicon: `export PATH="/opt/homebrew/opt/python@3.9/bin/$PATH"`
 
