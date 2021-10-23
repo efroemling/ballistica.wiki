@@ -5,6 +5,22 @@ I'm going to attempt to keep this pretty freeform and open to the public, so ple
 If you're brand new to Ballistica, head over to the [README](https://github.com/efroemling/ballistica/blob/master/README.md) for an introduction. Otherwise you're in the right place.
 # News:
 
+## Python 3.9
+October 23, 2021
+
+Ballistica/Bombsquad 1.6.5 has been upgraded from Python 3.8 to 3.9. Originally my plan was to wait and go straight to 3.10 (which was just released this month) but it will still be a while before that is widely supported. I will be switching to an Arm-based Mac as my primary development platform imminently and 3.9 is the first officially supported version there, so 3.9 it is for now. It should be relatively easy to get on most platforms; on Ubuntu 20 just do `sudo apt update; sudo apt install python3.9-dev` and on Mac homebrew setups just do `brew install python@3.9`. See the [getting started section](https://github.com/efroemling/ballistica/wiki/Getting-Started#mac) for more details.
+
+[Here](https://docs.python.org/3/whatsnew/3.9.html) is what's new in Python 3.9. For us, the most noticeable improvement will be simplified annotations. Instead of code like this:
+```python
+from typing import Dict, Tuple
+my_obj_vals: Dict[str, Tuple[int]] = {'obj1': (1, 2, 3)}
+```
+We can now just use the built-in types in many cases:
+```python
+my_obj_vals: dict[str, tuple[int]] = {'obj1': (1,2,3)}
+```
+Please holler or submit corrections if you find anything broken, out-of-date docs, etc.
+
 ## Compiling on Windows
 June 6, 2021
 
