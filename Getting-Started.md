@@ -19,7 +19,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * To install necessary dependencies, run `sudo apt install python3-pip python3.9-dev libopenal-dev libsdl2-dev libvorbis-dev cmake clang-format`
 
 ### Windows
-* The workflow in Windows involves the same Unix tools as on Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) which is available in Windows 10. Follow the instructions to install WSL, and then install the Ubuntu 20.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
+* The workflow in Windows involves the same Unix tools as on Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) which is available in Windows 10 (or newer). Follow the instructions to install WSL, and then install the Ubuntu 20.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
 * Note that as of Windows 10 build 2004 (released spring 2020) WSL version 2 is available which runs significantly faster for our purposes. Follow your instructions [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10) to upgrade your setup if you'd like (though everything should still work under WSL 1).
 * To install necessary dependencies, run `sudo apt update && sudo apt dist-upgrade && sudo apt install python3-pip python3.9 cmake`
 
