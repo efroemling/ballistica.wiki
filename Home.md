@@ -8,10 +8,28 @@ If you're brand new to Ballistica, head over to the [README](https://github.com/
 ## Python 3.10
 June 1, 2022
 
-To go along with the imminent 1.7 release, Ballistica has been upgraded from Python 3.9 to 3.10. This means we're using the latest and greatest available. Furthermore, I've improved my back-end setup to be less dependent on OS python versions, meaning we are free to upgrade Ballistica's Python version yearly in lockstep with Python itself.
+To go along with the imminent 1.7 release, Ballistica has been upgraded from Python 3.9 to 3.10. This means we're using the latest and greatest available. I've also improved my back-end pipeline to be less dependent on OS python versions, meaning we are free to upgrade Ballistica's Python version yearly in sync with Python itself instead of waiting for Ubuntu LTS to update or whatnot (though I expect we'll still wait a few months after new releases to allow tools support to mature/etc).
 
-Accordingly, I'll be updating the [getting started section](https://github.com/efroemling/ballistica/wiki/Getting-Started#mac) with more information about installing Python versions outside of OS defaults.
+Accordingly, I'll be updating the [getting started section](https://github.com/efroemling/ballistica/wiki/Getting-Started#mac) with more information about installing Python versions outside of what comes with the OS. For example, [homebrew](https://brew.sh) for Mac currently still installs Python 3.9 by default but you'll need to install 3.10 to build Ballistica stuff.
 
+[Here](https://docs.python.org/3/whatsnew/3.10.html) is the list of what's new in Python 3.10. There's nothing super relevant to us, but there are a few things that could be fun to play with. Originally 3.10 would have meant we could remove all the `from __future__ import annotations` lines, but that change has been [deferred](https://mail.python.org/archives/list/python-dev@python.org/thread/CLVXXPQ2T2LQ5MP2Y53VVQFCXYWQJHKZ/).
+
+On the type-checking side here is one nice syntax improvement:
+
+Instead of code like this:
+```python
+from typing import Union, Optional
+possibly_str: Optional[str] = 'HELLO' if random.random() > 0.5 else None
+assert isinstance(possibly_str, (str, type(None))
+str_or_int: Union[str, int] = 'HELLO' if random.random() > 0.5 else 123
+```
+We can now do this:
+```python
+possibly_str: str | None = 'HELLO' if random.random() > 0.5 else None
+assert isinstance(possibly_str, str | None)
+str_or_int: str | int = 'HELLO' if random.random() > 0.5 else 123
+```
+Please holler or submit corrections if you find anything broken, out-of-date docs, etc.
 ## Python 3.9
 October 23, 2021
 
