@@ -17,15 +17,16 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 ### Linux
 * Linux prefab binaries are currently built on Ubuntu 20.04 for x86-64 and arm64, so you will need that or something newer/similar.
 * You will need Python 3.10 (specifically, `python3.10` needs to be in your PATH). This version is available by default on Ubuntu 22 LTS. On earlier versions of Ubuntu you can use the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa). You can also build Python from source or try [pyenv](https://github.com/pyenv/pyenv).
-* To install necessary dependencies, run `sudo apt install python3-pip python3.10-dev libopenal-dev libsdl2-dev libvorbis-dev cmake clang-format`
+* If Python 3.10 wasn't the default for your OS it is *highly* recommended to set up a Python [virtual environment](#optional-set-up-a-python-virtual-environment) to avoid errors. It's also not a bad idea even if Python 3.10 *is* your OS default.
+* To install necessary dependencies, run `sudo apt install python3-pip python3.10-dev python3.10-venv libopenal-dev libsdl2-dev libvorbis-dev cmake clang-format`
 
 
 
 ### Windows
 * The workflow in Windows involves the same Unix tools as on Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) which is available in Windows 10 or newer. Follow the instructions to install WSL, and then install the Ubuntu 22.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
 * Note that as of Windows 10 build 2004 (released spring 2020) WSL version 2 is available which runs significantly faster for our purposes. Follow your instructions [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10) to upgrade your setup if you'd like (though everything should still work under WSL 1).
-* To install necessary dependencies, run `sudo apt install python3-pip python3.10 cmake clang-format`
-* If you are using an older Ubuntu you may need to add the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) to get access to Python 3.10. See Linux notes above since this is essentially the same.
+* To install necessary dependencies, run `sudo apt install python3-pip python3.10 python3.10-venv cmake clang-format`
+* If you are using an older Ubuntu you may need to add the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) to get access to Python 3.10. See Linux notes above since this is essentially the same. It is also *highly* recommended to use a [virtual environment](#optional-set-up-a-python-virtual-environment) in this case to avoid errors.
 
 ### Android
 * Download Termux from Play Store. Open Termux and type `apt update && apt upgrade`. 
@@ -39,12 +40,22 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
   * Now type `sudo apt update && sudo apt dist-upgrade && sudo apt install python3-pip libopenal-dev libsdl2-dev libvorbis-dev cmake git`.
 * Note: at this time, there are no 'prefab' targets to build Android versions of the game (this may be added in time), but most other pipeline functionality such as formatting and checking code should work.
 
+### OPTIONAL: Set up a Python virtual environment.
+The engine and tools require installing a few Python packages, and working in a virtual environment means that these packages will be limited to that environment and won't affect your default Python environment. It also helps prevent issues if you have installed Python 3.10 on a system that shipped with an older version of Python, since the virtual environment will prevent you from picking up old system-provided packages that may cause problems under 3.10.
+* This example uses [venv](https://docs.python.org/3/library/venv.html) but you could do the same thing with [virtualenv](https://virtualenv.pypa.io/en/latest/) if you prefer.
+* First, let's ask pip what Python packages it has available. Run `python3.10 -m pip list` and check its output.
+  * Depending on your OS, you may see a lot of packages listed here. Using a virtual environment will let us start with a clean slate, which means we won't run into hard-to-debug package incompatibilities or old broken package versions.
+  * In some cases the list command may error. This can happen if you have installed Python3.10 on an older Ubuntu install for example. This is likely due to Python picking up packages that were designed for the OS' Python version but broken under 3.10. This is another reason for wanting a virtual environment: to avoid those.
+* First make sure `venv` is available. Run `python3.10 -m venv -h` and you should see some help text. If not, you may have to install some system package to get venv. On Ubuntu, for example, this would be `sudo apt install python3.10-venv`.
+* Once you're sure `venv` is in place, try creating a virtual environment in your home directory called '.pyba' (Python Ballistica). To do that, run `python3.10 -m venv ~/.pyba`.
+* Now, to use that virtual environment, run `source ~/.pyba/bin/activate`. When we do that we should see "(.pyba)" appear at the beginning of your shell prompt. That means the virtual environment is active. To deactivate it simply run `deactivate`. That's really all there is to it. You can add those commands to your .bashrc/.zshrc/etc if you'd like that virtual environment to be active or you can manually activate it when working with Ballistica stuff.
+* Now, with the .pyba environment active, run `python3.10 -m pip list` once more. This time you should see a nice clean empty list. So now we can use pip to install exactly what we need and keep things nice and clean and contained, and we can blow away .pyba anytime we want.
 
 ### Wrapping Up
 * At this point, no matter the platform, you should have a working Unix terminal, and typing `which python3.10` should show you the path to a working Python binary.
 * Clone the Ballistica repo: `git clone https://github.com/efroemling/ballistica.git` (or with ssh: `git clone git@github.com:efroemling/ballistica.git`)
 * Now `cd ballistica` to jump into the project root. Tools and commands should always be run from the project root unless they state otherwise.
-* Lastly, you'll need to install a few Python modules used by the engine and tools. To list them, run `tools/pcommand list_pip_reqs`. To install them, run `tools/pcommand install_pip_reqs`. If you don't want to add things to your default Python install, check out [venv](https://docs.python.org/3/library/venv.html); you can use it to create an isolated Python environment only used for Ballistica if you'd like.
+* Lastly, install Python modules used by the engine and tools. To list them, run `tools/pcommand list_pip_reqs`. To install them, run `tools/pcommand install_pip_reqs`. If you set up a [virtual environment](#optional-set-up-a-python-virtual-environment) above, make sure it is active before doing this.
 * You should now be ready to go 👍.
 
 # Basics
