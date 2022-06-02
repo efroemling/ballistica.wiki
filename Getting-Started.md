@@ -15,7 +15,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
   * Apple Silicon: `export PATH="/opt/homebrew/opt/python@3.10/bin/$PATH"`
 
 ### Linux
-* Linux prefab binaries are currently built on Ubuntu 20.04 for x86-64 and arm64, so you will need that or something newer/similar.
+* Linux prefab binaries are currently built on Ubuntu 20.04 for x86-64 and arm64, so you will probably need that or something newer/similar.
 * You will need Python 3.10 (specifically, `python3.10` needs to be in your PATH). This version is available by default on Ubuntu 22 LTS. On earlier versions of Ubuntu you can use the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa). You can also build Python from source or try [pyenv](https://github.com/pyenv/pyenv).
   * Note that if Python 3.10 wasn't the default for your OS it is *highly* recommended to set up a Python [virtual environment](#optional-set-up-a-python-virtual-environment) to avoid errors. And there are benefits to doing so even if Python 3.10 *is* your OS default.
 * To install necessary dependencies on Ubuntu, run `sudo apt install python3-pip python3.10-dev python3.10-venv libopenal-dev libsdl2-dev libvorbis-dev cmake clang-format`. Other Linux distros may vary.
