@@ -37,7 +37,7 @@ Ballistica/Bombsquad 1.6.5 has been upgraded from Python 3.8 to 3.9. I will be s
 
 Python 3.9 should be relatively easy to get on most platforms; on Ubuntu 20 (including WSL on Windows) do `sudo apt update; sudo apt install python3.9-dev` and on Mac homebrew setups do `brew install python@3.9`. See the [getting started section](https://github.com/efroemling/ballistica/wiki/Getting-Started#mac) for details.
 
-[Here](https://docs.python.org/3/whatsnew/3.9.html) is what's new in Python 3.9. For us, the most noticeable improvement will be simplified annotations in many cases.
+[Here](https://docs.python.org/3/whatsnew/3.9.html) is what's new in Python 3.9. For us, the most noticeable improvement will be simplified type annotations in many cases; the standard type objects can now be used instead of special ones from the typing module.
 
 Instead of code like this:
 ```python
