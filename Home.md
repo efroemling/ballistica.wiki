@@ -5,6 +5,13 @@ I'm going to attempt to keep this pretty freeform and open to the public, so ple
 If you're brand new to Ballistica, head over to the [README](https://github.com/efroemling/ballistica/blob/master/README.md) for an introduction. Otherwise you're in the right place.
 # News:
 
+## Python 3.10
+June 1, 2022
+
+To go along with the imminent 1.7 release, Ballistica has been upgraded from Python 3.9 to 3.10. This means we're using the latest and greatest available. Furthermore, I've improved my back-end setup to be less dependent on OS python versions, meaning we are free to upgrade Ballistica's Python version yearly in lockstep with Python itself.
+
+Accordingly, I'll be updating the [getting started section](https://github.com/efroemling/ballistica/wiki/Getting-Started#mac) with more information about installing Python versions outside of OS defaults.
+
 ## Python 3.9
 October 23, 2021
 
