@@ -9,19 +9,23 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
   * Use the instructions at https://brew.sh for a standard homebrew install; this will live at `/opt/homebrew` on Apple Silicon and `/usr/local` on Intel.
   * Make sure homebrew binaries are available in your PATH. (running `which brew` should show you a valid binary path).
 
-* To install necessary dependencies, run `brew install libogg libvorbis sdl2 python@3.9 cmake`
-* You will need `python3.9` available in your PATH (try running `which python3.9`). It likely will not be there due to homebrew's default Python version being a newer one (try `python3 --version` to see what you have).  See [this post](https://discourse.brew.sh/t/how-to-default-python-3-8-on-my-mac-using-homebrew/7050/2) for a nondestructive way to get python3.9 into your path in that case (just substitute 3.9 for 3.8). In a nutshell, it involves `brew install python@3.9` and then adding the following line to your .zshrc file:
-  * Intel: `export PATH="/usr/local/opt/python@3.9/bin:$PATH"`
-  * Apple Silicon: `export PATH="/opt/homebrew/opt/python@3.9/bin/$PATH"`
+* To install necessary dependencies, run `brew install libogg libvorbis sdl2 python@3.10 cmake`
+* You will need `python3.10` available in your PATH (try running `which python3.10`). It may not be there due depending on what homebrew's default Python version is currently (try `python3 --version` to see what you have).  See [this post](https://discourse.brew.sh/t/how-to-default-python-3-8-on-my-mac-using-homebrew/7050/2) for a nondestructive way to get `python3.10` into your path in that case (just substitute 3.10 for 3.8). In a nutshell, it involves `brew install python@3.10` and then adding the following line to your .zshrc file:
+  * Intel: `export PATH="/usr/local/opt/python@3.10/bin:$PATH"`
+  * Apple Silicon: `export PATH="/opt/homebrew/opt/python@3.10/bin/$PATH"`
 
 ### Linux
-* Linux prefab binaries are built on Ubuntu 20.04 for x86-64, so you will need that or something newer/similar. My current plan is to always build the game on the latest Ubuntu LTS release and the newest version of Python available on that release (currently 3.9).
-* To install necessary dependencies, run `sudo apt install python3-pip python3.9-dev libopenal-dev libsdl2-dev libvorbis-dev cmake clang-format`
+* Linux prefab binaries are currently built on Ubuntu 20.04 for x86-64 and arm64, so you will need that or something newer/similar.
+* You will need Python 3.10 (specifically, `python3.10` needs to be in your PATH). This version is available by default on Ubuntu 22 LTS. On earlier versions of Ubuntu you can use the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa). You can also build Python from source or try [pyenv](https://github.com/pyenv/pyenv).
+* To install necessary dependencies, run `sudo apt install python3-pip python3.10-dev libopenal-dev libsdl2-dev libvorbis-dev cmake clang-format`
+
+
 
 ### Windows
 * The workflow in Windows involves the same Unix tools as on Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) which is available in Windows 10 (or newer). Follow the instructions to install WSL, and then install the Ubuntu 22.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
 * Note that as of Windows 10 build 2004 (released spring 2020) WSL version 2 is available which runs significantly faster for our purposes. Follow your instructions [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10) to upgrade your setup if you'd like (though everything should still work under WSL 1).
-* To install necessary dependencies, run `sudo apt update && sudo apt dist-upgrade && sudo apt install python3-pip python3.10 cmake clang-format`
+* To install necessary dependencies, run `sudo apt install python3-pip python3.10 cmake clang-format`
+* If you are using an older Ubuntu you may need to add the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) to get access to Python 3.10. See Linux notes above since this is essentially the same.
 
 ### Android
 * Download Termux from Play Store. Open Termux and type `apt update && apt upgrade`. 
@@ -37,10 +41,10 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 
 
 ### Wrapping Up
-* At this point, no matter the platform, you should have a working Unix terminal, and typing `which python3.9` should show you the path to a working Python binary.
+* At this point, no matter the platform, you should have a working Unix terminal, and typing `which python3.10` should show you the path to a working Python binary.
 * Clone the Ballistica repo: `git clone https://github.com/efroemling/ballistica.git` (or with ssh: `git clone git@github.com:efroemling/ballistica.git`)
 * Now `cd ballistica` to jump into the project root. Tools and commands should always be run from the project root unless they state otherwise.
-* Lastly, you'll need to install a few Python modules used by the game and tools. To list them, run `tools/pcommand list_pip_reqs`. To install them, run `tools/pcommand install_pip_reqs`
+* Lastly, you'll need to install a few Python modules used by the engine and tools. To list them, run `tools/pcommand list_pip_reqs`. To install them, run `tools/pcommand install_pip_reqs`. If you don't want to add things to your default Python install, check out [venv](https://docs.python.org/3/library/venv.html); you can use it to create an isolated Python environment only used for Ballistica if you'd like.
 * You should now be ready to go 👍.
 
 # Basics
