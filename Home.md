@@ -8,7 +8,7 @@ If you're brand new to Ballistica, head over to the [README](https://github.com/
 ## Python 3.10
 June 1, 2022
 
-To go along with the imminent 1.7 release, Ballistica has been upgraded from Python 3.9 to 3.10. This means we're using the latest and greatest available. I've also improved my back-end pipeline to be less dependent on OS Python versions, meaning we are free to upgrade Ballistica's Python version yearly in sync with Python itself instead of waiting for Ubuntu LTS to update or whatnot (though I expect we'll still wait a few months after new Python releases to allow tools support to mature/etc).
+To go along with the imminent 1.7 release, Ballistica has been upgraded from Python 3.9 to 3.10. This means we're using the latest and greatest available. I've also improved my back-end pipeline to be less dependent on OS Python versions, meaning we are free to upgrade Ballistica's Python version yearly in sync with Python itself instead of waiting for Ubuntu LTS updates or whatnot (though I expect we'll still wait a few months after new Python releases to allow tools support to mature/etc).
 
 Accordingly, I'll be updating the [getting started section](https://github.com/efroemling/ballistica/wiki/Getting-Started#mac) with more information about installing Python versions outside of what comes with the OS. For example, [homebrew](https://brew.sh) for Mac currently still installs Python 3.9 by default but you'll need to install 3.10 to build Ballistica stuff.
 
