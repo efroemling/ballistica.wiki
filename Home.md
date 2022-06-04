@@ -14,7 +14,7 @@ Accordingly, I'll be updating the [getting started section](https://github.com/e
 
 [Here](https://docs.python.org/3/whatsnew/3.10.html) is the list of what's new in Python 3.10. There's nothing super relevant to us, but there are a few things that could be fun to play with. Originally 3.10 would have meant we could remove all the `from __future__ import annotations` lines, but that change has been [deferred](https://mail.python.org/archives/list/python-dev@python.org/thread/CLVXXPQ2T2LQ5MP2Y53VVQFCXYWQJHKZ/).
 
-On the type-checking side here is one nice syntax improvement:
+On the type-checking side here is one nice syntax improvement: `typing.Optional` and `typing.Union` are no longer necessary.
 
 Instead of code like this:
 ```python
