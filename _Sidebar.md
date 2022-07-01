@@ -12,6 +12,8 @@
 
 ### Tech Docs
 
+[[Workspaces]]
+
 [[Python Overview]]
 
 [Python API](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md)
