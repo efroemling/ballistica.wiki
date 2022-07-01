@@ -1,4 +1,4 @@
-**Workspaces** is one of the main new features in Ballistica/BombSquad 1.7. Workspaces are virtual directories associated with your game account where you can place mod scripts. These directories will then be automatically synced to any device where you sign in, allowing you to set up one or more sets of mods that you can use anywhere the game runs.
+**Workspaces** is one of the main new features in Ballistica/BombSquad 1.7. Workspaces are virtual directories associated with your game account where you can place mod scripts. These directories will then be automatically synced to any device where you sign in, allowing you to set up sets of mods that you can easily use anywhere the game runs.
 
 ### Some key features of Workspaces
 - Easy to use. You can write mods using nothing but a copy of the game and a web browser.
@@ -24,5 +24,12 @@
 
 5) You should now see that there is a single file in your workspace. Poke 'Edit' and let's take a look at it.
 <br><img src="https://files.ballistica.net/images/wiki/code_editor.png" width="50%" height="50%"><br>Aaaaand here's our shiny new plugin. You can see it is just a simple class that prints a message to the screen when the app reaches the 'running' state. There are also a few [ba_meta](https://github.com/efroemling/ballistica/wiki/Meta-Tag-System) tags which are used by the game to locate things like plugins.
+
+6) Now launch the game again. You should get the same 'Workspace1 activated.' message, except this time the game should follow it up with a 'New plugin(s) found' message moments later when it finishes scanning for plugins and finds our new one. Whenever the game finds new plugins, it sets them to be active, but they will not actually run until the next time the game launches. You can activate or deactivate plugins from Settings->Advanced->Plugins. So now that our plugin has been detected and activated, just restart the game one more time.
+<br><img src="https://files.ballistica.net/images/wiki/hello_from_plugin.jpg" width="50%" height="50%"><br>That's our plugin!!!
+
+That's pretty much it. Now we can edit code in our workspace and re-launch the game to run it. As a test, try changing the screen-message to say something different. Press 'save' in the editor and re-launch the game and you should see your new message.
+
+Once you've got these basics down, the next step is to actually write some fun mod code, but that'll be covered elsewhere.
 
 (under construction)
