@@ -11,22 +11,22 @@
 <img src="https://files.ballistica.net/images/wiki/ballistica_net_create_account.png" width="50%" height="50%">
 
 2) Once you've created a V2 account, launch any copy of the game (version 1.7.3 or newer) and sign in with that account in the Account section.
-<img src="https://files.ballistica.net/images/wiki/bombsquad_account.jpg" width="50%" height="50%">
+<img src="https://files.ballistica.net/images/wiki/bombsquad_account.jpg" width="60%" height="60%">
 
 3) Now that we're signed in to our shiny new V2 account in-game, let's make our workspace. Go ahead and close the game and go back to https://ballistica.net. You are probably still signed in there too with your new account, but go ahead and sign in if you are not. Once you are signed in you should see a 'workspaces' link leading to a page allowing you to manage workspaces. Go ahead and create a new workspace and set it as the active synced one for your account.
-<br><img src="https://files.ballistica.net/images/wiki/workspaces_page.png" width="50%" height="50%"><br>You should see something like this.
+<br><img src="https://files.ballistica.net/images/wiki/workspaces_page.png" width="60%" height="60%"><br>You should see something like this.
 
 4) Now launch the game. If everything is set up correctly you should see a "Workspace1 activated" message as the game logs us in and fetches our workspace.
 <br><img src="https://files.ballistica.net/images/wiki/workspace_activated.jpg" width="50%" height="50%"><br>Success! The game is now syncing our workspace every time it launches, meaning we can edit the workspace online and simply re-launch the game to see the effects.
 
 4) Now let's add some code to our workspace so it actually does something. Navigate to the workspace we just created and tap "Add Files/Folders" which should give us some options for things to add to the workspace.
-<br><img src="https://files.ballistica.net/images/wiki/plugin_template.png" width="50%" height="50%"><br>Ok, let's create a plugin. Plugins are special classes that can be automatically detected and loaded by the game, which provides a convenient launching point for mods to do whatever they want to do. So look for the plugin template option, give it a name like `myplugin.py`, and hit 'create'.
+<br><img src="https://files.ballistica.net/images/wiki/plugin_template.png" width="60%" height="60%"><br>Ok, let's create a plugin. Plugins are special classes that can be automatically detected and loaded by the game, which provides a convenient launching point for mods to do whatever they want to do. So look for the plugin template option, give it a name like `myplugin.py`, and hit 'create'.
 
 5) You should now see that there is a single file in your workspace. Poke 'Edit' and let's take a look at it.
-<br><img src="https://files.ballistica.net/images/wiki/code_editor.png" width="50%" height="50%"><br>Aaaaand here's the code for our shiny new plugin. You can see it is just a simple class that prints a message to the screen when the app reaches the 'running' state. There are also a few [ba_meta](https://github.com/efroemling/ballistica/wiki/Meta-Tag-System) tags which are used by the game to locate things like plugins.
+<br><img src="https://files.ballistica.net/images/wiki/code_editor.png" width="60%" height="60%"><br>Aaaaand here's the code for our shiny new plugin. You can see it is just a simple class that prints a message to the screen when the app reaches the 'running' state. There are also a few [ba_meta](https://github.com/efroemling/ballistica/wiki/Meta-Tag-System) tags which are used by the game to locate things like plugins.
 
 6) Now launch the game again. You should get the same 'Workspace1 activated.' message, except this time the game should follow it up with a 'New plugin(s) found' message moments later when it finishes scanning for plugins and finds our new one. Whenever the game finds new plugins, it sets them to be active, but they will not actually run until the next time the game launches. You can activate or deactivate plugins from Settings->Advanced->Plugins. So now that our plugin has been detected and activated, just restart the game one more time.
-<br><img src="https://files.ballistica.net/images/wiki/hello_from_plugin.jpg" width="50%" height="50%"><br>That's our plugin!!!
+<br><img src="https://files.ballistica.net/images/wiki/hello_from_plugin.jpg" width="60%" height="60%"><br>That's our plugin!!!
 
 Well, that's pretty much it for the basics. Now we can edit code in our workspace and re-launch the game to run it. As a test, try changing the screen-message to say something different. Press 'Save' in the editor and re-launch the game and you should see your new message.
 
