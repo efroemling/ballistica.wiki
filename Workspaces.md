@@ -13,7 +13,7 @@
 2) Once you've created a V2 account, launch any copy of the game (version 1.7.3 or newer) and sign in with that account in the Account section.
 <img src="https://files.ballistica.net/images/wiki/bombsquad_account.jpg" width="50%" height="50%">
 
-3) Now that we're signed in to the game our shiny new V2 account, let's make our workspace. Go ahead and close the game and go back to https://ballistica.net. You are probably still signed in there too with your new account, but go ahead and do so if not. Once you are signed in you should see a 'workspaces' link leading to a page allowing you to manage workspaces and assign one to be synced with your account. Go ahead and create a new workspace and set it to be synced.
+3) Now that we're signed in to our shiny new V2 account in-game, let's make our workspace. Go ahead and close the game and go back to https://ballistica.net. You are probably still signed in there too with your new account, but go ahead and sign in if you are not. Once you are signed in you should see a 'workspaces' link leading to a page allowing you to manage workspaces. Go ahead and create a new workspace and set it as the active synced one for your account.
 <br><img src="https://files.ballistica.net/images/wiki/workspaces_page.png" width="50%" height="50%"><br>You should see something like this.
 
 4) Now launch the game. If everything is set up correctly you should see a "Workspace1 activated" message as the game logs us in and fetches our workspace.
