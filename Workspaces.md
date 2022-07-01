@@ -28,8 +28,6 @@
 6) Now launch the game again. You should get the same 'Workspace1 activated.' message, except this time the game should follow it up with a 'New plugin(s) found' message moments later when it finishes scanning for plugins and finds our new one. Whenever the game finds new plugins, it sets them to be active, but they will not actually run until the next time the game launches. You can activate or deactivate plugins from Settings->Advanced->Plugins. So now that our plugin has been detected and activated, just restart the game one more time.
 <br><img src="https://files.ballistica.net/images/wiki/hello_from_plugin.jpg" width="50%" height="50%"><br>That's our plugin!!!
 
-That's pretty much it. Now we can edit code in our workspace and re-launch the game to run it. As a test, try changing the screen-message to say something different. Press 'save' in the editor and re-launch the game and you should see your new message.
+Well, that's pretty much it for the basics. Now we can edit code in our workspace and re-launch the game to run it. As a test, try changing the screen-message to say something different. Press 'Save' in the editor and re-launch the game and you should see your new message.
 
-Once you've got these basics down, the next step is to actually write some fun mod code, but that'll be covered elsewhere.
-
-(under construction)
+Once you've got the basics down, the next step is to actually write some fun mod code...
