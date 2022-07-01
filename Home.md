@@ -5,6 +5,11 @@ I'm going to attempt to keep this pretty freeform and open to the public, so ple
 If you're brand new to Ballistica, head over to the [README](https://github.com/efroemling/ballistica/blob/master/README.md) for an introduction. Otherwise you're in the right place.
 # News:
 
+## Workspaces
+July 1, 2022
+
+The new 1.7 workspaces functionality is finally live. This includes both the simple web editing front end and the `bacloud` command line tool for interacting with them from a computer. See the docs [here](https://github.com/efroemling/ballistica/wiki/Workspaces) and please holler if you run into any issues. My next priority will be getting 1.7 builds pushed out to Google Play, etc. so that people don't need to grab test builds to play with this stuff.
+
 ## Python 3.10
 June 1, 2022
 
