@@ -20,6 +20,9 @@
 <br><img src="https://files.ballistica.net/images/wiki/workspace_activated.jpg" width="50%" height="50%"><br>Success! The game is now syncing our workspace every time it launches, meaning we can edit the workspace online and simply re-launch the game to see the effects.
 
 4) Now let's add some code to our workspace so it actually does something. Navigate to the workspace we just created and tap "Add Files/Folders" which should give us some options for things to add to the workspace.
-<br><img src="https://files.ballistica.net/images/wiki/plugin_template.png" width="50%" height="50%"><br>Ok, let's create a plugin. Plugins are special classes that can be automatically detected and loaded by the game. Look for the plugin template option, give it a name like `myplugin.py`, and hit 'create'.
+<br><img src="https://files.ballistica.net/images/wiki/plugin_template.png" width="50%" height="50%"><br>Ok, let's create a plugin. Plugins are special classes that can be automatically detected and loaded by the game, which provides a convenient launching point for mods to do whatever they want to do. So look for the plugin template option, give it a name like `myplugin.py`, and hit 'create'.
+
+5) You should now see that there is a single file in your workspace. Poke 'Edit' and let's take a look at it.
+<br><img src="https://files.ballistica.net/images/wiki/code_editor.png" width="50%" height="50%"><br>Aaaaand here's our shiny new plugin. You can see it is just a simple class that prints a message to the screen when the app reaches the 'running' state. There are also a few [ba_meta](https://github.com/efroemling/ballistica/wiki/Meta-Tag-System) tags which are used by the game to locate things like plugins.
 
 (under construction)
