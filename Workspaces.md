@@ -10,7 +10,10 @@
 1) To use workspaces you will need a 'V2' game account, also called a 'Ballistica Account' or a 'BombSquad Account'. In the future, some existing account types such as 'Google Play' will be updated to support V2 features, but for now you need to create a fresh account. Go to https://ballistica.net to create an account using an email address and password. You can then use that account to sign in on any platform where 1.7 is available. And unlike with old 'device accounts', you will never lose your account if you wipe or lose your device.<br>
 <img src="https://files.ballistica.net/images/wiki/ballistica_net_create_account.png" width="50%" height="50%">
 
-2) Once you've created a V2 account, grab any copy of the game (version 1.7.3 or newer) and sign in with that account in the Account section.
+2) Once you've created a V2 account, launch any copy of the game (version 1.7.3 or newer) and sign in with that account in the Account section.
 <img src="https://files.ballistica.net/images/wiki/bombsquad_account.jpg" width="50%" height="50%">
+
+3) Now that we're signed in to the game our shiny new V2 account, let's make our workspace. Go ahead and close the game and go back to https://ballistica.net. You are probably still signed in there too with your new account, but go ahead and do so if not. Once you are signed in you should see a 'workspaces' link leading to a page allowing you to manage workspaces and assign one to be synced with your account. Go ahead and create a new workspace and set it to be synced.
+<br><img src="https://files.ballistica.net/images/wiki/workspaces_page.png" width="50%" height="50%"><br>You should see something like this.
 
 (under construction)
