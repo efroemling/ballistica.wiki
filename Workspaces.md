@@ -16,4 +16,7 @@
 3) Now that we're signed in to the game our shiny new V2 account, let's make our workspace. Go ahead and close the game and go back to https://ballistica.net. You are probably still signed in there too with your new account, but go ahead and do so if not. Once you are signed in you should see a 'workspaces' link leading to a page allowing you to manage workspaces and assign one to be synced with your account. Go ahead and create a new workspace and set it to be synced.
 <br><img src="https://files.ballistica.net/images/wiki/workspaces_page.png" width="50%" height="50%"><br>You should see something like this.
 
+4) Now launch the game. If everything is set up correctly you should see a "Workspace1 activated" message as the game logs us in and fetches our workspace.
+<br><img src="https://files.ballistica.net/images/wiki/workspace_activated.jpg" width="50%" height="50%"><br>Success! The game is now syncing our workspace every time it launches, meaning we can edit the workspace online and simply re-launch the game to see the effects.
+
 (under construction)
