@@ -19,4 +19,7 @@
 4) Now launch the game. If everything is set up correctly you should see a "Workspace1 activated" message as the game logs us in and fetches our workspace.
 <br><img src="https://files.ballistica.net/images/wiki/workspace_activated.jpg" width="50%" height="50%"><br>Success! The game is now syncing our workspace every time it launches, meaning we can edit the workspace online and simply re-launch the game to see the effects.
 
+4) Now let's add some code to our workspace so it actually does something. Navigate to the workspace we just created and tap "Add Files/Folders" which should give us some options for things to add to the workspace.
+<br><img src="https://files.ballistica.net/images/wiki/plugin_template.png" width="50%" height="50%"><br>Ok, let's create a plugin. Plugins are special classes that can be automatically detected and loaded by the game. Look for the plugin template option, give it a name like `myplugin.py`, and hit 'create'.
+
 (under construction)
