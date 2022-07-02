@@ -31,7 +31,7 @@ Let's start with the standard 'print something on the screen' tutorial. Here we 
 8) So, now that our plugin has been detected and activated, let's restart the game one more time and see what we get...
 <br>![hello from plugin](https://files.ballistica.net/images/wiki/hello_from_plugin.jpg)<br>Hey look, it's our plugin!!!
 
-Well, that's pretty much it for the basics. Now we can edit code in our workspace and re-launch the game to run it. To demonstrate this, try changing the screen-message to say something different. Press 'Save' in the editor (or the Command-S or Control-S keys) and then re-launch the game and you should see your newly edited message.
+Well, that's pretty much it for the basics. Now we can edit code in our workspace and re-launch the game to run it. To demonstrate this, try changing the screen-message to say something different. Press 'Save' in the editor (or Command-S / Control-S) and then re-launch the game and you should see your newly edited message.
 
 Once you've got the basics down, the next step is to actually write some fun mod code, but that will be covered elsewhere...
 
