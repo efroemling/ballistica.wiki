@@ -2,7 +2,7 @@
 
 ## Key Features
 - Easy to use. Workspaces allow you to get started writing mods using nothing but a copy of the game and a web browser.
-- Offline support. You are not limited to simple browser based editing, however. You can use the `becloud` tool to sync workspaces between their account and a computer, allowing them to use their own editors/IDEs, store their work in git, etc.
+- Offline support. You are not limited to simple browser based editing, however. You can use the [bacloud](#offline-editing-with-bacloud) tool to sync workspaces between their account and a computer, allowing them to use their own editors/IDEs, store their work in git, etc.
 - Identical behavior on all platforms. No more learning platform-specific directories and behaviors when trying to install mods.
 - A solid foundation we can build on. In the future it could be possible to automatically host cloud servers using workspaces, easily run checks and tests on workspace code, or easily share workspaces with friends or the world.
 
@@ -37,4 +37,26 @@ Well, that's pretty much it for the basics. Now we can edit code in our workspac
 Once you've got the basics down, the next step is to actually write some fun mod code, but that will be covered elsewhere...
 
 ## Offline Editing With 'bacloud'
-(under construction) 
+While the online workspace editor is convenient for simple modding purposes, you may prefer working on your own computer so you can use a fancy IDE, so you can manage your workspace via git, etc. That's where `bacloud` comes in.
+
+`bacloud` is a command line tool included as part of this repo which lets you interact with cloud functionality from your computer. To use it, you will need to go through at least part of the [Getting Started](https://github.com/efroemling/ballistica/wiki/Getting-Started) process so that you have the correct version of Python and some pip modules installed.
+
+Once your environment is set up correctly, you should be able to open a terminal, cd to your copy of this repo, type `tools/bacloud`, and see something like the following:<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud.png)
+
+As you can see, `bacloud` provides a simple hierarchy of groups and commands. One of those is `workspace`. To learn more, we can run `tools/bacloud workspace` which will show us this:<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud_workspace.png)
+
+You can see there are a few workspace commands we can use to do things like list, download, or upload workspaces. So, for example, to list workspaces, we would run `tools/bacloud workspace list`. However, if we try that now, we'll see one big problem: the `bacloud` tool is not logged in:<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud_not_logged_in.png)
+
+We can see in the top level command list above there is a `login` command. Let's do that. Run `tools/bacloud login` and it should pop up a web browser allowing us to sign in with our V2 account, similar to how BombSquad itself works. Once we're logged in, we should be able to run `tools/bacloud workspace list` again and this time see some results (assuming we have created one or more workspaces already on ballistica.net):<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud_workspace_list.png)
+
+From here is is pretty simple. We can use the `get` or `put` commands to quickly sync workspaces back and forth between our computer and the cloud. So let's try that.
+
+Let's pull our workspace down to our Desktop folder. To do this, we run `tools/bacloud workspace get Workspace1 ~/Desktop`<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud_workspace_get.png)
+
+We should now have a copy of the workspace on our computer. Let's make some change to it by editing the local files (perhaps edit the screenmessage() string again) and then push the whole thing back to the cloud by running `tools/bacloud workspace put ~/Desktop/Workspace1`<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud_workspace_put.png)
+
+Now if you launch the game you should see the updated screenmessage (provided Workspace1 is active). You should also be able to go to the online code editor and see the change we just pushed.
+
+That's pretty much it! You can now work purely offline and just run a `bacloud workspace put` command whenever you want to see your changes in the game, or whatever sort of workflow works for you.
+
+Enjoy!
