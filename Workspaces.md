@@ -7,6 +7,8 @@
 - A solid foundation for additional features. In the future it could be possible to automatically host cloud servers using your workspaces, easily run checks and tests on your code, or easily share workspaces with friends or the public.
 
 ## 'Hello World' Example
+Let's start with the standard 'print something on the screen' tutorial. Here we go.
+
 1) To use workspaces you will need a 'V2' game account, also called a 'Ballistica Account' or a 'BombSquad Account'. In the future, some existing account types such as 'Google Play' will be updated to support V2 features, but for now you may need to create a fresh account. Go to https://ballistica.net to create an account using an email address and password. You can then use that account to sign in on any platform (as long as you are running version 1.7.3 or newer). Unlike with old 'device accounts', you will never lose your account if you wipe or lose your device.<br>
 <img src="https://files.ballistica.net/images/wiki/ballistica_net_create_account.png" width="60%" height="60%">
 
