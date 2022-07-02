@@ -45,7 +45,7 @@ Once your environment is set up correctly, you should be able to open a terminal
 
 As you can see, `bacloud` provides a simple hierarchy of groups and commands. One of those is `workspace`. To learn more, we can run `tools/bacloud workspace` which will show us this:<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud_workspace.png)
 
-You can see there are a few workspace commands we can use for listing, getting, or putting workspaces. So, for example, to list workspaces, we would run `tools/bacloud workspace list`. However, if we try that now, we'll see one big problem: the `bacloud` tool is not logged in.<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud_not_logged_in.png)
+You can see there are a few workspace commands we can use for listing, getting, or putting workspaces. So, for example, to list our workspaces, we would run `tools/bacloud workspace list`. However, if we try that now, we'll see one big problem: the `bacloud` tool is not logged in.<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud_not_logged_in.png)
 
 We can see in the top level command list above there is a `login` command. Let's do that. Run `tools/bacloud login` and it should pop up a web browser allowing us to sign in with our V2 account, similar to how BombSquad itself works. Once we're logged in, we should be able to run `tools/bacloud workspace list` again and this time see some results (assuming we have created one or more workspaces already on [ballistica.net](https://ballistica.net/workspaces)):<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud_workspace_list.png)
 
