@@ -13,7 +13,7 @@ Let's start with the standard 'print something on the screen' tutorial. Here we 
 <img src="https://files.ballistica.net/images/wiki/ballistica_net_create_account.png" width="60%" height="60%">
 
 2) Once you've created a V2 account, launch any copy of the game (version 1.7.3 or newer) and sign in with that account in the Account section.
-<img src="https://files.ballistica.net/images/wiki/bombsquad_account.jpg" width="60%" height="60%">
+<img src="https://files.ballistica.net/images/wiki/bombsquad_account.jpg" width="100%" height="100%">
 
 3) Now that we're signed in to our shiny new V2 account in-game, let's make our workspace. Go ahead and close the game and go back to https://ballistica.net. You are probably still signed in there too with your new account, but go ahead and sign in if you are not. Once you are signed in you should see a 'workspaces' link leading to a page allowing you to manage workspaces. Go ahead and create a new workspace and set it as the active synced one for your account.
 <br><img src="https://files.ballistica.net/images/wiki/workspaces_page.png" width="60%" height="60%"><br>You should see something like this.
