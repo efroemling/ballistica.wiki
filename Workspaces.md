@@ -55,8 +55,8 @@ Let's pull our workspace down to our Desktop folder. To do this, we run `tools/b
 
 We should now have a copy of the workspace on our computer. Let's make some change to it by editing the local files (perhaps edit the screenmessage() string again) and then push the whole thing back to the cloud by running `tools/bacloud workspace put ~/Desktop/Workspace1`<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud_workspace_put.png)
 
-Now if you launch the game you should see the updated screenmessage (provided Workspace1 is active). You should also be able to go to the online code editor and see the change we just pushed.
+Now if we launch the game we should see the updated screenmessage (provided Workspace1 is active). We should also be able to go to the online code editor and see the change we just pushed.
 
-That's pretty much it! You can now work purely offline and just run a `bacloud workspace put` command whenever you want to see your changes in the game, or whatever sort of workflow works for you.
+That's pretty much it! You can now work purely offline and just run a `bacloud workspace put` command whenever we want to see your changes in the game, or whatever sort of workflow works for you.
 
 Enjoy!
