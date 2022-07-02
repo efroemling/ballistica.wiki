@@ -37,7 +37,7 @@ Well, that's pretty much it for the basics. Now we can edit code in our workspac
 Once you've got the basics down, the next step is to actually write some fun mod code, but that will be covered elsewhere...
 
 ## Offline Editing With 'bacloud'
-While the online workspace editor is convenient for simple modding purposes, you may prefer working on a computer so you can use fancy code editing software, manage your workspace code via git, etc. That's where `bacloud` comes in.
+While the online workspace editor is convenient for simple modding purposes, you may prefer working on a computer so you can use a fancy code editor, manage your workspace code via git, etc. That's where `bacloud` comes in.
 
 `bacloud` is a command line tool included as part of this repo which lets you interact with Ballistica cloud functionality. To use it, you will need to go through at least part of the [Getting Started](https://github.com/efroemling/ballistica/wiki/Getting-Started) process so that you have the correct version of Python and some pip modules installed.
 
