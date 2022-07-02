@@ -14,7 +14,7 @@ Let's start with the standard 'print something on the screen' tutorial.
 2) Once you've created a V2 account, launch any copy of the game (version 1.7.3 or newer) and sign in with that account in the Account section.<br>![account page](https://files.ballistica.net/images/wiki/bombsquad_account.jpg)
 
 
-3) Now that we're signed in to our shiny new V2 account in-game, let's create our workspace. Go ahead and close the game and go back to https://ballistica.net. You are probably still signed in there too with your new account, but go ahead and sign in if you are not. Once you are signed in you should see a 'workspaces' link leading to a page allowing you to manage workspaces. Go ahead and create a new workspace and set it as the active synced one for your account.<br>![workspaces page](https://files.ballistica.net/images/wiki/workspaces_page.png)
+3) Now that we're signed in to our shiny new V2 account in-game, let's create our workspace. Close the game and go back to https://ballistica.net. You are probably still signed in with your new account there, but sign in again if not. Once you are signed in, go to the 'workspaces', create a new workspace, and set it as the active one for your account.<br>![workspaces page](https://files.ballistica.net/images/wiki/workspaces_page.png)
 
 4) Now launch the game. If everything is set up correctly you should see a "Workspace1 activated" message as the game logs us in and fetches our workspace.<br>![workspace activated](https://files.ballistica.net/images/wiki/workspace_activated.jpg)<br>Success! The game is now syncing our workspace every time it launches, meaning we can edit the workspace online and simply re-launch the game to see the effects.
 
