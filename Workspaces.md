@@ -27,10 +27,10 @@ Let's start with the standard *print something on the screen* tutorial.
 
 7) Now launch the game again. You should get the same 'Workspace1 activated.' message, except this time the game should follow it up with a 'New plugin(s) found' message moments later when it finishes scanning for plugins and finds our new one. Whenever the game finds new plugins, it sets them to be active, but they will not actually run until the next time the game launches.<br>![plugins detected](https://files.ballistica.net/images/wiki/plugins_detected.jpg)
 
-8) As a side note, you can also activate or deactivate plugins from Settings->Advanced->Plugins if you want to turn individual ones off or on later (as seen below).<br>![plugin settings](https://files.ballistica.net/images/wiki/plugin_settings.jpg)
-
-9) So, now that our plugin has been detected and activated, let's restart the game one more time and see what we get...
+8) So, now that our new plugin has been detected, let's restart the game one more time and see what we get...
 <br>![hello from plugin](https://files.ballistica.net/images/wiki/hello_from_plugin.jpg)<br>Hey look, it's our plugin!!!
+
+9) As a side note, it is possible to deactivate plugins from `Settings -> Advanced -> Plugins` if we want to turn individual ones off later without deleting them from our workspace.<br>![plugin settings](https://files.ballistica.net/images/wiki/plugin_settings.jpg)
 
 Well, that's pretty much it for the basics. Now we can edit code in our workspace and re-launch the game to run it. To demonstrate this, try changing the screen-message to say something different. Press 'Save' in the editor (or Command-S / Control-S) and then re-launch the game and you should see your newly edited message.
 
