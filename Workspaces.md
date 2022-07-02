@@ -2,14 +2,14 @@
 
 ## Key Features
 - Easy to use. Workspaces allow you to get started writing mods using nothing but a copy of the game and a web browser.
-- Flexible. More advanced modders can use the `becloud` tool to sync workspaces between their account and a computer, allowing them to use their own editors/IDEs, store their work in git, etc.
+- Offline support. You are not limited to simple browser based editing, however. You can use the `becloud` tool to sync workspaces between their account and a computer, allowing them to use their own editors/IDEs, store their work in git, etc.
 - Identical behavior on all platforms. No more learning platform-specific directories and behaviors when trying to install mods.
-- A solid foundation for additional features. In the future it could be possible to automatically host cloud servers using your workspaces, easily run checks and tests on your code, or easily share workspaces with friends or the public.
+- A solid foundation we can build on. In the future it could be possible to automatically host cloud servers using workspaces, easily run checks and tests on workspace code, or easily share workspaces with friends or the world.
 
 ## 'Hello World' Example
-Let's start with the standard 'print something on the screen' tutorial. Here we go.
+Let's start with the standard 'print something on the screen' tutorial.
 
-1) To use workspaces you will need a 'V2' game account, also called a 'Ballistica Account' or a 'BombSquad Account'. In the future, some existing account types such as 'Google Play' will be updated to support V2 features, but for now you may need to create a fresh account. Go to https://ballistica.net to create an account using an email address and password. You can then use that account to sign in on any platform (as long as you are running version 1.7.3 or newer). Unlike with old 'device accounts', you will never lose your account if you wipe or lose your device.<br>![create account](https://files.ballistica.net/images/wiki/ballistica_net_create_account.png)
+1) To use workspaces, you will need a 'V2' game account, also called a 'Ballistica Account' or a 'BombSquad Account'. In the future, some existing account types such as 'Google Play' will be updated to support V2 features, but for now you may need to create a fresh account. Go to https://ballistica.net to create an account using an email address and password. You can then use that account to sign in on any platform (as long as you are running version 1.7.3 or newer). Unlike with old 'device accounts', you will never lose your account if you wipe or lose your device.<br>![create account](https://files.ballistica.net/images/wiki/ballistica_net_create_account.png)
 
 2) Once you've created a V2 account, launch any copy of the game (version 1.7.3 or newer) and sign in with that account in the Account section.<br>![account page](https://files.ballistica.net/images/wiki/bombsquad_account.jpg)
 
