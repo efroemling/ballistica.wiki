@@ -9,21 +9,12 @@
 ## 'Hello World' Example
 Let's start with the standard 'print something on the screen' tutorial. Here we go.
 
-1) To use workspaces you will need a 'V2' game account, also called a 'Ballistica Account' or a 'BombSquad Account'. In the future, some existing account types such as 'Google Play' will be updated to support V2 features, but for now you may need to create a fresh account. Go to https://ballistica.net to create an account using an email address and password. You can then use that account to sign in on any platform (as long as you are running version 1.7.3 or newer). Unlike with old 'device accounts', you will never lose your account if you wipe or lose your device.<br>
-<p align="center">
-<img src="https://files.ballistica.net/images/wiki/ballistica_net_create_account.png" width="80%" height="80%" align="center">
-</p>
+1) To use workspaces you will need a 'V2' game account, also called a 'Ballistica Account' or a 'BombSquad Account'. In the future, some existing account types such as 'Google Play' will be updated to support V2 features, but for now you may need to create a fresh account. Go to https://ballistica.net to create an account using an email address and password. You can then use that account to sign in on any platform (as long as you are running version 1.7.3 or newer). Unlike with old 'device accounts', you will never lose your account if you wipe or lose your device.<br>![create account](https://files.ballistica.net/images/wiki/ballistica_net_create_account.png)
 
-2) Once you've created a V2 account, launch any copy of the game (version 1.7.3 or newer) and sign in with that account in the Account section.<br>
-<p align="center">
-<img src="https://files.ballistica.net/images/wiki/bombsquad_account.jpg" width="70%" height="70%">
-</p>
+2) Once you've created a V2 account, launch any copy of the game (version 1.7.3 or newer) and sign in with that account in the Account section.<br>![account page](https://files.ballistica.net/images/wiki/bombsquad_account.jpg)
 
-3) Now that we're signed in to our shiny new V2 account in-game, let's make our workspace. Go ahead and close the game and go back to https://ballistica.net. You are probably still signed in there too with your new account, but go ahead and sign in if you are not. Once you are signed in you should see a 'workspaces' link leading to a page allowing you to manage workspaces. Go ahead and create a new workspace and set it as the active synced one for your account.
-<br>
-<p align="center">
-<img src="https://files.ballistica.net/images/wiki/workspaces_page.png" width="70%" height="70%">
-</p>
+
+3) Now that we're signed in to our shiny new V2 account in-game, let's make our workspace. Go ahead and close the game and go back to https://ballistica.net. You are probably still signed in there too with your new account, but go ahead and sign in if you are not. Once you are signed in you should see a 'workspaces' link leading to a page allowing you to manage workspaces. Go ahead and create a new workspace and set it as the active synced one for your account.<br>![workspaces page](https://files.ballistica.net/images/wiki/workspaces_page.png)
 
 4) Now launch the game. If everything is set up correctly you should see a "Workspace1 activated" message as the game logs us in and fetches our workspace.<br><p align="center"><img src="https://files.ballistica.net/images/wiki/workspace_activated.jpg" width="70%" height="70%"></p>Success! The game is now syncing our workspace every time it launches, meaning we can edit the workspace online and simply re-launch the game to see the effects.
 
@@ -40,7 +31,7 @@ Let's start with the standard 'print something on the screen' tutorial. Here we 
 8) So, now that our plugin has been detected and activated, let's restart the game one more time and see what we get...
 <br><p align="center"><img src="https://files.ballistica.net/images/wiki/hello_from_plugin.jpg" width="70%" height="70%"></p>Hey look, it's our plugin!!!
 
-Well, that's pretty much it for the basics. Now we can edit code in our workspace and re-launch the game to run it. As a test, try changing the screen-message to say something different. Press 'Save' in the editor (or the Command-S or Control-S keys) and then re-launch the game and you should see your newly edited message.
+Well, that's pretty much it for the basics. Now we can edit code in our workspace and re-launch the game to run it. To demonstrate this, try changing the screen-message to say something different. Press 'Save' in the editor (or the Command-S or Control-S keys) and then re-launch the game and you should see your newly edited message.
 
 Once you've got the basics down, the next step is to actually write some fun mod code, but that will be covered elsewhere...
 
