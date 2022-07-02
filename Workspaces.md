@@ -36,7 +36,7 @@ Let's start with the standard 'print something on the screen' tutorial. Here we 
 
 Well, that's pretty much it for the basics. Now we can edit code in our workspace and re-launch the game to run it. As a test, try changing the screen-message to say something different. Press 'Save' in the editor (or the Command-S or Control-S keys) and then re-launch the game and you should see your newly edited message.
 
-Once you've got the basics down, the next step is to actually write some fun mod code...
+Once you've got the basics down, the next step is to actually write some fun mod code, but that will be covered elsewhere...
 
 ## Offline Editing With 'bacloud'
 (under construction) 
