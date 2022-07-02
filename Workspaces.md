@@ -32,7 +32,7 @@ Let's start with the standard *print something on the screen* tutorial.
 
 9) As a side note, it is possible to deactivate plugins from `Settings -> Advanced -> Plugins` if we want to turn individual ones off later without deleting them from our workspace.<br>![plugin settings](https://files.ballistica.net/images/wiki/plugin_settings.jpg)
 
-Well, that's pretty much it for the basics. Now we can edit code in our workspace and re-launch the game to run it. To demonstrate this, try changing the screen-message to say something different. Press 'Save' in the editor (or Command-S / Control-S) and then re-launch the game and you should see your newly edited message.
+Well, that's pretty much it for the basics. Now we can edit code in our workspace and re-launch the game to run it. To demonstrate this, try changing the `ba.screenmessage()` call to say something different. Press 'Save' in the editor (or Command-S / Control-S) and then re-launch the game and you should see your newly edited message.
 
 Once you've got the basics down, the next step is to actually write some fun mod code, but that will be covered elsewhere...
 
