@@ -16,7 +16,7 @@ Let's start with the standard *print something on the screen* tutorial.
 
 3) Now that we're signed in to our shiny new V2 account in-game, let's create our workspace. Close the game and go back to https://ballistica.net. You are probably still signed in with your new account there, but sign in again if not. Once you are signed in, go to the 'workspaces' page, create a new workspace, and set it as the active one for your account.<br>![workspaces page](https://files.ballistica.net/images/wiki/workspaces_page.png)
 
-4) Now launch the game. If everything is set up correctly you should see a "Workspace1 activated" message as the game logs us in and fetches our workspace.<br>![workspace activated](https://files.ballistica.net/images/wiki/workspace_activated.jpg)<br>Success! The game is now syncing our workspace every time it launches, meaning we can edit the workspace online and simply re-launch the game to see our changes.
+4) Now launch the game. If everything is set up correctly you should see a "Workspace1 activated" message as the game logs us in and fetches our workspace.<br>![workspace activated](https://files.ballistica.net/images/wiki/workspace_activated.jpg)<br>Success! The game is now syncing our workspace to itself every time it launches, meaning we can edit the workspace online and simply re-launch the game to see our changes.
 
 4) Now let's add some code to our workspace so it actually does something. Close the game again, go back to the web browser, navigate to the workspace we just created, and tap "Add Files/Folders" which should give us some options for things to add to the workspace.
 
