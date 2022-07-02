@@ -19,7 +19,7 @@ Let's start with the standard 'print something on the screen' tutorial. Here we 
 <br><img src="https://files.ballistica.net/images/wiki/workspaces_page.png" width="60%" height="60%"><br>You should see something like this.
 
 4) Now launch the game. If everything is set up correctly you should see a "Workspace1 activated" message as the game logs us in and fetches our workspace.
-<br><img src="https://files.ballistica.net/images/wiki/workspace_activated.jpg" width="50%" height="50%"><br>Success! The game is now syncing our workspace every time it launches, meaning we can edit the workspace online and simply re-launch the game to see the effects.
+<br><img src="https://files.ballistica.net/images/wiki/workspace_activated.jpg" width="60%" height="60%"><br>Success! The game is now syncing our workspace every time it launches, meaning we can edit the workspace online and simply re-launch the game to see the effects.
 
 4) Now let's add some code to our workspace so it actually does something. Navigate to the workspace we just created and tap "Add Files/Folders" which should give us some options for things to add to the workspace.
 <br><img src="https://files.ballistica.net/images/wiki/plugin_template.png" width="60%" height="60%"><br>Ok, let's create a plugin. Plugins are special classes that can be automatically detected and loaded by the game, which provides a convenient launching point for mods to do whatever they want to do. So look for the plugin template option, give it a name like `myplugin.py`, and hit 'create'.
@@ -27,7 +27,7 @@ Let's start with the standard 'print something on the screen' tutorial. Here we 
 5) You should now see that there is a single file in your workspace. Poke 'Edit' and let's take a look at it.
 <br><img src="https://files.ballistica.net/images/wiki/code_editor.png" width="60%" height="60%"><br>Aaaaand here's the code for our shiny new plugin. You can see it is just a simple class that prints a message to the screen when the app reaches the 'running' state. There are also a few [ba_meta](https://github.com/efroemling/ballistica/wiki/Meta-Tag-System) tags which are used by the game to locate things like plugins.
 
-6) Now launch the game again. You should get the same 'Workspace1 activated.' message, except this time the game should follow it up with a 'New plugin(s) found' message moments later when it finishes scanning for plugins and finds our new one. Whenever the game finds new plugins, it sets them to be active, but they will not actually run until the next time the game launches.
+6) Now launch the game again. You should get the same 'Workspace1 activated.' message, except this time the game should follow it up with a 'New plugin(s) found' message moments later when it finishes scanning for plugins and finds our new one. Whenever the game finds new plugins, it sets them to be active, but they will not actually run until the next time the game launches.<br><img src="https://files.ballistica.net/images/wiki/plugins_detected.jpg" width="60%" height="60%"><br>
 
 7) As a side note, you can also activate or deactivate plugins from Settings->Advanced->Plugins if you want to turn individual ones off or on later (as seen below).<br><img src="https://files.ballistica.net/images/wiki/plugin_settings.jpg" width="60%" height="60%">
 
