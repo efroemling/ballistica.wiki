@@ -32,7 +32,7 @@ Let's start with the standard 'print something on the screen' tutorial. Here we 
 7) As a side note, you can also activate or deactivate plugins from Settings->Advanced->Plugins if you want to turn individual ones off or on later (as seen below).<br><img src="https://files.ballistica.net/images/wiki/plugin_settings.jpg" width="60%" height="60%">
 
 8) So, now that our plugin has been detected and activated, let's restart the game one more time and see what we get...
-<br><img src="https://files.ballistica.net/images/wiki/hello_from_plugin.jpg" width="60%" height="60%"><br>That's our plugin!!!
+<br><img src="https://files.ballistica.net/images/wiki/hello_from_plugin.jpg" width="60%" height="60%"><br>Hey look, it's our plugin!!!
 
 Well, that's pretty much it for the basics. Now we can edit code in our workspace and re-launch the game to run it. As a test, try changing the screen-message to say something different. Press 'Save' in the editor and re-launch the game and you should see your new message.
 
