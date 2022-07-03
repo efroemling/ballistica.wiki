@@ -56,7 +56,7 @@ The engine and tools require installing a few Python packages, and working in a 
 ### Wrapping Up
 * At this point, no matter the platform, you should have a working Unix terminal, and typing `which python3.10` should show you the path to a working Python binary.
 * Clone the Ballistica repo: `git clone https://github.com/efroemling/ballistica.git` (or with ssh: `git clone git@github.com:efroemling/ballistica.git`)
-* Now `cd ballistica` to jump into the project root. Tools and commands should always be run from the project root unless they state otherwise.
+* Now `cd ballistica` to jump into the project root. Some tools and commands expect to be run from the project root, so it is generally a good idea to do so if you are unsure.
 * Lastly, install Python modules used by the engine and tools. To list them, run `tools/pcommand list_pip_reqs`. To install them, run `tools/pcommand install_pip_reqs`. If you set up a [virtual environment](#optional-set-up-a-python-virtual-environment) above, make sure it is active before doing this.
 * You should now be ready to go 👍.
 
