@@ -1,5 +1,9 @@
 **Workspaces** is one of the main new features in Ballistica/BombSquad 1.7. Workspaces are virtual directories associated with your game account where you can place mod scripts. These directories will then be automatically synced to any device where you sign in, allowing you to set up sets of mods that you can easily use anywhere the game runs.
 
+Contents:
+- [Hello World Example](#hello-world-example)
+- [Offline Editing With bacloud](#offline-editing-with-bacloud)
+
 ## Key Features
 - Simplicity. Workspaces allow you to get started writing mods using nothing but a copy of the game and a web browser.
 - Offline support. For more advanced use cases you can use the [bacloud](#offline-editing-with-bacloud) tool to sync workspaces between their account and a computer, allowing you to use your own code editing environments, manage your workspaces with git, etc.
