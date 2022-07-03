@@ -53,7 +53,7 @@ You can see there are a few workspace commands we can use for listing, getting, 
 
 Let's fix that. We can see in the top level command list above there is a `login` command. Let's do that. Run `tools/bacloud login` and it should pop up a web browser allowing us to sign in with our V2 account, similar to how BombSquad itself works. Once we're logged in, we should be able to run `tools/bacloud workspace list` again and this time see some results (assuming we have created one or more workspaces already on [ballistica.net](https://ballistica.net/workspaces)):<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud_workspace_list.png)
 
-From here is is pretty simple. We can use the `get` or `put` commands to quickly sync workspaces back and forth between our computer and the cloud. So let's try that.
+From here it is pretty simple. We can use the `get` or `put` commands to quickly sync workspaces back and forth between our computer and the cloud. So let's try that.
 
 Let's pull our workspace down to our Desktop folder. To do this, we run `tools/bacloud workspace get Workspace1 ~/Desktop`<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud_workspace_get.png)
 
