@@ -46,7 +46,7 @@ While the online workspace editor is convenient for simple modding purposes, you
 
 `bacloud` is a command line tool included as part of this repo which lets you interact with Ballistica cloud functionality. It is a pretty simple Python script that makes web requests to ballistica.net on your behalf. To use it, you will need to go through at least part of the [Getting Started](https://github.com/efroemling/ballistica/wiki/Getting-Started) process so that you have the correct version of Python and some pip modules installed.
 
-Once your environment is set up correctly, you should be able to open a terminal, cd to your copy of this repo, type `tools/bacloud` and press return, and see something like this:<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud.png)
+Once your environment is set up correctly, you should be able to open a terminal, cd to your copy of this repo, type `tools/bacloud` and press return, and get something like this:<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud.png)
 
 As you can see, `bacloud` provides a simple hierarchy of groups and commands. One of those is `workspace`. To learn more, we can run `tools/bacloud workspace` which will show us this:<br>![bacloud](https://files.ballistica.net/images/wiki/bacloud_workspace.png)
 
