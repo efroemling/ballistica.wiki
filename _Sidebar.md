@@ -2,6 +2,8 @@
 
 [[Getting Started]]
 
+[[Modding Guide]]
+
 [[Contributing]]
 
 [[Roadmap]]
