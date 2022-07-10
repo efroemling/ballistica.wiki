@@ -9,7 +9,7 @@
 - Simplicity. Workspaces allow you to get started writing mods using nothing but a copy of the game and a web browser.
 - Offline support. The [bacloud](#offline-editing-with-bacloud) tool can be used to sync workspaces between your account and your computer, allowing you to use your own code editing environments, manage your workspaces with git, etc.
 - Identical behavior on all platforms. No more learning platform-specific directories and behaviors when trying to install mods.
-- A solid foundation we can build on. In the future it could be possible to automatically host cloud servers using workspaces, easily run checks and tests on workspace code, or easily share workspaces with friends or the world.
+- A solid foundation to build on. In the future it could be possible to automatically host cloud servers using workspaces, easily run checks and tests on workspace code, or easily share workspaces with friends or the world.
 
 ## 'Hello World' Example
 Let's start with the standard *print something on the screen* tutorial.
