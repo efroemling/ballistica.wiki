@@ -20,14 +20,14 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * Linux prefab binaries are currently built on Ubuntu 20.04 for x86-64 and arm64, so you will probably need that or something newer/similar.
 * You will need Python 3.10 (specifically, `python3.10` needs to be in your PATH). This version is available by default on Ubuntu 22 LTS. On earlier versions of Ubuntu you can use the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa). You can also build Python from source or try [pyenv](https://github.com/pyenv/pyenv).
   * Note that if Python 3.10 wasn't the default for your OS it is *highly* recommended to set up a Python [virtual environment](#optional-set-up-a-python-virtual-environment) to avoid errors. And there are benefits to doing so even if Python 3.10 *is* your default.
-* To install necessary dependencies on Ubuntu, run `sudo apt install python3-pip python3.10-dev python3.10-venv libopenal-dev libsdl2-dev libvorbis-dev cmake clang-format`. Other Linux distros may vary.
+* To install necessary dependencies on Ubuntu, run `sudo apt install python3-pip python3.10-dev python3.10-venv libopenal-dev libsdl2-dev libvorbis-dev cmake clang-format rsync`. Other Linux distros may vary.
 
 
 
 ### Windows
 * The workflow in Windows involves the same Unix tools as on Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) which is available in Windows 10 or newer. Follow the instructions to install WSL, and then install the Ubuntu 22.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
 * Note that as of Windows 10 build 2004 (released spring 2020) WSL version 2 is available which runs significantly faster for our purposes. Follow your instructions [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10) to upgrade your setup if you'd like (though everything should still work under WSL 1).
-* To install necessary dependencies, run `sudo apt install python3-pip python3.10 python3.10-venv cmake clang-format`
+* To install necessary dependencies, run `sudo apt install python3-pip python3.10 python3.10-venv cmake clang-format rsync`
 * If you are using an older Ubuntu you may need to add the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) to get access to Python 3.10. See Linux notes above since this is essentially the same. It is also *highly* recommended to use a [virtual environment](#optional-set-up-a-python-virtual-environment) in this case to avoid errors.
 
 ### Android
@@ -36,10 +36,10 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
   * After this type `pkg install proot && pkg install proot-distro`, after this type `proot-distro install ubuntu`.
   * Now type `proot-distro login ubuntu`. This will be your workspace.
   * Now type `apt-get install software-properties-common`. Now type `add-apt-repository ppa:deadsnakes/ppa.`
-  * Now type `apt update && apt dist-upgrade && apt install python3-pip libopenal-dev libsdl2-dev libvorbis-dev cmake git`
+  * Now type `apt update && apt dist-upgrade && apt install python3-pip libopenal-dev libsdl2-dev libvorbis-dev cmake git rsync`
 * For **Rooted** Phones:
   * After this type `apt-get install software-properties-common`. Now type `add-apt-repository ppa:deadsnakes/ppa.`
-  * Now type `sudo apt update && sudo apt dist-upgrade && sudo apt install python3-pip libopenal-dev libsdl2-dev libvorbis-dev cmake git`.
+  * Now type `sudo apt update && sudo apt dist-upgrade && sudo apt install python3-pip libopenal-dev libsdl2-dev libvorbis-dev cmake git rsync`.
 * Note: at this time, there are no 'prefab' targets to build Android versions of the game (this may be added in time), but most other pipeline functionality such as formatting and checking code should work.
 
 ### OPTIONAL: Set up a Python virtual environment.
