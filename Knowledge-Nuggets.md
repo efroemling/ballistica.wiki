@@ -441,6 +441,7 @@ def get_next_number(input: int) -> int:
     return input + 1
 ```
 Pretty simple so far. However, sometimes we can't annotate things because the names we want to use don't exist yet. Consider the following where we want to create a 'my_thingie' variable that can either point to None or a Thingie instance:
+(aside: In Python 3.10 it is now possible to rewrite `Optional[Thingie]` as `Thingie | None` but we're going to do it the old way here for the purposes of this lesson)
 ```python
 from typing import Optional
 
