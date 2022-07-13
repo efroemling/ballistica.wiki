@@ -107,7 +107,7 @@ In BombSquad 1.4.x, all scripts in the mods directory were executed at launch, w
     ```python
     """Define a simple example plugin."""
 
-    # ba_meta require api 6
+    # ba_meta require api 7
 
     from __future__ import annotations
 
@@ -123,7 +123,7 @@ In BombSquad 1.4.x, all scripts in the mods directory were executed at launch, w
     class MyPlugin(ba.Plugin):
         """My first ballistica plugin!"""
 
-        def on_app_launch(self) -> None:
+        def on_app_running(self) -> None:
             ba.screenmessage('HELLO WORLD FROM MYPLUGIN!!!!', color=(0, 1, 0))
 
     ```
