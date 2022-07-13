@@ -8,7 +8,7 @@ If you're brand new to Ballistica, head over to the [README](https://github.com/
 ## BombSquad 1.7 is Here!!!!
 July 13, 2022
 
-Here we go!
+🚀 Here we go!
 (see the [discussion](https://github.com/efroemling/ballistica/discussions/468))
 
 ## Workspaces
