@@ -341,7 +341,7 @@ One way to do this is simply to comment the code out.
 # run_extra_expensive_debug_tests()
 ```
 
-The problem with this is that the code will not be type-checked. Also, commented-out code looks like it is no longer needed and tends to get deleted during tidying passes. So this is not ideal.
+The problem with this is that the code will not be type-checked. Also, commented-out code looks like it is no longer needed and is easy to accidentally delete during tidying passes. So this is not ideal.
 
 A better way is to disable it explicitly with code:
 ```python
