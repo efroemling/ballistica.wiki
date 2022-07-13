@@ -578,6 +578,8 @@ Rewriting this to be type-safe using enums looks like:
 ```python
 from enum import Enum
 
+from typing_extensions import assert_never
+
 class SpawnPos(Enum):
     TOP_LEFT = 'tl'
     TOP_RIGHT = 'tr'
@@ -594,7 +596,7 @@ def spawn_bomb(where: SpawnPos) -> None:
     elif where is SpawnPos.BOTTOM_RIGHT:
         pos = (-10, 0, 10)
     else:
-        raise ValueError(f'Invalid where: {where}')
+        assert_never(where))
     do_spawn_bomb_at_position(pos)
 
 # This time around, the error on the second line gets picked up
@@ -603,6 +605,8 @@ spawn_bomb(SpawnPos.TOP_LEFT)
 spawn_bomb(SpawnPos.CENTER_LEFT)  # OOPS; not a valid value (says Mypy).
 ```
 Now `make check` should ensure that all calls to spawn_bomb() are getting passed valid SpawnPos values, so if we add or remove values from SpawnPos we can instantly see which code needs to be updated.
+
+As another nice bonus, we can also use the `assert_never()` call to ensure that we've covered all possible cases in code. The type checker can see if it is logically possible for code to reach the `assert_never(where)` line and will error if it is. This way, if we add a new SpawnPos value we'll be informed that we need to fix this code to handle the new case without having to run the code.
 
 The values associated with enums can have basic types such as int, str, etc. and can be useful when storing enums as JSON, passing them over the network, etc.
 ```python
