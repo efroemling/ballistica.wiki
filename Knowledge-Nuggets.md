@@ -359,7 +359,7 @@ if bool(False):
 ```
 This results in no more linter complaints and Mypy type-checking the code. Hooray!
 
-If linters ever get smart enough to start complaining about this, we can always implement some sort of function for this purpose that linters won't complain about; something like: `explicit_bool(value: bool) -> bool`. But our little bool(False) trick works for now.
+If linters ever get smart enough to start complaining about this, we can always implement some sort of function for this purpose that linters won't complain about; something like: `explicit_bool(value: bool) -> bool`. In fact this exact thing is done in the C++ layer. But our little bool(False) trick works for now.
 
 
 ## Beware The 'Any' Type
