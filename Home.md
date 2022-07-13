@@ -5,7 +5,7 @@ I'm going to attempt to keep this pretty freeform and open to the public, so ple
 If you're brand new to Ballistica, head over to the [README](https://github.com/efroemling/ballistica/blob/master/README.md) for an introduction. Otherwise you're in the right place.
 # News:
 
-## BombSquad 1.7 Official Release
+## BombSquad 1.7 is Here!!!!
 July 13, 2022
 
 Here we go!
