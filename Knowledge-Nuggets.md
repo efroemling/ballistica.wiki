@@ -333,7 +333,7 @@ Always remember: it is extremely important that no actual logic be affected as a
 
 
 ## Explicitly Disable Code
-Sometimes it can be handy to have code that is *never* run, even in debug builds; it is simply available to temporarily flip on if needed during debugging/testing.
+Sometimes it can be handy to have code that is *never* run, even in debug builds; it is simply available to temporarily flip on during debugging/testing or is being prepared for enabling at a later date.
 
 One way to do this is simply to comment the code out.
 ```python
