@@ -315,9 +315,12 @@ reveal_type(val)
 assert isinstance(val, int). 
 
 # Because of the above assert statement, Mypy knows val must be an int
-# if we have made it to this point in the code, so 'make mypy' will
-# show 'builtins.int' here.
+# at this point in the code, so 'make mypy' will show 'builtins.int' here.
 reveal_type(val). 
+
+# ...and this statement will be allowed. Without the above assert,
+# Mypy would trigger an error here.
+val = val + 1
 ```
 
 Another way to generate debug-only code is with Python's special \_\_debug\_\_ variable.
