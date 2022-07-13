@@ -31,7 +31,7 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
     ```python
     """Define a simple example game."""
 
-    # ba_meta require api 6
+    # ba_meta require api 7
 
     from __future__ import annotations
 
