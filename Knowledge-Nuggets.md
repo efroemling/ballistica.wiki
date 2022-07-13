@@ -151,7 +151,7 @@ Note: you can find the default one at assets/src/ba_data/python/bastd/keyboards/
   import ba
   
   if TYPE_CHECKING:
-      from typing import Tuple, Dict
+      pass
   
   
   # ba_meta export keyboard
@@ -162,7 +162,7 @@ Note: you can find the default one at assets/src/ba_data/python/bastd/keyboards/
                ('/', '%', '.', '^', '#'),
                ('(', ')', '?', '$')]
       nums = ('1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '!', '`', '~', '@')
-      pages: Dict[str, Tuple[str, ...]] = {}
+      pages: dict[str, tuple[str, ...]] = {}
   ```
 - Run `make update` and `make prefab-debug`.
 - You may want to turn on 'Always Use Internal Keyboard' in Settings->Advanced. By default the internal keyboard is only used for game controllers and the rest of the time it relies on hardware keyboards, the standard Android on-screen keyboard, etc.
@@ -243,8 +243,8 @@ To help the auto-formatter out, avoid the use of backslash \ for line continuati
   # Don't do this.
   # (running 'make format' will ignore these lines due to the '\'s)
 
-  from typing import Any, Optional, Dict, Union, Iterable, ClassVar, \
-       List, Set, Mapping, Tuple
+  from typing import Any, Final, Literal, Iterable, ClassVar, \
+       TypeVar, Callable, Mapping
 
   my_val = first_value + second_value + third_value + fourth_value \
        + fifth_value + sixth_value + seventh_value + eighth_value
@@ -252,8 +252,8 @@ To help the auto-formatter out, avoid the use of backslash \ for line continuati
   # Do this.
   # (running 'make format' will keep these lines nice and pretty for you)
   
-  from typing import (Any, Optional, Dict, Union, Iterable, ClassVar,
-                      List, Set, Mapping, Tuple)
+  from typing import (Any, Final, Literal, Iterable, ClassVar,
+                      TypeVar, Callable, Mapping)
 
   my_val = (first_value + second_value + third_value + fourth_value
             + fifth_value + sixth_value + seventh_value + eighth_value)
@@ -368,10 +368,10 @@ Once you have familiarized yourself with [checking variable types](#mypy-getting
 One common example is objects contained in a dict:
 ```python
 
-def handle_thingies(thingies: Dict):
+def handle_thingies(thingies: dict):
    # This argument declaration doesn't specify the types the 'thingies' dict
    # contains, so Mypy will consider its members to be 'Any'.
-   # If we had instead declared 'thingies: Dict[str, int]' then Mypy
+   # If we had instead declared 'thingies: dict[str, int]' then Mypy
    # would assume the dict contains string keys pointing to int values.
 
    thingie1 = thingies['first']
@@ -409,11 +409,11 @@ def handle_thingies(thingies: Dict):
    # One more tool for wrangling types is the 'cast' function in the typing module.
    # At runtime this simply returns the object passed to it, but in type checking
    # it changes the type an object is considered to be.
-   from typing import cast, List
+   from typing import cast
    child_thingies = thingies['children']
    reveal_type(child_thingies)  # <-- Once again Mypy thinks this is 'Any'.
-   casted = cast(List[Thingie], child_thingies)
-   reveal_type(casted)  # <-- Mypy says this is a List[Thingie].
+   casted = cast(list[Thingie], child_thingies)
+   reveal_type(casted)  # <-- Mypy says this is a list[Thingie].
 ```
 So the basic moral of the story is: hunt down and destroy all occurrences of 'Any' in your code and you will get the maximum benefit from type checking.
 
@@ -460,7 +460,7 @@ my_thingie: "Optional[Thingie]" = None
 class Thingie:
     pass
 ```
-Now the annotation is just a string so nothing is undefined, but the type-checker is still able to understand it. This code will work, but it makes the annotation look ugly. Luckily, because Ballistica uses Python 3.7+, we can make this cleaner by using [Postponed Evaluation of Annotations](https://www.python.org/dev/peps/pep-0563/). This essentially turns **all** annotations into strings under-the-hood, so we can write more natural looking code but still forward-declare things. This also makes things more efficient since Python doesn't have to evaluate complex annotation code such as `List[Dict[str, Optional[Thingie]]` at runtime; it simply sees that whole thing as a string. This behavior will be default in a future version of Python (3.10), but for now we have to use a [\_\_future\_\_ import](https://docs.python.org/3/library/__future__.html) to get it.
+Now the annotation is just a string so nothing is undefined, but the type-checker is still able to understand it. This code will work, but it makes the annotation look ugly. Luckily, because Ballistica uses Python 3.7+, we can make this cleaner by using [Postponed Evaluation of Annotations](https://www.python.org/dev/peps/pep-0563/). This essentially turns **all** annotations into strings under-the-hood, so we can write more natural looking code but still forward-declare things. This also makes things more efficient since Python doesn't have to evaluate complex annotation code such as `list[dict[str, Optional[Thingie]]` at runtime; it simply sees that whole thing as a string. This behavior will be default in a future version of Python (3.10), but for now we have to use a [\_\_future\_\_ import](https://docs.python.org/3/library/__future__.html) to get it.
 
 So now our code looks like:
 ```python
@@ -522,15 +522,14 @@ Using data classes, we can now write this code in a much safer manner without mu
 
 ```python
 from dataclasses import dataclass
-from typing import Tuple, List
 
 @dataclass
 class SpawnPoint:
-    position: Tuple[float, float, float]
+    position: tuple[float, float, float]
     team_id: int
-    color: Tuple[float, float, float] = (1.0, 0.0, 0.0)
+    color: tuple[float, float, float] = (1.0, 0.0, 0.0)
 
-spawn_points: List[SpawnPoint] = []
+spawn_points: list[SpawnPoint] = []
 spawn_points.append(SpawnPoint(position=(0.0, 0.0, 0.0), team_id=0)
 
 # Now running `make check` will catch all sorts of errors for us without
