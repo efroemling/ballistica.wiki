@@ -17,11 +17,12 @@ Note that this version will only be incremented once per 'official' release of t
 To specify which api-version your code targets, add the following line somewhere in your module (or in the top level \_\_init\_\_.py of a package):
 
 ```python
-# ba_meta require api 6
+# ba_meta require api 7
 ```
 
 To determine what changed between api-versions, look up version/build numbers listed below in the [ChangeLog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md):
 
+* api 7: Corresponds to Ballistica [1.7.4](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md#172-20620-2022-06-25) and newer.
 * api 6: Corresponds to Ballistica 1.5 (build 20001)
 
 ### Game Exports
