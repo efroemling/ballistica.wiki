@@ -18,7 +18,7 @@
 
 [[Python Overview]]
 
-[Python API](https://github.com/efroemling/ballistica/blob/master/docs/ba_module.md)
+[Python API](https://ballistica.net/docs)
 
 [[Native Layer Overview]]
 
