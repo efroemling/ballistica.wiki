@@ -85,7 +85,7 @@ The root project Makefile contains several targets used to check code. You can r
     Some Ballistica classes such as ba.Node, ba.Player, ba.InputDevice, and ba.Actor represent entities that can cease to 'exist' at some point independent of their Python lifecycle (as revealed through their `exists()` function). An example of this is a player disconnecting from a game; although the corresponding ba.Player objects will remain for as long as references to them remain, attempting to use them after the player has left (when `exists()` returns False) may result in errors. The following practices should be observed to minimize the chance of such problems occurring:
     1. Code that optionally accepts an 'Existable' object should use the value of `None` to represent the no-object case; it should never accept non-existing objects for that purpose. For example, the constructor for an explosion object which may or may not originate from a `ba.Player` could take a `source_player` argument with `Optional[ba.Player]` as its type. This clearly communicates to the caller (and to the static type checker) that a player is optional, which would not be the case if it only accepted only `ba.Player` and checked `exists()` at runtime.
     1. Code receiving an 'Existable' object as a function argument/etc. should assume that the object still exists, and is encouraged to use statements such as `assert obj.exists()` or simply `assert obj` to verify this. If an invalid object is passed, it is the fault of the caller and should be fixed on that end either by passing `None` or by avoiding the call. The `ba.existing()` function can be useful on the calling end for handling such cases by converting invalid objects to None.
-    1. Code passing or otherwise exposing 'Existable' objects should be written defensively if there is any chance that the object has died since it was acquired. For instance, if a `ba.Player` reference is stored at the start of a game and then passed to a function at a later time, it should be passed as `ba.existing(player)`, which will translate invalid references to `None` and inform the type system that it is now an `Optional[ba.Player]`, not simply a `ba.Player`. If, however, the player reference gets used immediately at the start of the game when it is received, it can be logically assumed that it still exists and can be passed directly (player departures are high level events on the main event loop and it can be assumed they will not happen in the middle of a continuous block of code).
+    1. Code passing or otherwise exposing 'Existable' objects should be written defensively if there is any chance that the object has died since it was acquired. For instance, if a `ba.Player` reference is stored at the start of a game and then passed to a function at a later time, it should be passed as `ba.existing(player)`, which will translate invalid references to `None` and inform the type system that it is now an `ba.Player | None`, not simply a `ba.Player`. If, however, the player reference gets used immediately at the start of the game when it is received, it can be logically assumed that it still exists and can be passed directly (player departures are high level events on the main event loop and it can be assumed they will not happen in the middle of a continuous block of code).
     ```python
     # Examples of handling 'Existable' objects properly:
 
@@ -98,7 +98,7 @@ The root project Makefile contains several targets used to check code. You can r
 
         print(f'Player name is {player.get_name()}')
 
-    def print_possible_player(player: Optional[ba.Player]) -> None:
+    def print_possible_player(player: ba.Player | None) -> None:
         """Print a player name if a player is passed."""
 
         # IF we were passed a player, we should assume they still exist.
@@ -124,16 +124,16 @@ The root project Makefile contains several targets used to check code. You can r
         ba.timer(1.0, lambda: print_possible_player(ba.existing(player)))
     ```
 1. #### Expose complete, strong types by default.
-    Ballistica's type checking makes use of Python [Generics](https://mypy.readthedocs.io/en/stable/generics.html), which means that sometimes the type checker knows more about object types than Python itself does at runtime. For instance, if an object is declared with the type `List[float]` then the type checker will prevent us from writing code that adds a string or a bool to that list. At runtime, however, all lists are simply of type `list` and Python will happily let us add anything to it. So for type checking to be effective, we need to make sure that our complete static types remain intact in as much code as possible so we don't silently do illegal stuff.
+    Ballistica's type checking makes use of Python [Generics](https://mypy.readthedocs.io/en/stable/generics.html), which means that sometimes the type checker knows more about object types than Python itself does at runtime. For instance, if an object is declared with the type `list[float]` then the type checker will prevent us from writing code that adds a string or a bool to that list. At runtime, however, all lists are simply of type `list` and Python will happily let us add anything to it. So for type checking to be effective, we need to make sure that our complete static types remain intact in as much code as possible so we don't silently do illegal stuff.
     ```python
 
     # Example of unbound generics reducing the effectiveness of type checking:
 
-    mystrings: List[str] = ['foo', 'bar']
+    mystrings: list[str] = ['foo', 'bar']
     mystrings.append(1)  # Mypy will flag this as an error as we would expect.
 
-    def add_int_to_list(targetlist: List) -> None:
-        # targetlist is an unbound generic, ie: List[Any], therefore
+    def add_int_to_list(targetlist: list) -> None:
+        # targetlist is an unbound generic, ie: list[Any], therefore
         # we can add anything to it without triggering errors.
         targetlist.append(1)
 
