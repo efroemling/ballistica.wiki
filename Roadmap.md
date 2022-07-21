@@ -31,7 +31,7 @@ This version will center on one major feature, which was originally intended for
 
 
 # Ballistica 1.9
-Plans for this version have become less defined, as much of what was written here is not a strict requirement for 2.0 and should not delay it. Basically this version will be a 'soft launch' of 2.0, getting its essential functionality and new play modes in place without making it the default yet for most players.
+I'm revising my plans for this version, as much of what I had written here before is not a strict requirement for 2.0 and should not delay it any longer. Basically this version will be a 'soft launch' of 2.0, getting its essential functionality and new play modes in place without making it the default yet for most players.
 
 ### Goals:
 - Online-centric play mode with secure cloud based servers, squads, matchmaking, ranked multiplayer, etc. (while still keeping classic modes intact)
