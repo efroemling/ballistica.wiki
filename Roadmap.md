@@ -35,10 +35,10 @@ Plans for this version have become less defined, as much of what was written her
 
 ### Goals:
 - Online-centric play mode with secure cloud based servers, squads, matchmaking, ranked multiplayer, etc. (while still keeping classic modes intact)
-- Netplay code improvements to reduce perceived lag and bandwidth usage.
+- Netplay code improvements to reduce perceived lag and bandwidth usage and allow for uncompromizing competitive online play.
 
 # Ballistica 2.0
-The big official 2.0 release will be more of a 'relaunch' than an update. It will bring together all the pieces that have been put in place over the previous versions (cloud hosting, v2 accounts, online-centric play, frictionless asset updates, more flexible modding, etc.) and make that the default experience for new players. At the same time there will be a large focus on finally releasing long-awaited ports.
+The big official 2.0 release may be more of a 'relaunch' than an update. It will bring together all the pieces that have been put in place over the previous versions (cloud hosting, v2 accounts, online-centric play, frictionless asset updates, more flexible modding, etc.) and make that the default experience. At the same time there will be a large focus on finally releasing long-awaited ports.
 
 ### Goals:
 - Make new online-centric play mode the default
