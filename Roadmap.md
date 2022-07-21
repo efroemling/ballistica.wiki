@@ -14,8 +14,8 @@ Note that if you are a mod developer, you may want to instruct your players to f
 - Adding in a basic 'host in the cloud' feature allowing anyone to spin up a private game online which friends can join. This is intended to replace the 'Google Play' connection option which was recently [discontinued](https://support.google.com/googleplay/android-developer/answer/9469745) and should allow friends to easily play together online while 2.0 is still in development.
 - Fixes for any bugs discovered since 1.5.
 
-# Ballistica 1.7 (In progress)
-(currently being rolled out with bug-fix releases as needed)
+# Ballistica 1.7 (done!)
+(though bug-fixes and porting is still ongoing)
 
 Originally this version was intended to include the new dependency system, but along the way I have been adding V2 Accounts (originally slated for 1.9/2.0) and Workspaces and I think it makes sense to cut a specific release containing just those changes. V2 Accounts was necessary in order to implement Workspaces, which was needed to replace user-storage-based modding in Android which has become largely impossible in recent versions of Android due to increased security.
 
