@@ -31,21 +31,16 @@ This version will center on one major feature, which was originally intended for
 
 
 # Ballistica 1.9
-This version can complete much of the modernization work started in 1.5 in order to stabilize the APIs and prepare for the 2.0 release.
+Plans for this version have become less defined, as much of what was written here is not a strict requirement for 2.0 and should not delay it. Basically this version will be a 'soft launch' of 2.0, getting its essential functionality and new play modes in place without making it the default yet for most players.
 
 ### Goals:
-- Finish separating the [ba](https://github.com/efroemling/ballistica/wiki/Python-Overview#ba) and [bastd](https://github.com/efroemling/ballistica/wiki/Python-Overview#bastd) packages to give modders a much cleaner, more organized system to work with.
-- Finish adding type safety to the places where it is still missing, including node attributes, custom mini-game classes, game configs, custom player data, resources, etc.
-- Hopefully a proper UI API (classes instead of giant ugly monolithic functions).
-- Miscellaneous other API cleanup and simplification.
-- In general, the API should be decently stabilized for modding purposes at this point. Any modders holding off on upgrading from 1.4 might find this to be a good time to jump in whole-heartedly.
+- Online-centric play mode with secure cloud based servers, squads, matchmaking, ranked multiplayer, etc. (while still keeping classic modes intact)
+- Netplay code improvements to reduce perceived lag and bandwidth usage.
 
 # Ballistica 2.0
-Once 1.9 has stabilized, the focus will shift to 2.0, which introduces big user-facing changes built on this new foundation. Significant progress has already been made on some of these goals (cloud server code, net play code) but it has been set aside for the moment in the interest of getting 1.5 out the door. 
+The big official 2.0 release will be more of a 'relaunch' than an update. It will bring together all the pieces that have been put in place over the previous versions (cloud hosting, v2 accounts, online-centric play, frictionless asset updates, more flexible modding, etc.) and make that the default experience for new players. At the same time there will be a large focus on finally releasing long-awaited ports.
 
 ### Goals:
-- New online-centric play mode with secure cloud based servers, squads, matchmaking, ranked multiplayer, etc. (while still keeping classic modes intact)
-- Modding functionality allowing scripts to be uploaded and played worldwide in cloud games (in a secure fashion).
+- Make new online-centric play mode the default
 - Additional official platform support such as iOS, Apple TV, Steam, and Switch.
-- Netplay code improvements to reduce perceived lag and bandwidth usage (depending on how necessary this is after cloud servers are working).
 
