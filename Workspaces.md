@@ -30,7 +30,10 @@ Let's start with the standard *print something on the screen* tutorial.
 6) You should now see that there is a single file in your workspace. Poke 'Edit' and let's take a look at it.
 <br>![code editor](https://files.ballistica.net/images/wiki/code_editor.png)<br>Aaaaand here's the code for our shiny new plugin. You can see it is just a simple class that prints a message to the screen when the app reaches the 'running' state. There are also a few [ba_meta](https://github.com/efroemling/ballistica/wiki/Meta-Tag-System) tags which are used by the game to locate things like plugins.
 
-7) Now launch the game again. You should get the same 'Workspace1 activated.' message, except this time the game should follow it up with a 'New plugin(s) found' message moments later when it finishes scanning for plugins and finds our new one. Whenever the game finds new plugins, it sets them to be active, but they will not actually run until the next time the game launches.<br>![plugins detected](https://files.ballistica.net/images/wiki/plugins_detected.jpg)
+7) Now launch the game again. You should get the same 'Workspace1 activated.' message, except this time the game should follow it up with a 'New plugin(s) found' message moments later when it finishes scanning for plugins and finds our new one. Whenever the game finds new plugins, it sets them to be active, but they will not actually run until the next time the game launches.<br><br>
+***NOTE: Starting in version 1.7.6, newly detected plugins will be activated immediately; no restart required. So you may not need to restart here.***
+<br>![plugins detected](https://files.ballistica.net/images/wiki/plugins_detected.jpg)
+
 
 8) So, now that our new plugin has been detected, let's restart the game one more time and see what we get...
 <br>![hello from plugin](https://files.ballistica.net/images/wiki/hello_from_plugin.jpg)<br>Hey look, it's our plugin!!!
