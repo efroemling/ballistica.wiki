@@ -5,6 +5,11 @@ I'm going to attempt to keep this pretty freeform and open to the public, so ple
 If you're brand new to Ballistica, head over to the [README](https://github.com/efroemling/ballistica/blob/master/README.md) for an introduction. Otherwise you're in the right place.
 # News:
 
+## Discord Server
+Aug 4, 2022
+
+I've been getting a lot of requests for this, so at long last there is an [official  BombSquad/Ballistica Discord Server](https://ballistica.net/discord). Lots of modders and community members have joined already and I'll be hopping on periodically (including weekly scheduled office-hours time) so its a great resource to ask questions or share fun stuff you've made.
+
 ## BombSquad 1.7 is Here!!!!
 July 13, 2022
 
