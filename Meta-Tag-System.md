@@ -1,8 +1,8 @@
 ### Making the Engine Aware of Your Code
 
-In pre-1.5 BombSquad, the engine would locate available games by importing every module present in the game script directories and searching for functions in each such as bsGetAPIVersion() and bsGetGames(). While this worked, it was a bit wasteful and could lead to problems when trying to import out-of-date modules.
+In pre-1.5 BombSquad, the engine would locate available games by importing every module present in the game's script directories and searching for functions in each such as bsGetAPIVersion() and bsGetGames(). While this worked, it was a bit wasteful and could lead to problems when trying to import out-of-date modules.
 
-In Ballistica, a comment-based tag system is used instead to inform the engine of a Python module's contents without requiring it to actually be imported. This means modules will only be imported if and when they are needed. This should help launch times and memory usage and generally make errors easier to isolate.
+In Ballistica, a comment-based meta-tag system is used instead to inform the engine of a Python module's contents without requiring it to actually be imported. This means modules will only be imported if and when they are needed. This should help launch times and memory usage and generally make errors easier to isolate.
 
 This difference, however, is an important consideration when modding. You can no longer rely on your module always being imported when the game launches. If you have code that needs to run at launch, you will need to reimplement it to run as a [plugin](https://github.com/efroemling/ballistica/wiki/Knowledge-Nuggets#hello-world-2-creating-a-new-plugin).
 
