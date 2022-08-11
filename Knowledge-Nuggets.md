@@ -128,10 +128,8 @@ In BombSquad 1.4.x, all scripts in the mods directory were executed at launch, w
 
     ```
 - Make sure the file is saved, run `make update` to add this new file to the build, run `make check` if you want to make sure your code is ok, and then run `make prefab-debug` to build and run the game.
-- If everything worked, you should hear a ding and see a screen-message saying 'New plugin(s) detected...' at launch.
-- Now go into Settings->Advanced->Plugins and you should see 'myplugin.MyPlugin' which is disabled by default. Enable it and quit/restart the app.
-- On the next launch, you should see 'HELLO WORLD FROM MYPLUGIN!!!!' printed on the screen as the game launches. 🥳
-- Note: in this example we added our module under assets/src/ba_data/python and used `make update` to incorporate it into our Ballistica build, but this is not strictly necessary. If we were to take our `myplugin.py` file and simply drop it into, say, the mods folder on an Android device running BombSquad, it would still work. But adding it to our Ballistica build like this lets us use all the nice features such as `make check` and `make format` while working on it.
+- If everything worked, you should see 'HELLO WORLD FROM MYPLUGIN!!!!' printed on the screen as the game launches and it finds your new plugin. 🥳
+- Note: in this example we added our module under assets/src/ba_data/python and used `make update` to incorporate it into our Ballistica build, but this is not strictly necessary. If we were to take our `myplugin.py` file and simply drop it into, say, the mods folder on an Android device running BombSquad, it would still work. Or we could create it in a [workspace](https://github.com/efroemling/ballistica/wiki/Workspaces). But adding it to our Ballistica build like this lets us use all the nice features such as `make check` and `make format` while working on it.
 
 
 ## Hello World 3: Creating a New Keyboard
