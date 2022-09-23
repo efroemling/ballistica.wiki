@@ -1,7 +1,7 @@
 ## Welcome to the BombSquad Modding guide
 
 ### Episode x:Creating a plugin 
-In this first tutorial we’re going to learn how to create a plugin
+In this tutorial we’re going to learn how to create a plugin
 
 ```python
 import ba
