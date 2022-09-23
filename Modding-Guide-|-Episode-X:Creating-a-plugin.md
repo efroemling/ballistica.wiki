@@ -1,6 +1,6 @@
-# Welcome to the BombSquad Modding guide
+## Welcome to the BombSquad Modding guide
 
-## Episode x:Creating a plugin 
+### Episode x:Creating a plugin 
 In this first tutorial we’re going to learn how to show message on screen, which is very useful for modding and tinkering purposes.
 
 ```python
