@@ -13,24 +13,7 @@ What you’ll need:
 * BombSquad version 1.7 or newer (the version number is visible at the bottom right of the screen when you launch the game) Grab an update from the Mac/OUYA/etc app store if you’re out of date.
 * Python scripting knowledge.  BombSquad’s game logic is written in Python, so you’ll need to be familiar with the language. It’s pretty nifty and useful outside of the game too; go to python.org to learn about it.  BombSquad uses Python 3.9.
 
-
-### Episode 1
-In this first tutorial we’re going to learn how to show message on screen, which is very useful for modding and tinkering purposes.
-
-***
-
-```
-import ba
-
-# ba_meta export plugin
-class MyPlugin(ba.plugin):
-  def on_app_running(self):
-    ba.screenmessage("This is my first plugin")
-```
-
-***
-
-That's it!You have created your first BombSquad plugin.
+[Episode 1:Hello world](https://github.com/efroemling/ballistica/wiki/Modding-Guide-Episode-1:Hello-world)
 
 More episodes comming soon.
 Enjoy :)
