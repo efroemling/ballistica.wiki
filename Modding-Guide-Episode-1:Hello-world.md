@@ -3,7 +3,7 @@
 ## Episode 1:Hello world 
 In this first tutorial we’re going to learn how to show message on screen, which is very useful for modding and tinkering purposes.
 
-```
+```python
 import ba
 
 # ba_meta export plugin
