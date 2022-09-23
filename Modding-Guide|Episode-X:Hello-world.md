@@ -1,6 +1,6 @@
 # Welcome to the BombSquad Modding guide
 
-## Episode 1:Hello world 
+## Episode x:Hello world 
 In this first tutorial we’re going to learn how to show message on screen, which is very useful for modding and tinkering purposes.
 
 ```python
