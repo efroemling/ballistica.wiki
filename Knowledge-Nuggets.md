@@ -385,7 +385,8 @@ def handle_thingies(thingies: dict):
    # way to do this is with the 'assert' statement, (as discussed in a previous
    # example). This has the added benefit of double-checking at runtime that
    # the object is actually the type we think it is. (but only in debug builds,
-   # so we can consider such statements to be 'free')
+   # which means we can consider such statements to be 'free' since they have
+   # no impact on the performance of our release builds)
    assert isinstance(thingie1, Thingie)
    reveal_type(thingie1)  # <-- Now Mypy knows thingie1 is a Thingie; hooray!
    thingie1.method_that_doesnt_exist()  # <-- Now Mypy will correctly error here.
