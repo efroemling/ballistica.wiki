@@ -13,3 +13,5 @@ class MyPlugin(ba.Plugin):
 ```
 
 That's it!You have created your first BombSquad plugin.
+
+[Modding guide main page](https://github.com/efroemling/ballistica/wiki/Modding-Guide)
