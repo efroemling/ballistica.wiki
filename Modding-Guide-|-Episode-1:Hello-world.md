@@ -30,15 +30,21 @@ The second option for talking to BombSquad is via a telnet client from your Mac/
 ### Ok, you’re connected; now say hello.
 At this point you can enter python commands for the game to run.  As an example, type the following and hit return:
 
-`dir(ba)`
+```python
+dir(ba)
+```
 
 This will print a list of everything in the ‘bs’ module, which contains bombsquad’s core functionality.  To learn more about something, you can use the builtin Python help.  For instance, type the following to learn about the ‘bs.screenMessage’ function:
 
-`help(ba.screenmessage)`
+```python
+help(ba.screenmessage)
+```
 
 As you can see via help, this function lets us print stuff to the screen.  Let’s give it a whirl by typing the following:
 
-`ba.screenmessage("HELLO WORLD!")`
+```python
+ba.screenmessage("HELLO WORLD!")
+```
 
 When you hit return you should see that message pop up in BombSquad.  Ta-da!
 
