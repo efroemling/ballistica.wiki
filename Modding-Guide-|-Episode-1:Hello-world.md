@@ -8,7 +8,9 @@ In this first tutorial we’re going to learn how to issue commands to BombSquad
 If you are running BombSquad on Mac, Windows, or Linux, you can simply press backquote (`) or F2 to bring down the system console which will let you issue Python commands directly to the game. 
 I don't know much about the in-game console,If you do know then please update this wiki
 
-* **Option 2: Telnet**
+* **Option 2: [Workspace](https://github.com/efroemling/ballistica/wiki/Workspaces)**
+
+* **Option 3: Telnet**
 
 The second option for talking to BombSquad is via a telnet client from your Mac/PC/etc. This is handy when you’re running BombSquad on a machine without a keyboard attached, such as an OUYA. Macs and Linux machines should have command-line telnet clients installed already; on Windows you may have to download a client such as ‘Putty’.
 1. Find the game host’s IP address
