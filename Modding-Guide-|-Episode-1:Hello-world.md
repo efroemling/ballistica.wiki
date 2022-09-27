@@ -12,7 +12,7 @@ I don't know much about the in-game console,If you do know then please update th
 
 * **Option 3: Telnet**
 
-The second option for talking to BombSquad is via a telnet client from your Mac/PC/etc. This is handy when you’re running BombSquad on a machine without a keyboard attached, such as an OUYA. Macs and Linux machines should have command-line telnet clients installed already; on Windows you may have to download a client such as ‘Putty’.
+The second option for talking to BombSquad is via a telnet client from your Mac/PC/etc. Macs and Linux machines should have command-line telnet clients installed already; on Windows you may have to download a client such as ‘Putty’.Similar alternative exists on Android.
 1. Find the game host’s IP address
     
     We’ll need to know where to connect our telnet client to.  If you’re running BombSquad on an OUYA, go to MANAGE->SYSTEM->CONSOLE INFO to find its IP Address.  If you’re running BombSquad on the same machine you’ll be telneting from, you can just use ‘localhost’ as your address. 
