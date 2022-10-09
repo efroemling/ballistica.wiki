@@ -5,7 +5,7 @@ I'm going to attempt to keep this pretty freeform and open to the public, so ple
 If you're brand new to Ballistica, head over to the [README](https://github.com/efroemling/ballistica/blob/master/README.md) for an introduction. Otherwise you're in the right place.
 # News:
 
-## Web Console
+## Cloud Console
 September 18, 2022
 
 The 1.7.7 update is now starting to roll out which adds support for the new ballistica.net [devices](https://ballistica.net/devices) page; specifically the console feature. This lets you see app output and run commands on any device where you are signed in with your V2 account. This should be a great help to modders using phones or other devices where it can be difficult to get at device/app logs any other way. It also can be of use to *all* modders in that it lets you write multi-line test code and easily run it repeatedly after relaunching the app. When combined with [workspaces](https://github.com/efroemling/ballistica/wiki/Workspaces), this should start to allow pretty effective modding using nothing but a web browser. Next I plan to enable V2 account features for Google Play and other widely used account type and then I plan to write some modder tutorials using these tools. Stay tuned.
