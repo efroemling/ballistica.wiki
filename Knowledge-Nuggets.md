@@ -230,28 +230,6 @@ mylist = [
 ]
 ```
 
-To help the auto-formatter out, avoid the use of backslash \ for line continuation whenever possible.
-  ```python
-  # Don't do this.
-  # (running 'make format' will ignore these lines due to the '\'s)
-
-  from typing import Any, Final, Literal, Iterable, ClassVar, \
-       TypeVar, Callable, Mapping
-
-  my_val = first_value + second_value + third_value + fourth_value \
-       + fifth_value + sixth_value + seventh_value + eighth_value
-
-  # Do this.
-  # (running 'make format' will keep these lines nice and pretty for you)
-  
-  from typing import (Any, Final, Literal, Iterable, ClassVar,
-                      TypeVar, Callable, Mapping)
-
-  my_val = (first_value + second_value + third_value + fourth_value
-            + fifth_value + sixth_value + seventh_value + eighth_value)
-
-  ```
-
 
 ## Mypy: Getting a Variable's Type
 Type checking helps you write better code by keeping track of your variable and function types for you and informing you if it looks like you are doing something illegal with them (trying to add an int and a string, trying to pass a string argument to a function that expects a float, etc.). Without type checking, errors such as this can go unnoticed until the next time you run the code.
