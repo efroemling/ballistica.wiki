@@ -184,33 +184,27 @@ And then save your file and run 'make format' from the command line at the proje
 Reload your file (if your editor doesn't do this for you) and you'll now see nicely formatted code:
 ```python
 self._score_text = ba.NodeActor(
-    ba.newnode('text',
-               attrs={
-                   'h_attach': 'left',
-                   'v_attach': 'top',
-                   'h_align': 'right',
-                   'v_align': 'center',
-                   'maxwidth': maxwidth,
-                   'vr_depth': 2,
-                   'scale': self._scale * 0.9,
-                   'text': '',
-                   'shadow': 1.0 if vrmode else 0.5,
-                   'flatness': flatness,
-                   'color': clr
-               }))
+    ba.newnode(
+        'text',
+        attrs={
+            'h_attach': 'left',
+            'v_attach': 'top',
+            'h_align': 'right',
+            'v_align': 'center',
+            'maxwidth': maxwidth,
+            'vr_depth': 2,
+            'scale': self._scale * 0.9,
+            'text': '',
+            'shadow': 1.0 if vrmode else 0.5,
+            'flatness': flatness,
+            'color': clr,
+        },
+    )
+)
 ```
-Ballistica's Python formatting is handled by [yapf](https://github.com/google/yapf). It generally does a good job, but there may be cases such as formatted data where you want it to leave some code alone. You can tell yapf to ignore a single statement by adding `# yapf: disable` at the end of it:
+Ballistica's Python formatting is handled by [black](https://github.com/psf/black). It generally does a good job, but there may be cases such as formatted data where you want it to leave some code alone. You can tell black to ignore sections of code by placing disable and enable statements around it:
 ```python
-    archs = {
-        'x86': {'prefix': 'x86-', 'libmain': 'libmain_x86.so'},
-        'arm': {'prefix': 'arm-', 'libmain': 'libmain_arm.so'},
-        'arm64': {'prefix': 'aarch64-', 'libmain': 'libmain_arm64.so'},
-        'x86-64': {'prefix': 'x86_64-', 'libmain': 'libmain_x86-64.so'}
-    }  # yapf: disable
-```
-You can also tell it to ignore entire sections of code by placing disable and enable statements:
-```python
-   # yapf: disable
+   # fmt: off
     archs_x86 = {
         'x86': {'prefix': 'x86-', 'libmain': 'libmain_x86.so'},
         'x86-64': {'prefix': 'x86_64-', 'libmain': 'libmain_x86-64.so'}
@@ -219,7 +213,7 @@ You can also tell it to ignore entire sections of code by placing disable and en
         'arm': {'prefix': 'arm-', 'libmain': 'libmain_arm.so'},
         'arm64': {'prefix': 'aarch64-', 'libmain': 'libmain_arm64.so'},
     }
-    # yapf: enable
+    # fmt: on
 ```
 Auto-formatting is set up so trailing commas can be used to hint at code layout. Use your best judgement on what is more readable for your particular set of data, function call, etc. Remember, however, that in certain cases a trailing comma can change the meaning of code: `(1)` is simply an int within (unnecessary) parentheses while `(1,)` is a tuple containing a single int.
 ```python
