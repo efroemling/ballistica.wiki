@@ -12,7 +12,7 @@ October 10, 2022
 
 So we're using black now. But with a few caveats:
 - We're going with 80 char line lengths. Black defaults to 88 but since we want to be as usable as possible on mobile devices with tiny screens let's stick with 80, which is also a widely used standard. Note that I'm actually increasing this from 79 which we were using before and which is recommended by Pep-8, but I feel Pep-8's motivation for 79 vs 80 (editors showing marker glyphs in the last column) isn't a very common thing so let's splurge and use the full 80.
-- I'm also disabling black's 'string normalization' which converts all single quotes to double. I'm not ready to let go of my single quotes; I find them more elegant looking and readable personally. Maybe I will warm to this idea later.
+- I'm also disabling black's 'string normalization' which converts all single quotes to double. I'm not ready to let go of my single quotes; I find them more elegant looking and readable personally. Maybe I will reconsider later.
 
 To use the new formatting you shouldn't need to do anything aside from making sure black is installed. (`pip install black`). Ballistica build targets should nag you if it isn't. Then just run the standard stuff like `make format` or `make preflight`. You can also use `efrotools.code.format_python_str()` to explicitly run some code through formatting with our settings or `efrotools.code.black_base_args()` to get the command line args we use to invoke the tool.
 
