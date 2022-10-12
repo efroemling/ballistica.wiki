@@ -13,6 +13,7 @@ Feel free to add your own here or expand on existing ones.
 - [Python Type-Checking Boilerplate](#python-type-checking-boilerplate)
 - [Data Classes are Handy](#data-classes-are-handy)
 - [Enums are Handy](#enums-are-handy)
+- [Match is Handy](#match-is-handy)
 - [Avoid Reference Loops](#avoid-reference-loops)
 - [Makefile Autocompletion](#makefile-autocompletion)
 - [Python Cache Files Gotcha](#python-cache-files-gotcha)
@@ -587,6 +588,23 @@ enumval2 = SpawnPos(rawval)  # Recreate SpawnPos.TOP_LEFT from 'tl'.
 ```
 See the [enumerations docs](https://docs.python.org/3/library/enum.html) for more information.
 
+## Match is Handy
+Python 3.10 introduced the [match](https://docs.python.org/3/whatsnew/3.10.html#pep-634-structural-pattern-matching) statement. It seems quite powerful, as you'll see if you scan through the docs. However one nice simple use case is to exhaustively deal with Enum values, similar to what we just did above.
+
+As an example, let's continue what we were doing above; picking values based on some enum.
+```python
+def get_spawn_coords(where: SpawnPos) -> tuple[float, float, float]:
+    match where:
+        case SpawnPos.TOP_LEFT:
+            return (-10, 0, 10)
+        case SpawnPos.TOP_RIGHT:
+            return (10, 0, 10)
+        case SpawnPos.BOTTOM_LEFT:
+            return (-10, 0, -10)
+        case SpawnPos.BOTTOM_RIGHT:
+            return (-10, 0, 10)
+```
+Now,  if we don't cover all Enum cases, Mypy will complain about a missing return value, nicely warning us when there are new cases we need to add values for. While this code is probably not any more efficient than the if/then/assert_never approach that we used above, it is a bit more elegant looking and less verbose.
 
 ## Avoid Reference Loops
 Python has two ways of cleaning up objects: simple reference counting and a cyclical garbage collector. 
