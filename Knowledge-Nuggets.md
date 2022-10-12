@@ -594,6 +594,7 @@ Python 3.10 introduced the [match](https://docs.python.org/3/whatsnew/3.10.html#
 As an example, let's continue what we were doing above; picking values based on some enum.
 ```python
 def get_spawn_coords(where: SpawnPos) -> tuple[float, float, float]:
+    """Return exact coords for our different spawn options."""
     match where:
         case SpawnPos.TOP_LEFT:
             return (-10, 0, 10)
