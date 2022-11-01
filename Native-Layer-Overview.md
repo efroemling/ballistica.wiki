@@ -17,7 +17,12 @@ Builds for Unix type systems have been set up using the [CMake](https://cmake.or
 ### Building with Visual Studio
 Windows builds are set up using [Microsoft Visual Studio](https://visualstudio.microsoft.com). These should work on x86-64 machines running up-to-date builds of Windows 10.
 - First off, make sure you have completed the platform setup in [[Getting Started]], including [WSL](https://docs.microsoft.com/en-us/windows/wsl/about) installation, and are able to run prefab builds successfully.
-- You will need [Visual Studio 2019](https://visualstudio.microsoft.com/downloads/) installed. Other versions may work but are not official supported.
+- You will need [Visual Studio 2019](https://visualstudio.microsoft.com/downloads/) installed. Other versions may work but are not official 
+ supported. After installing visual studio install these individual components 
+     * `MSBuild`
+     * `MSVCv142C++x64/86 build tools`
+     * `Windows 10 SDK`
+     * `Preferable Debugger`(**optional**)
 - Now, from a WSL command line in the project root, simply run `make windows-debug` or `make windows-release` to build and run a debug or release version of the game.
 - Run `make help` and check out the 'Windows' section (or just look in the Makefile) to see what other related make targets are available.
 - The aforementioned Makefile commands will download/assemble resources and assets before compiling the game binaries. If you only want to (re)compile binaries, you can do so from within Visual Studio; simply open the project files under `ballisticacore_windows`.
