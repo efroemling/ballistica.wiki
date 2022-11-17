@@ -8,7 +8,7 @@ First, import the ba package
 import ba
 ```
 
-Secondly, we create the class MyPlugin with the base class [ba.Plugin](docs.ballistica.net/api7/ba.html#Plugin). Don't forget about # ba_meta export plugin
+Secondly, we create the class MyPlugin with the base class [ba.Plugin](https://docs.ballistica.net/api7/ba.html#Plugin). Don't forget about # ba_meta export plugin
 ```python
 # ba_meta export plugin
 class MyPlugin(ba.Plugin):
@@ -16,7 +16,7 @@ class MyPlugin(ba.Plugin):
     ba.screenmessage("Hello world!This is my first plugin")
 ```
 
-In this case, we override the method [on_app_running](docs.ballistica.net/api7/ba.html#Plugin.on_app_running). It's called when Bombsquad starts.
+In this case, we override the method [on_app_running](https://docs.ballistica.net/api7/ba.html#Plugin.on_app_running). It's called when Bombsquad starts.
 
 ```python
 import ba
