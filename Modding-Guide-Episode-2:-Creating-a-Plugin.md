@@ -1,29 +1,15 @@
-[Modding Guide Top Level](https://github.com/efroemling/ballistica/wiki/Modding-Guide)
+[[Modding Guide Top Level | Modding Guide]]
 
-In this tutorial we'll get started with workspaces and create our first plugin.
+In this tutorial we’ll learn how to write a basic plugin for the game.
 
-First, import the ba package
-```python
-import ba
-```
+In modern versions of BombSquad, this is best done using cloud workspaces, which is a feature added to in recent 1.7.x versions of the game. This lets us add and edit scripts using a web ui. It is also possible to install scripts manually (depending on the platform) but we won't cover that here.
 
-Secondly, we create the class MyPlugin with the base class [ba.Plugin](https://docs.ballistica.net/api7/ba.html#Plugin). Don't forget about # ba_meta export plugin
-```python
-# ba_meta export plugin
-class MyPlugin(ba.Plugin):
-  def on_app_running(self):
-    ba.screenmessage("Hello world!This is my first plugin")
-```
+Once again, a video is worth a thousand words, so let's just watch this in action. (Just watch up on until the 'Hello World' shows up in BombSquad).
 
-In this case, we override the method [on_app_running](https://docs.ballistica.net/api7/ba.html#Plugin.on_app_running). It's called when Bombsquad starts.
+[![Cloud Console Demo](https://img.youtube.com/vi/M7hl64df3IQ/0.jpg)](https://youtu.be/M7hl64df3IQ?t=1967s)
 
-```python
-import ba
+Now try this yourself.
 
-# ba_meta export plugin
-class MyPlugin(ba.Plugin):
-  def on_app_running(self):
-    ba.screenmessage("Hello world!This is my first plugin")
-```
+Create a workspace, add an empty plugin, set the workspace as active, and restart the game to see your plugin print to the screen.
 
-That's it! You have created your first BombSquad plugin.
+Once you've got this mastered, we'll move on to the fun part; making a game... [[Back to Modding Guide | Modding Guide]].
