@@ -1,3 +1,5 @@
+[Modding Guide Top Level](https://github.com/efroemling/ballistica/wiki/Modding-Guide)
+
 In this tutorial we'll get started with workspaces and create our first plugin.
 
 First, import the ba package
@@ -25,5 +27,3 @@ class MyPlugin(ba.Plugin):
 ```
 
 That's it! You have created your first BombSquad plugin.
-
-[Modding guide main page](https://github.com/efroemling/ballistica/wiki/Modding-Guide)
