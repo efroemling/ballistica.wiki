@@ -6,7 +6,7 @@ In modern versions of BombSquad, this is best done using the cloud-console, whic
 
 A video is worth a thousand words, so let's just watch this in action. (Just watch up on until the 'Hello World' shows up in BombSquad).
 
-[[![Cloud Console Demo](https://img.youtube.com/vi/M7hl64df3IQ/0.jpg)]](https://youtu.be/M7hl64df3IQ?t=1573)
+[![Cloud Console Demo](https://img.youtube.com/vi/M7hl64df3IQ/0.jpg)](https://youtu.be/M7hl64df3IQ?t=1573)
 
 Now try this yourself.
 
