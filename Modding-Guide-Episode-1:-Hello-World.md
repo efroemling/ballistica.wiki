@@ -12,7 +12,7 @@ Now try this yourself.
 
 Sign in to the game, bring up your account in a browser, navigate to the cloud-console, and see if you can get 'Hello World' to show up on the screen in your game.
 
-Be aware that if you are running the game on a phone, the game generally gets suspended when put into the background, so you might need a second device or some sort of fancy split-screen setup to keep it running while you access the cloud-console.
+Be aware that if you are running the game on a phone, the game generally gets suspended when put into the background, so you might need a second device or some sort of fancy split-screen setup to keep it running while you talk to it via the cloud-console.
 
 Once you've got this mastered, we'll move on to the next episode of the [[Modding Guide]].
 
