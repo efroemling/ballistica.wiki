@@ -1,6 +1,6 @@
 [[Modding Guide Top Level | Modding Guide]]
 
-In this first tutorial we’re going to learn how to issue commands to BombSquad as it is running, which is very useful for debugging and tinkering.
+In this first tutorial we’re going to learn how to issue Python commands to BombSquad as it is running, which is very useful for debugging and tinkering.
 
 In modern versions of BombSquad, this is best done using the cloud-console, which is a feature added to in recent 1.7.x versions of the game. There are other ways too such as the in-game console connecting via telnet, but cloud console should be the easiest for most people.
 
