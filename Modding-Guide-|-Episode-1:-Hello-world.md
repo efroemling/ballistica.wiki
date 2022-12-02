@@ -1,6 +1,6 @@
 # Welcome to the BombSquad Modding guide
 
-## Episode 1:Hello world 
+## Episode 1: Hello World!
 In this first tutorial we’re going to learn how to issue commands to BombSquad as it is running, which is very useful for modding and tinkering purposes.
 
 * **Option 1: The In-Game Console**
