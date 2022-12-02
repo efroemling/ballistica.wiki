@@ -1,4 +1,4 @@
-[Modding Guide Top Level](https://github.com/efroemling/ballistica/wiki/Modding-Guide)
+[[Modding Guide Top Level | Modding Guide]]
 
 In this first tutorial we’re going to learn how to issue commands to BombSquad as it is running, which is very useful for debugging and tinkering.
 
@@ -14,4 +14,5 @@ Sign in to the game, bring up your account in a browser, navigate to the cloud-c
 
 Be aware that if you are running the game on a phone, the game generally gets suspended when put into the background, so you might need a second device or some sort of fancy split-screen setup to keep it running while you access the cloud-console.
 
-Once you've got this mastered, we'll move on to the next episode of the [Modding Guide](https://github.com/efroemling/ballistica/wiki/Modding-Guide).
+Once you've got this mastered, we'll move on to the next episode of the [[Modding Guide]].
+
