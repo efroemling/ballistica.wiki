@@ -12,4 +12,4 @@ Now try this yourself.
 
 Create a workspace, add an empty plugin, set the workspace as active, and restart the game to see your plugin print to the screen.
 
-Once you've got this mastered, we'll move on to the fun part; making a game... [[Back to Modding Guide | Modding Guide]].
+Once you've got this mastered, we'll move on to the fun part; making a custom mini-game... [[Back to Modding Guide | Modding Guide]].
