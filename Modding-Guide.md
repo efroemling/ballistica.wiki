@@ -1,7 +1,4 @@
-Here you can learn about how to tweak the game or add your own mini-games, characters, maps, etc.  Enjoy!
-
-If you are coming from the new BombSquad 1.7 release, check out the [Workspaces guide](https://github.com/efroemling/ballistica/wiki/Workspaces).
-Workspaces are one of the fancy new features in the 1.7 update and make it much easier to get started with game modding.
+Here you can learn about how to tweak the game or add your own mini-games, characters, maps, etc.
 
 Also, hop on the official [Discord Server](https://ballistica.net/discord) and meet some fellow community members and modders (and myself).
 
