@@ -6,7 +6,7 @@ In modern versions of BombSquad, this is best done using cloud workspaces, which
 
 Once again, a video is worth a thousand words, so let's just watch this in action. The video link below shows how to create a workspace and add a plugin to it. (Just watch until the plugin prints 'Hello From My Plugin!' in BombSquad).
 
-[![Cloud Console Demo](https://img.youtube.com/vi/M7hl64df3IQ/0.jpg)](https://youtu.be/M7hl64df3IQ?t=1981s)
+[![Cloud Console Demo](https://img.youtube.com/vi/M7hl64df3IQ/sd1.jpg)](https://youtu.be/M7hl64df3IQ?t=1573)
 
 Now try this yourself.
 
