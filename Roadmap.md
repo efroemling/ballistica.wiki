@@ -1,4 +1,4 @@
-Note: versions listed here are for the Ballistica engine, but there will be corresponding BombSquad releases for each.
+Note: versions listed here are for the Ballistica engine, but there will be corresponding BombSquad releases for each with the same version numbers.
 
 # Ballistica 1.5 (done!)
 
