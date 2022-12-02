@@ -10,7 +10,7 @@ What you’ll need:
 * Python scripting knowledge.  BombSquad’s game logic is written in Python, so you’ll need to be familiar with the language. It’s pretty nifty and useful outside of the game too; go to [python.org](https://python.org) to learn about it.
 
 
-[Episode 1: Hello world ](https://github.com/efroemling/ballistica/wiki/Modding-Guide-%7C-Episode-1:-Hello-world)
+[Episode 1: Hello World ](https://github.com/efroemling/ballistica/wiki/Modding-Guide-%7C-Episode-1:-Hello-world)
 
 [Episode x: Creating a plugin](https://github.com/efroemling/ballistica/wiki/Modding-Guide-%7C-Episode-X:-Creating-a-plugin)
 
