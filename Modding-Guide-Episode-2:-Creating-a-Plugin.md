@@ -1,6 +1,6 @@
 [[Modding Guide Top Level | Modding Guide]]
 
-In this tutorial we’ll learn how to write a basic plugin for the game.
+In this second tutorial we’ll learn how to write a basic plugin for the game.
 
 In modern versions of BombSquad, this is best done using cloud workspaces, which is a feature added to in recent 1.7.x versions of the game. This lets us add and edit scripts using a web ui. It is also possible to install scripts manually (depending on the platform) but we won't cover that here.
 
