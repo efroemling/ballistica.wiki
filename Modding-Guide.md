@@ -11,4 +11,4 @@ Once you've gone through this guide, hop on the official [Discord Server](https:
 
 [[ Episode 1: Hello World | Modding Guide Episode 1: Hello World ]] <br>
 [[ Episode 2: Creating a Plugin | Modding Guide Episode 2: Creating a Plugin ]] <br>
-[[ Episode 3: Ninja Bomb Fight | Modding Guide Episode 3: Ninja Bomb Fight ]] <br>
+[[ Episode 3: Ninja Bomb Fight! | Modding Guide Episode 3: Ninja Bomb Fight! ]] <br>
