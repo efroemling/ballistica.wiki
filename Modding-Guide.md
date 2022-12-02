@@ -10,4 +10,4 @@ If you want to learn more after this, hop on the official [Discord Server](https
 
 
 [[ Episode 1: Hello World | Modding Guide Episode 1: Hello World ]] <br>
-[[ Episode 1: Creating a Plugin | Modding Guide Episode 2: Creating a Plugin ]] <br>
+[[ Episode 2: Creating a Plugin | Modding Guide Episode 2: Creating a Plugin ]] <br>
