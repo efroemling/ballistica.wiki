@@ -1,5 +1,3 @@
-# Welcome to the BombSquad Modding guide
-
 Here you can learn about how to tweak the game or add your own mini-games, characters, maps, etc.  Enjoy!
 
 If you are coming from the new BombSquad 1.7 release, check out the [Workspaces guide](https://github.com/efroemling/ballistica/wiki/Workspaces).
