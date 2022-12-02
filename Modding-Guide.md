@@ -1,6 +1,6 @@
 Here you can learn about how to tweak the game or add your own mini-games, characters, maps, etc.
 
-Also, hop on the official [Discord Server](https://ballistica.net/discord) and meet some fellow community members and modders (and myself).
+If you want to learn more after this, hop on the official [Discord Server](https://ballistica.net/discord) and meet some fellow community members and modders (and myself).
 
 **What you’ll need:**
 
