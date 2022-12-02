@@ -1,4 +1,4 @@
-In this tutorial we’re going to learn how to create a plugin
+In this tutorial we'll get started with workspaces and create our first plugin.
 
 First, import the ba package
 ```python
