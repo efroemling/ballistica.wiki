@@ -6,7 +6,7 @@ In modern versions of BombSquad, this is best done using cloud workspaces, which
 
 Once again, a video is worth a thousand words, so let's just watch this in action. (Just watch until the 'Hello From My Plugin!' shows up in BombSquad).
 
-[![Cloud Console Demo](https://img.youtube.com/vi/M7hl64df3IQ/0.jpg)](https://youtu.be/M7hl64df3IQ?t=1967s)
+[![Cloud Console Demo](https://img.youtube.com/vi/M7hl64df3IQ/0.jpg)](https://youtu.be/M7hl64df3IQ?t=1981s)
 
 Now try this yourself.
 
