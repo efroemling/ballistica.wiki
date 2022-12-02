@@ -4,7 +4,7 @@ In this first tutorial we’re going to learn how to issue Python commands and s
 
 In modern versions of BombSquad, the best way to do this is with the cloud-console, which is a feature added to in recent 1.7.x versions of the game. There are other ways to do the same thing (in-game console, in-game telnet-server, etc.) but the cloud-console has the benefit of being available on all platforms the game runs on. All you need is a web-browser.
 
-A video is worth a thousand words, so let's just watch this in action. (Just watch a minute or so until the 'Hello World' shows up in BombSquad).
+A video is worth a thousand words, so let's just watch this in action. (Watch a minute or two of the video below until the 'Hello World' shows up in BombSquad).
 
 [![Cloud Console Demo](https://img.youtube.com/vi/M7hl64df3IQ/0.jpg)](https://youtu.be/M7hl64df3IQ?t=1573)
 
