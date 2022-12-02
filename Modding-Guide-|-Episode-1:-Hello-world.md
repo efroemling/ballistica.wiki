@@ -1,34 +1,17 @@
-## Episode 1: Hello World!
+[Modding Guide Top Level](https://github.com/efroemling/ballistica/wiki/Modding-Guide)
+
 In this first tutorial we’re going to learn how to issue commands to BombSquad as it is running, which is very useful for modding and tinkering purposes.
 
-* **Option 1: The In-Game Console**
+In modern versions of BombSquad, this is best done using the cloud-console, which is a feature added to in recent 1.7.x versions of the game. There are other ways too such as the in-game console connecting via telnet, but cloud console should be the easiest for most people.
 
-If you are running BombSquad on Mac, Windows, or Linux, you can simply press backquote (`) or F2 to bring down the system console which will let you issue Python commands directly to the game. 
+A video is worth a thousand words, so let's just watch this in action. (Just watch up on until the 'Hello World' shows up in BombSquad).
 
-* **Option 2: [Workspace](https://github.com/efroemling/ballistica/wiki/Workspaces)**
+[[![Cloud Console Demo](https://img.youtube.com/vi/M7hl64df3IQ/0.jpg)]](https://youtu.be/M7hl64df3IQ?t=1573)
 
+Now try this yourself.
 
-### Ok, you’re connected; now say hello.
-At this point you can enter python commands for the game to run.  As an example, type the following and hit return:
+Sign in to the game, bring up your account in a browser, navigate to the cloud-console, and see if you can get 'Hello World' to show up on the screen in your game.
 
-```python
-dir(ba)
-```
+Be aware that if you are running the game on a phone, the game generally gets suspended when put into the background, so you might need a second device or some sort of fancy split-screen setup to keep it running while you access the cloud-console.
 
-This will print a list of everything in the ‘bs’ module, which contains bombsquad’s core functionality.  To learn more about something, you can use the builtin Python help.  For instance, type the following to learn about the ‘bs.screenMessage’ function:
-
-```python
-help(ba.screenmessage)
-```
-
-As you can see via help, this function lets us print stuff to the screen.  Let’s give it a whirl by typing the following:
-
-```python
-ba.screenmessage("HELLO WORLD!")
-```
-
-When you hit return you should see that message pop up in BombSquad.  Ta-da!
-
-And that’s it for our first tutorial.  In the next tutorial we’ll build on that by looking at BombSquad’s internal scripts and starting to modify them for our nefarious purposes.  Cheers!
-
-[Modding guide main page](https://github.com/efroemling/ballistica/wiki/Modding-Guide)
+Once you've got this mastered, we'll move on to the next episode of the [Modding Guide](https://github.com/efroemling/ballistica/wiki/Modding-Guide).
