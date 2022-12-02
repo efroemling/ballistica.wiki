@@ -1,7 +1,5 @@
 Here you can learn about how to tweak the game or add your own mini-games, characters, maps, etc.
 
-Once you've gone through this guide, hop on the official [Discord Server](https://ballistica.net/discord) and meet some fellow community members and modders (and myself) and learn more.
-
 **What you’ll need:**
 
 * BombSquad version 1.7.14 or newer (the version number is visible at the bottom right of the screen when you launch the game). See the [downloads page](https://ballistica.net/downloads) if you are out of date.
@@ -12,3 +10,5 @@ Once you've gone through this guide, hop on the official [Discord Server](https:
 [[ Episode 1: Hello World | Modding Guide Episode 1: Hello World ]] <br>
 [[ Episode 2: Creating a Plugin | Modding Guide Episode 2: Creating a Plugin ]] <br>
 [[ Episode 3: Ninja Bomb Fight! | Modding Guide Episode 3: Ninja Bomb Fight! ]] <br>
+
+Once you've gone through this guide, hop on the official [Discord Server](https://ballistica.net/discord) to meet some fellow community members and modders (and myself). It's a great place to learn and see fun stuff people are making in the game.
