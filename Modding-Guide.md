@@ -10,8 +10,9 @@ Also, hop on the official [Discord Server](https://ballistica.net/discord) and m
 **Alright let’s do this.  Its time to mod the squad.**
 
 What you’ll need:
-* BombSquad version 1.7 or newer (the version number is visible at the bottom right of the screen when you launch the game) Grab an update from the Mac/OUYA/etc app store if you’re out of date.
-* Python scripting knowledge.  BombSquad’s game logic is written in Python, so you’ll need to be familiar with the language. It’s pretty nifty and useful outside of the game too; go to python.org to learn about it.  BombSquad uses Python 3.10.
+* BombSquad version 1.7.14 or newer (the version number is visible at the bottom right of the screen when you launch the game). See the [downloads page](https://ballistica.net/downloads) if you are out of date.
+
+* Python scripting knowledge.  BombSquad’s game logic is written in Python, so you’ll need to be familiar with the language. It’s pretty nifty and useful outside of the game too; go to [python.org](https://python.org) to learn about it.
 
 
 [Episode 1:Hello world ](https://github.com/efroemling/ballistica/wiki/Modding-Guide-%7C-Episode-1:Hello-world)
