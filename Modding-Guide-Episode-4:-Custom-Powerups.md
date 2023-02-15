@@ -2,9 +2,9 @@
 
 In this tutorial, we're gonna learn how to make a custom powerup that makes spaz invincible for 1/4th of the default powerup time!
 
-Now, remember [[Episode 2 | Modding Guide Episode 2: Creating a Plugin]]? where we learned how to create a plugin for modding purposes? Well, let's throw that all out of the window cause making powerups using plugins is currently a VERY difficult task, so instead, we're going to edit the game files (sorry android folks :()
+Now, remember [[Episode 2 | Modding Guide Episode 2: Creating a Plugin]]? where we learned how to create a plugin for modding purposes? Well, let's throw that all out of the window because making powerups using plugins is currently a VERY difficult task, so instead, we're going to edit the game files (sorry android folks 🙁). In the future, hopefully this sort of thing will become easier with plugins.
 
-Let's open our python scripts folder, this should be located under `ba_data/python` in your BombSquad directory, this is where all the magic happens
+Let's open our Python scripts folder, this should be located under `ba_data/python` in your BombSquad directory, this is where all the magic happens
 
 Now we have 3 things to do:
 1. Make PowerupBox and PowerupBoxFactory aware of this new powerup type
