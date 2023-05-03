@@ -31,7 +31,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * If you are using an older Ubuntu you may need to add the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) to get access to Python 3.10. See Linux notes above since this is essentially the same. It is also *highly* recommended to use a [virtual environment](#optional-set-up-a-python-virtual-environment) in this case to avoid errors.
 
 ### Android
-* Download Termux from Play Store. Open Termux and type `apt update && apt upgrade`. 
+* Download Termux from [GitHub](https://github.com/termux/termux-app/releases/latest) or F-Droid (Playstore builds for termux are deprecated). Open Termux and type `apt update && apt upgrade`. 
 * For **Non-rooted** phones:
   * After this type `pkg install proot && pkg install proot-distro`, after this type `proot-distro install ubuntu`.
   * Now type `proot-distro login ubuntu`. This will be your workspace.
