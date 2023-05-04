@@ -119,7 +119,7 @@ now let's handle "wearing off" the powerup
                          position=self.node.position)
             self.node.billboard_opacity = 0.0
 ```
-`_inv_wear_off_flash` "flashes" the powerup texture before it runs out, and `_inv_wear_off` handles the actual functionality, now let's actual give the powerup to our poor spaz, inside Spaz's handlemessage, under
+`_inv_wear_off_flash` "flashes" the powerup texture before it runs out, and `_inv_wear_off` handles the actual functionality, now let's actually give the powerup to our poor spaz, inside Spaz's handlemessage, under
 ```python
         elif isinstance(msg, ba.PowerupMessage):
 ```
