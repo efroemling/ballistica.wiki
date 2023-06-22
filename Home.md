@@ -8,7 +8,7 @@ If you're brand new to Ballistica, head over to the [README](https://github.com/
 ## 1.7.20 Released (Modders take note!)
 June 22, 2023
 
-The BombSquad 1.7.20 update is rolling out to all Google Play users as of today. Even though the version number makes it look like a minor update, it contains some **very** substantial changes under the hood in preparation for the upcoming 1.8. If you have written any mods, you will need to update them, as the api-version has been bumped from 7 to 8.
+The BombSquad 1.7.20 update is rolling out to all Google Play users as of today. Even though the version number makes it look like a minor update, it contains some **very** substantial changes under the hood which form a foundation for features coming in 1.8. If you have written any mods, you will need to update them, as the api-version has been bumped from 7 to 8.
 
 Basically, 1.7.20 splits the game/engine out into independent versioned 'feature-sets'. This means if you are writing gameplay code, you will pull in the things you need from a 'bascenev1' (Ballistica Scene Version 1) package, or if you are writing UI code you might use 'bauiv1' (Ballistica User Interface Version 1). Previously all of this stuff lived under the single 'ba' module.
 
