@@ -16,6 +16,8 @@ Here you can see the built-in error checking pointing out that a function-call d
 - The [Pylint](https://plugins.jetbrains.com/plugin/11084-pylint) plugin provides a similar setup for running pylint. You can run the same checks in the Terminal tab by typing 'make pylint', but using the plugin instead can give you nice clickable errors. Just search for and install it in the preferences window; you should not need to change any configuration. Note that 'make pylint' on the command line does some smart caching to avoid rechecking files that don't need it, but this plugin does not, so it can be quite slow if you poke the 'check project' button; you may want to limit yourself to 'check current file' or 'check module'.
 
 # Visual Studio Code
+### For modders
+
 For using pylance in VSCode, we need to add our bombsquad/ba_data/python/ path in settings.json to `python.analysis.extraPaths` field.
  
 ![2023-07-29-040834_1920x1080_scrot](https://github.com/efroemling/ballistica/assets/90267658/4d5c4f94-24be-47ee-ac3d-1333207b8a79)
