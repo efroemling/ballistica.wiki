@@ -32,6 +32,7 @@ Project dependencies. A given component should only import/use components below 
 - ### efro
   This package contains core functionality usable by all components (both runtime and tools), as well as other projects. Any code in here should be well hardened and covered by unit-testing since a lot depends on it. Please consult me before making changes or additions here.
 
+---
 
 [[<<  Workspaces | Workspaces]]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 [[Native Layer Overview  >> | Native Layer Overview]]
