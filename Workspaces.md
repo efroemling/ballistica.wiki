@@ -71,5 +71,5 @@ Enjoy!
 
 ---
 
+[[<<  Knowledge Nuggets | Knowledge Nuggets]]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 [[Python Overview  >> | Python Overview]]
-
