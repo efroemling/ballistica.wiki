@@ -80,3 +80,8 @@ class MyMiniGame(ba.TeamGameActivity):
 ```
 
 In a way, this is not too different from old code, since some classes such as Spaz and Bomb incorporated factory objects already; it is just more standardized and universal now.
+
+---
+
+[[<<  Editor Setup | Editor Setup]]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+[[Dependency System  >> | Dependency System]]
