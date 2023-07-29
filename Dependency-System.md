@@ -83,5 +83,5 @@ In a way, this is not too different from old code, since some classes such as Sp
 
 ---
 
-[[<<  Editor Setup | Editor Setup]]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-[[Dependency System  >> | Dependency System]]
+[[<<  Coding Style Guide | Coding Style Guide]]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+[[Meta Tag System  >> | Meta Tag System]]
