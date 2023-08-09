@@ -20,7 +20,7 @@ Feel free to add your own here or expand on existing ones.
 
 ### Wish List:
 Is there something you'd like to see here? Add it to this list or increment the 👍 count on an existing wishlist item.
-- How do I create my own Spaz type? 👍 4
+- How do I create my own Spaz type? 👍 5
 
 ***
 
