@@ -32,20 +32,20 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
     ```python
     """Define a simple example game."""
 
-    # ba_meta require api 7
+    # ba_meta require api 8
 
     from __future__ import annotations
 
     from typing import TYPE_CHECKING
 
-    import ba
-    from bastd.game.deathmatch import DeathMatchGame
+    import bascenev1 as bs
+    from bascenev1lib.game.deathmatch import DeathMatchGame
 
     if TYPE_CHECKING:
         pass
 
 
-    # ba_meta export game
+    # ba_meta export bascenev1.GameActivity
     class MyGame(DeathMatchGame):
         """My first ballistica game!"""
 
@@ -53,7 +53,7 @@ Let's just jump in and create a new game under the Ballistica system, shall we? 
 
         def on_begin(self) -> None:
             super().on_begin()
-            ba.screenmessage('HELLO WORLD!!!!', color=(0, 1, 0))
+            bs.screenmessage('HELLO WORLD!!!!', color=(0, 1, 0))
 
     ```
 - Some of this code may look familiar, but what is that weird type-checking and ba_meta stuff?
