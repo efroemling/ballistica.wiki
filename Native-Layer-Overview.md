@@ -23,7 +23,8 @@ Windows builds are set up using [Microsoft Visual Studio](https://visualstudio.m
      * `MSVCv142C++x64/86 build tools`
      * `Windows 10 SDK`
      * `Preferable Debugger`(**optional**)
-- Now, from a WSL command line in the project root, simply run `make windows-debug` or `make windows-release` to build and run a debug or release version of the game.
+- Now, from a WSL command line in the project root, run `make windows-staging` to prepare all the files necessary for the compilation process, including assets.
+- Run `make windows-debug` or `make windows-release` to build and run a debug or release version of the game.
 - Run `make help` and check out the 'Windows' section (or just look in the Makefile) to see what other related make targets are available.
 - The aforementioned Makefile commands will download/assemble resources and assets before compiling the game binaries. If you only want to (re)compile binaries, you can do so from within Visual Studio; simply open the project files under `ballisticacore_windows`.
 - It is technically possible to compile Windows binaries without having WSL installed if you are adventurous. The CI [Action](https://github.com/efroemling/ballistica/actions) for this repo does just that. Take a look at the Windows portion of [ci.yml](https://github.com/efroemling/ballistica/blob/master/.github/workflows/ci.yml) to see how it works. Of course this just gives you the binary executable; you will need to manually copy all the asset/support files in from a working install of the game or some other source if you want it to run successfully. For this reason the WSL route is preferable; it will handle all of that for you.
