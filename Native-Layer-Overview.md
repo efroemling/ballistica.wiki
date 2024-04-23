@@ -20,7 +20,7 @@ Windows builds are set up using [Microsoft Visual Studio](https://visualstudio.m
 - You will need [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) installed. Other versions may work but are not official 
  supported. After installing Visual Studio, install these individual components 
      * `MSBuild`
-     * `MSVCv142C++x64/86 build tools`
+     * `MSVC v143 - VS 2022 C++ x64/x86 build tools`
      * `Windows 10 SDK`
      * `Preferable Debugger`(**optional**)
 - Now, from a WSL command line in the project root, run `make windows-staging` to prepare all the files necessary for the compilation process, including assets.
