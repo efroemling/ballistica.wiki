@@ -8,7 +8,7 @@ If you're brand new to Ballistica, head over to the [README](https://github.com/
 ## Python 3.12 and venv magic
 April 23, 2024
 
-As part of the upcoming 1.7.34 update, the project has officially been upgraded to use Python 3.12. Anyone who's been around for a while knows the drill: make sure you've got a `python3.12` available on your path/etc. and you should be able to build the latest version. You may need to do a `make clean` or freshly clone the repo if you run into problems.
+As part of the upcoming 1.7.34 update, the project has officially been upgraded to use [Python 3.12](https://docs.python.org/3/whatsnew/3.12.html). Anyone who's been around for a while knows the drill: make sure you've got a `python3.12` available on your path/etc. and you should be able to build the latest version. You may need to do a `make clean` or freshly clone the repo if you run into problems.
 
 One fun feature that I added to correspond with the Python 3.12 update is a project-managed Python virtual-environment. This means that the project will no longer nag you about installing a bunch of Pip stuff like mypy, pylint, etc. It now simply does so itself and keeps it wrapped up in its own private little virtual-environment (in `.venv` if you're curious). This should make it easier to get up and running and make things more consistent for people.
 
