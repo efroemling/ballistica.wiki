@@ -27,6 +27,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * Depending on your version of Ubuntu you may need to add the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) to get access to Python 3.12. See Linux notes above since this is essentially the same.
 
 ### Android
+*Warning: I (Eric) have not tried this workflow; this info may be out of date.*
 * Download Termux from [GitHub](https://github.com/termux/termux-app/releases/latest) or F-Droid (Playstore builds for termux are deprecated). Open Termux and type `apt update && apt upgrade`. 
 * For **Non-rooted** phones:
   * After this type `pkg install proot && pkg install proot-distro`, after this type `proot-distro install ubuntu`.
@@ -39,7 +40,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 * Note: at this time, there are no 'prefab' targets to build Android versions of the game (this may be added in time), but most other pipeline functionality such as formatting and checking code should work.
 
 ### Note about Python Virtual Environments
-Previously, setting up the engine involved installing a number of Python packages through Pip, and there was instructions here on setting up a Python virtual environment to insulate these installations from the OS Python installation.
+Previously, working with the project involved installing a number of Python packages via `pip`, and there were instructions here for setting up a Python virtual environment to insulate these installations from the OS Python installation.
 As of the projects's upgrade to Python 3.12 in April 2024, this is no longer necessary. The project itself maintains a virtual environment (in `<project-root>/.venv`) and uses that for all its needs. This should make your life easier.
 
 ### Wrapping Up
