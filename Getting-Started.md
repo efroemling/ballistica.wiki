@@ -11,24 +11,20 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
   * Use the instructions at https://brew.sh for a standard homebrew install; this will live at `/opt/homebrew` on Apple Silicon and `/usr/local` on Intel.
   * Make sure homebrew binaries are available in your PATH. (running `which brew` should show you a valid binary path).
 
-* To install necessary dependencies, run `brew install libogg libvorbis sdl2 python@3.11 cmake`
-* You will need `python3.11` available in your PATH (try running `which python3.11`). It may not be there depending on what homebrew's default Python version is currently (try `python3 --version` to see what you have).  See [this post](https://discourse.brew.sh/t/how-to-default-python-3-8-on-my-mac-using-homebrew/7050/2) for a nondestructive way to get `python3.11` into your path in that case (just substitute 3.11 for 3.8). In a nutshell, it involves `brew install python@3.11` and then adding the following line to your .zshrc file:
-  * Intel: `export PATH="/usr/local/opt/python@3.11/bin:$PATH"`
-  * Apple Silicon: `export PATH="/opt/homebrew/opt/python@3.11/bin/$PATH"`
+* To install necessary dependencies, run `brew install libogg libvorbis sdl2 python@3.12 cmake`
 
 ### Linux
-* Linux prefab binaries are currently built on Ubuntu 20.04 for x86-64 and arm64, so you will probably need that or something newer/similar.
-* You will need Python 3.11 (specifically, `python3.11` needs to be in your PATH). This version is available by default on Ubuntu 22 LTS. On earlier versions of Ubuntu you can use the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa). You can also build Python from source or try [pyenv](https://github.com/pyenv/pyenv).
-  * Note that if Python 3.11 wasn't the default for your OS it is *highly* recommended to set up a Python [virtual environment](#optional-set-up-a-python-virtual-environment) to avoid errors. And there are benefits to doing so even if Python 3.11 *is* your default.
-* To install necessary dependencies on Ubuntu, run `sudo apt install python3-pip python3.11-dev python3.11-venv libopenal-dev libsdl2-dev libvorbis-dev cmake clang-format rsync`. Other Linux distros may vary.
+* Linux prefab binaries are currently built on Ubuntu 22.04 for x86-64 and arm64, so you will probably need that or something newer/similar.
+* You will need Python 3.12 (specifically, `python3.12` needs to be in your PATH). This may be available by default on new Ubuntu versions, or you can get it on older Ubuntus by installing the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa). You can also build Python from source or try [pyenv](https://github.com/pyenv/pyenv).
+* To install necessary project dependencies on Ubuntu, run `sudo apt install python3-pip python3.12-dev python3.12-venv libopenal-dev libsdl2-dev libvorbis-dev cmake clang-format rsync`. Other Linux distros may vary. And if you only plan to work with script and not compile the low level binary then you can skip a few of those (sdl2, verbs, make).
 
 
 
 ### Windows
 * The workflow in Windows involves the same Unix tools as on Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) which is available in Windows 10 or newer. Follow the instructions to install WSL, and then install the Ubuntu 22.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
 * Note that as of Windows 10 build 2004 (released spring 2020) WSL version 2 is available which runs significantly faster for our purposes. Follow your instructions [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10) to upgrade your setup if you'd like (though everything should still work under WSL 1).
-* To install necessary dependencies, run `sudo apt install python3-pip python3.11 python3.11-venv cmake clang-format rsync`
-* If you are using an older Ubuntu you may need to add the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) to get access to Python 3.11. See Linux notes above since this is essentially the same. It is also *highly* recommended to use a [virtual environment](#optional-set-up-a-python-virtual-environment) in this case to avoid errors.
+* To install necessary dependencies, run `sudo apt install python3-pip python3.12 python3.12-venv cmake clang-format rsync`
+* Depending on your version of Ubuntu you may need to add the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) to get access to Python 3.12. See Linux notes above since this is essentially the same.
 
 ### Android
 * Download Termux from [GitHub](https://github.com/termux/termux-app/releases/latest) or F-Droid (Playstore builds for termux are deprecated). Open Termux and type `apt update && apt upgrade`. 
@@ -42,22 +38,14 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
   * Now type `sudo apt update && sudo apt dist-upgrade && sudo apt install python3-pip libopenal-dev libsdl2-dev libvorbis-dev cmake git rsync`.
 * Note: at this time, there are no 'prefab' targets to build Android versions of the game (this may be added in time), but most other pipeline functionality such as formatting and checking code should work.
 
-### OPTIONAL: Set up a Python virtual environment.
-The engine and tools require installing a few Python packages, and working in a virtual environment means that these packages will be limited to that environment and won't affect your default Python install. It also helps prevent issues if you have installed Python 3.11 on a system that shipped with an older version of Python, since the virtual environment will prevent you from picking up old system-provided packages that may cause problems under 3.11.
-* This example uses [venv](https://docs.python.org/3/library/venv.html) but you could do the same thing with [virtualenv](https://virtualenv.pypa.io/en/latest/) if you prefer.
-* First, just for kicks, let's ask Python what packages it has installed. Run `python3.11 -m pip list` and check its output.
-  * Depending on your OS, you may see a lot of packages listed here. Using a virtual environment will let us start with a clean slate, which means we won't run into hard-to-debug package incompatibilities or old broken package versions.
-  * In some cases the list command may error. This can happen if you have installed Python3.11 on an older Ubuntu system for example. This is likely due to Python picking up system-provided packages that were designed for the OS's Python version but broken under 3.11. This is another reason for wanting a virtual environment: to avoid such errors.
-* First make sure `venv` is available. Run `python3.11 -m venv -h` and you should see some help text. If not, you may have to install some system package to get venv. On Ubuntu, for example, this would be `sudo apt install python3.11-venv`.
-* Once you're sure `venv` is installed, try creating a virtual environment in your home directory called 'pyba' (Python Ballistica). To do that, run `python3.11 -m venv ~/pyba`.
-* Now, to use that virtual environment, run `source ~/pyba/bin/activate`. When you do that you should see "(pyba)" appear at the beginning of your shell prompt. That means the virtual environment is active. To deactivate it, simply run `deactivate`. That's really all there is to it. You can add those commands to your .bashrc/.zshrc/etc if you'd like that virtual environment to be active or you can manually activate it when working with Ballistica stuff.
-* Now, with the pyba environment active, run `python3.11 -m pip list` once more. This time you should see a nice clean empty list. So now we can use pip to install exactly what we need and keep things clean and contained, and we can blow away pyba anytime we want to start over.
+### Note about Python Virtual Environments
+Previously, setting up the engine involved installing a number of Python packages through Pip, and there was instructions here on setting up a Python virtual environment to insulate these installations from the OS Python installation.
+As of the projects's upgrade to Python 3.12 in April 2024, this is no longer necessary. The project itself maintains a virtual environment (in `<project-root>/.venv`) and uses that for all its needs. This should make your life easier.
 
 ### Wrapping Up
-* At this point, no matter the platform, you should have a working Unix terminal, and typing `which python3.11` should show you the path to a working Python binary.
+* At this point, no matter the platform, you should have a working Unix terminal, and typing `which python3.12` should show you the path to a working Python binary.
 * Clone the Ballistica repo: `git clone https://github.com/efroemling/ballistica.git` (or with ssh: `git clone git@github.com:efroemling/ballistica.git`)
 * Now `cd ballistica` to jump into the project root. Some tools and commands expect to be run from the project root, so it is generally a good idea to do so if you are unsure.
-* If you set up a [virtual environment](#optional-set-up-a-python-virtual-environment) above, make sure it is active before doing this. Lastly install Python modules used by the engine and tools. To list them, run `tools/pcommand list_pip_reqs`.To install them, run `tools/pcommand install_pip_reqs`
 * You should now be ready to go 👍.
 
 # Basics
