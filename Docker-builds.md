@@ -1,0 +1,17 @@
+# Getting started
+
+## Installing docker
+Install docker with your package manager like apt, brew, pacman, etc like `pacman -S docker`
+
+## Building images
+Use the docker make targets like `make docker-server-debug` for building docker images.This will build a image with name like _bombsquad_server_debug_.
+**Note:** _Currently audio for gui builds is not wired up and the image will fail to run with audio.To combat this we can disable audio by changing the BA_ENABLE_AUDIO macro at src/ballistica/shared/buildconfig/buildconfig_cmake.h#L52 to 0_
+`#define BA_ENABLE_AUDIO 0`
+
+## Running containers
+We can check the name of images with `docker images` and run them with `docker run -it bombsquad_server_debug`
+For gui builds we need to provide some env variables and volumes to the x11 server(this will also work with wayland)
+```docker run it -e DISPLAY=$DISPLAY \
+                 -v /tmp/.X11-unix:/tmp/.X11-unix \
+                 --privileged=true --device /dev/snd:/dev/snd \
+                 bombsquad_gui_release```
