@@ -6,8 +6,7 @@ In modern versions of BombSquad, this is best done using cloud workspaces, which
 
 Once again, a video is worth a thousand words, so let's just watch this in action. The video link below shows how to create a workspace and add a plugin to it. (Just watch until the plugin prints 'Hello From My Plugin!' in BombSquad).
 
-[![Cloud Console Demo](https://img.youtube.com/vi/M7hl64df3IQ/sd1.jpg)](https://youtu.be/M7hl64df3IQ?t=1573)
-
+[![Cloud Console Demo](https://img.youtube.com/vi/M7hl64df3IQ/sd1.jpg)](https://youtu.be/M7hl64df3IQ&t=2031)  
 Now try this yourself.
 
 Create a workspace, add an empty plugin, set the workspace as active, and restart the game to see your plugin print to the screen.
