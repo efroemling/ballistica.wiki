@@ -10,7 +10,7 @@ Use the docker make targets like `make docker-server-debug` for building docker 
 We can check the name of images with `docker images` and run them with `docker run -it bombsquad_server_debug`
 ### GUI builds 
 We need to provide some env variables and volumes to the x11 server(this will also work with wayland)
-`sudo xhost +` to allow docker to access the display and then
+`xhost +` to allow docker to access the display and then
 ```
 docker run -it -e DISPLAY=$DISPLAY \
                  -e PULSE_SERVER=unix:/run/user/1000/pulse/native \
