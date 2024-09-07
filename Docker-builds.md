@@ -6,9 +6,6 @@ Install docker with your package manager like apt, brew, pacman, etc like `pacma
 ## Building images
 Use the docker make targets like `make docker-server-debug` for building docker images.This will build a image with name like _bombsquad_server_debug_.
 
-**Note:** _Currently audio for gui builds is not wired up and the image will fail to run with audio.To combat this we can disable audio by changing the BA_ENABLE_AUDIO macro at src/ballistica/shared/buildconfig/buildconfig_cmake.h#L52 to 0_
-`#define BA_ENABLE_AUDIO 0`
-
 ## Running containers
 We can check the name of images with `docker images` and run them with `docker run -it bombsquad_server_debug`
 ### GUI builds 
