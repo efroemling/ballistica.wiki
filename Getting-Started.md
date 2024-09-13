@@ -41,7 +41,8 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 
 ### Note about Python Virtual Environments
 Previously, working with the project involved installing a number of Python packages via `pip`, and there were instructions here for setting up a Python virtual environment to insulate these installations from the OS Python installation.
-As of the projects's upgrade to Python 3.12 in April 2024, this is no longer necessary. The project itself maintains a virtual environment (in `<project-root>/.venv`) and uses that for all its needs. This should make your life easier.
+As of the projects's upgrade to Python 3.12 in April 2024, this is no longer necessary. The project itself maintains a virtual environment (in `<project-root>/.venv`) and uses that for all its needs. This should make your life easier.  
+Note: running `make help` will create the .venv for you
 
 ### Wrapping Up
 * At this point, no matter the platform, you should have a working Unix terminal, and typing `which python3.12` should show you the path to a working Python binary.
