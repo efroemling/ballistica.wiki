@@ -15,22 +15,22 @@ So let's begin, shall we?
 
 ## Powerup Box
 
-PowerupBox and PowerupBoxFactory are located under `bastd/actor/powerupbox.py`, first find this line in the PowerupBoxFactory class
+PowerupBox and PowerupBoxFactory are located under `bascenev1lib/actor/powerupbox.py`, first find this line in the PowerupBoxFactory class
 ```python
-    tex_curse: ba.Texture
-    """Curse powerup ba.Texture."""
+    tex_curse: bs.Texture
+    """Curse powerup bs.Texture."""
 ```
 and add this line under it
 ```python
-    tex_inv: ba.Texture
+    tex_inv: bs.Texture
 ```
 that is going to be our texture, now find this line in the factory's init
 ```python
-        self.tex_curse = ba.gettexture('powerupCurse')
+        self.tex_curse = bs.gettexture('powerupCurse')
 ```
-add a line under it and use it to describe the texture of it using `ba.gettexture`, we're going to use the 'levelIcon' in this tutorial
+add a line under it and use it to describe the texture of it using `bs.gettexture`, we're going to use the 'levelIcon' in this tutorial
 ```python
-        self.tex_inv = ba.gettexture('levelIcon')
+        self.tex_inv = bs.gettexture('levelIcon')
 ```
 now we tell this to the PowerupBox class, find this line in it's init
 ```python
@@ -54,7 +54,7 @@ WARNING: Make sure the new line gets added before the `else` statement
 We're done with this part, now let's add this powerup box to the default powerup distribution roster.
 
 ## Default Powerup Roster
-Head on to `ba/_powerup.py`, this file contains some message classes regarding powerup functionality, and the default powerup distribution rosters which is exactly what we need; find this line
+Head on to `bascenev1/_powerup.py`, this file contains some message classes regarding powerup functionality, and the default powerup distribution rosters which is exactly what we need; find this line
 ```python
 def get_default_powerup_distribution() -> Sequence[tuple[str, int]]:
     """Standard set of powerups."""
@@ -91,18 +91,18 @@ this adds the "inv" powerup in the default powerup roster, "1" here is the proba
 
 Tip: Always set a high probability number for your custom powerup or remove all other powerups from the roster when testing your powerup to reduce the time spent testing
 
-That's done now, so let's head over to `bastd/actor/spaz.py` and add some actual function to our powerup.
+That's done now, so let's head over to `bascenev1lib/actor/spaz.py` and add some actual function to our powerup.
 
 ## Spaz Functionality
 
 First let's add a timer variable in Spaz's init, find
 ```python
-        self._curse_timer: ba.Timer | None = None
+        self._curse_timer: bs.Timer | None = None
 ```
 now add this under it
 ```python
-        self._inv_wear_off_timer: ba.Timer | None = None
-        self._inv_wear_off_flash_timer: ba.Timer | None = None
+        self._inv_wear_off_timer: bs.Timer | None = None
+        self._inv_wear_off_flash_timer: bs.Timer | None = None
 ```
 now let's handle "wearing off" the powerup
 ```python
@@ -115,18 +115,19 @@ now let's handle "wearing off" the powerup
     def _inv_wear_off(self) -> None:
         if self.node:
             self.node.invincible = False
-            ba.playsound(PowerupBoxFactory.get().powerdown_sound,
-                         position=self.node.position)
+            PowerupBoxFactory.get().powerdown_sound.play(
+                position=self.node.position
+            )
             self.node.billboard_opacity = 0.0
 ```
 `_inv_wear_off_flash` "flashes" the powerup texture before it runs out, and `_inv_wear_off` handles the actual functionality, now let's actually give the powerup to our poor spaz, inside Spaz's handlemessage, under
 ```python
-        elif isinstance(msg, ba.PowerupMessage):
+        elif isinstance(msg, bs.PowerupMessage):
 ```
 find
 ```python
             elif msg.poweruptype == 'health':
-                if self._cursed and not self._mcursed:
+                if self._cursed:
                     self._cursed = False
 
                     # Remove cursed material.
@@ -156,15 +157,13 @@ right under that, write this
                 tex = PowerupBoxFactory.get().tex_inv
                 self._flash_billboard(tex)
                 self.node.invincible = True
-                self._inv_wear_off_flash_timer = (ba.Timer(
-                    ((POWERUP_WEAR_OFF_TIME/4) - 2000),
-                    ba.WeakCall(self._inv_wear_off_flash),
-                    timeformat=ba.TimeFormat.MILLISECONDS))
-                self._inv_wear_off_timer = (ba.Timer(
-                    POWERUP_WEAR_OFF_TIME/4,
-                    ba.WeakCall(self._inv_wear_off),
-                    timeformat=ba.TimeFormat.MILLISECONDS))
+                self._inv_wear_off_flash_timer = (bs.Timer(
+                    ((POWERUP_WEAR_OFF_TIME/4000) - 2),
+                    bs.WeakCall(self._inv_wear_off_flash))
+                self._inv_wear_off_timer = (bs.Timer(
+                    POWERUP_WEAR_OFF_TIME/4000,
+                    bs.WeakCall(self._inv_wear_off))
 ```
-in this function, we flash the powerup texture, then we make spaz invincible, and after that, we set a `ba.Timer` to reverse the actions of the powerup after 1/4th of the default powerup time, and we call the flash timer to flash the powerup running out texture 2 seconds beforehand.
+in this function, we flash the powerup texture, then we make spaz invincible, and after that, we set a `bs.Timer` to reverse the actions of the powerup after 1/4th of the default powerup time, and we call the flash timer to flash the powerup running out texture 2 seconds beforehand.
 
 Well, that should do it (hopefully), I hope you learned something new, also, if you end up making something cool with this and you'd like to share it with everyone, you can head over to [The Official BombSquad/Ballistica Discord Server](https://ballistica.net/discord) and share it with all of us! Happy modding!
