@@ -73,7 +73,7 @@ Instead of code like this:
 ```python
 from typing import Union, Optional
 possibly_str: Optional[str] = 'HELLO' if random.random() > 0.5 else None
-assert isinstance(possibly_str, (str, type(None))
+assert isinstance(possibly_str, (str, type(None)))
 str_or_int: Union[str, int] = 'HELLO' if random.random() > 0.5 else 123
 ```
 We can now do this:
