@@ -312,40 +312,55 @@ The root project Makefile contains several targets used to check code. You can r
 3. #### Getter/Setter Function Names
     Google's [guidelines](https://google.github.io/styleguide/cppguide.html#Function_Names) specify that getter/setter functions may be named like variables (snake_case) instead of the usual PascalCase. We want to go a bit further clarifying what should be named this way and what should not so that the user can make certain assumptions about their operation.
     - Snake-case getter/setters should always be defined within the class declaration. 
-    - Snake-case getter/setters should do nothing but assign to or return a member variable, and should have no side effects or checks when compiled in release mode. This means assert() or other such debug-mode-only checks are allowed, but things like BA_PRECONDITION() are not (since preconditions run in release mode).
+    - Snake-case getter/setters should do nothing but assign to or return member variables sharing their name, and should have no side effects or checks when compiled in release mode. This means assert() or other such debug-mode-only checks are allowed, but things like BA_PRECONDITION() are not (since preconditions run in release mode).
+    - Getters/setters that qualify for snake_case naming may still choose to use PascalCase if they are not performance sensitive; this way they don't need to be renamed in the future if check or side effects are added.
 
     With these guidelines, a user calling a snake-case getter/setter can assume that the function call will be optimized away into a direct access of the underlying variable, meaning they can skip storing values to intermediate variables/etc.
     ```c++
     class MyClass {
       public:
 
-        // Defined inline and simple access; snake_case allowed.
+        // Defined inline and simple access; can be snake_case.
         auto foo() { return foo_; }
 
-        // Extra logic involved; snake_case not allowed.
+        // Extra logic involved and name does not match variable;
+        // should not be snake_case.
         auto FooNext() { return foo_ + 1; }
 
-        // Defined inline and simple assignment: snake_case allowed.
+        // Defined inline and simple assignment: can be snake_case
+        // (but may choose not to be if we don't want to guarantee 
+        // these constraints into the future).
         void set_foo(int val) { foo_ = val; }
 
-        // Not defined inline; snake_case not allowed.
+        // Not defined inline; should not be snake_case.
         void SetFoo(int val);
         
-        // Has checks or side effects only on debug builds: snake_case allowed.
+        // Has checks or side effects only on debug builds:
+        // can be snake_case.
         void set_bar(int val) {
             assert(val > 0);
             bar_ = val;
         }
 
-        // Has checks or side effects on all builds: snake_case not allowed.
+        // Has checks or side effects on all builds:
+        // should not be snake_case.
         void SetBar(int val) {
             BA_PRECONDITION(val > 0);
             bar_ = val;
         }
 
+        // Multiple assignments but logically a single assignment
+        // and all rules are met; can be snake_case.
+        void set_eep(int val1, int val2) {
+            eep1_ = val1;
+            eep2_ = val2;
+        }
+
       private:
         int foo_{};
         int bar_{};
+        int eep1_{};
+        int eep2_{};
     }
     ```
 
