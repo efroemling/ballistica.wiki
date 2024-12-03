@@ -349,8 +349,8 @@ The root project Makefile contains several targets used to check code. You can r
             bar_ = val;
         }
 
-        // Multiple assignments but logically a single assignment
-        // and all rules are met; can be snake_case.
+        // Multiple variables involved but logically still
+        // a simple value assignment: can be snake_case.
         void set_eep(int val1, int val2) {
             eep1_ = val1;
             eep2_ = val2;
