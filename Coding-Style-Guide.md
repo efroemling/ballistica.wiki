@@ -323,7 +323,7 @@ The root project Makefile contains several targets used to check code. You can r
         // Defined inline and simple access; can be snake_case.
         auto foo() const { return foo_; }
 
-        // Extra logic involved and name does not match variable;
+        // Extra logic involved beyond getting/setting;
         // should not be snake_case.
         auto FooNext() const { return foo_ + 1; }
 
@@ -338,29 +338,42 @@ The root project Makefile contains several targets used to check code. You can r
         // Has checks or side effects only on debug builds:
         // can be snake_case.
         void set_bar(int val) {
-            assert(val > 0);
-            bar_ = val;
+          assert(val > 0);
+          bar_ = val;
         }
 
         // Has checks or side effects on all builds:
         // should not be snake_case.
         void SetBar(int val) {
-            BA_PRECONDITION(val > 0);
-            bar_ = val;
+          BA_PRECONDITION(val > 0);
+          bar_ = val;
         }
 
         // Multiple variables involved but logically still
         // simple value assignment: can be snake_case.
         void set_eep(int val1, int val2) {
-            eep1_ = val1;
-            eep2_ = val2;
+          eep1_ = val1;
+          eep2_ = val2;
         }
 
+        // Accessing inline method of member which itself
+        // is a simple variable lookup; can be snake_case.
+        auto foof() const -> Foof* {
+          return foof_.get();
+        }
+
+        // Accessing operator (*) of member which performs
+        // checks and may throw exceptions; should not be
+        // snake_case.
+        auto Foof() -> Foof {
+          return *foof_;
+        }
       private:
         int foo_{};
         int bar_{};
         int eep1_{};
         int eep2_{};
+        Object::Ref<Foof> foof_;
     }
     ```
 
