@@ -321,11 +321,11 @@ The root project Makefile contains several targets used to check code. You can r
       public:
 
         // Defined inline and simple access; can be snake_case.
-        auto foo() { return foo_; }
+        auto foo() const { return foo_; }
 
         // Extra logic involved and name does not match variable;
         // should not be snake_case.
-        auto FooNext() { return foo_ + 1; }
+        auto FooNext() const { return foo_ + 1; }
 
         // Defined inline and simple assignment: can be snake_case
         // (but may choose not to be if we don't want to guarantee 
