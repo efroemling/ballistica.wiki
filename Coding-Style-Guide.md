@@ -383,7 +383,7 @@ The root project Makefile contains several targets used to check code. You can r
           return *foof_;
         }
 
-        // Simple const value comparison; can be snake_case.
+        // Simple single value comparison; can be snake_case.
         auto has_foof() const { return foof_.get() != nullptr; }
 
       private:
