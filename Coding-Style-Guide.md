@@ -319,6 +319,7 @@ The root project Makefile contains several targets used to check code. You can r
 
     With these guidelines adhered to, a user calling a snake_case method can assume that the function call will be optimized away into a direct access of underlying class instance data, meaning that snake_case methods can be conceptualized simply as direct member variable access.
     ```c++
+    // Some examples of methods that should and should not be snake_case:
     class MyClass {
       public:
 
