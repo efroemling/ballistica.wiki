@@ -317,7 +317,7 @@ The root project Makefile contains several targets used to check code. You can r
     - Though this slightly blurs the 'no-logic' rule, we also allow snake_case for simple value comparisons; in particular returning whether a value is nullptr or not.
     - Functions that qualify for snake_case naming may still choose to use PascalCase if they are not performance sensitive; this way they don't need to be renamed in the future if checks or side effects are added.
 
-    With these guidelines, a user calling a snake-case getter/setter can assume that the function call will be optimized away into a direct access of underlying class instance data, meaning such calls are inexpensive and need not be used sparingly.
+    With these guidelines adhered to, a user calling a snake_case method can assume that the function call will be optimized away into a direct access of underlying class instance data, meaning that snake_case methods can be conceptualized simply as direct member variable access.
     ```c++
     class MyClass {
       public:
