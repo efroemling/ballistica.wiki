@@ -357,9 +357,8 @@ The root project Makefile contains several targets used to check code. You can r
           eep2_ = val2;
         }
 
-        // Accessing member method which resolves to direct
-        // member access (inferable here due to get() being
-        // snake_case): can be snake_case.
+        // Calling member method which itself resolves to
+        // direct member access: can be snake_case.
         auto foof() const -> Foof* {
           return foof_.get();
         }
