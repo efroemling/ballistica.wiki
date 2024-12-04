@@ -330,7 +330,7 @@ The root project Makefile contains several targets used to check code. You can r
         // should not be snake_case.
         auto FooNext() const { return foo_ + 1; }
 
-        // Defined inline and simple assignment: can be snake_case
+        // Defined inline and simple assignment: can be snake_case.
         void set_foo(int val) { foo_ = val; }
 
         // Not defined inline; should not be snake_case.
