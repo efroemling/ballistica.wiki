@@ -312,7 +312,7 @@ The root project Makefile contains several targets used to check code. You can r
 3. #### Getter/Setter Function Names
     Google's [guidelines](https://google.github.io/styleguide/cppguide.html#Function_Names) specify that getter/setter functions may be named like variables (snake_case) instead of the usual PascalCase. We want to go a bit further clarifying what should be named this way and what should not so that the user can make certain assumptions about their operation.
     - Snake-case getter/setters should always be defined within the class declaration. 
-    - Snake-case getter/setters should do nothing but assign to or return member variables sharing their name, and should have no side effects or checks when compiled in release mode. This means assert() or other such debug-mode-only checks are allowed, but things like BA_PRECONDITION() are not (since preconditions run in release mode).
+    - Snake-case getter/setters should do nothing but assign to or return member variables and should have no side effects or checks when compiled in release mode. This means assert() or other such debug-mode-only checks are allowed, but things like BA_PRECONDITION() are not (since preconditions run in release mode).
     - Getters/setters that qualify for snake_case naming may still choose to use PascalCase if they are not performance sensitive; this way they don't need to be renamed in the future if check or side effects are added.
 
     With these guidelines, a user calling a snake-case getter/setter can assume that the function call will be optimized away into a direct access of the underlying variable, meaning they can skip storing values to intermediate variables/etc.
@@ -350,7 +350,7 @@ The root project Makefile contains several targets used to check code. You can r
         }
 
         // Multiple variables involved but logically still
-        // a simple value assignment: can be snake_case.
+        // simple value assignment: can be snake_case.
         void set_eep(int val1, int val2) {
             eep1_ = val1;
             eep2_ = val2;
