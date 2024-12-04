@@ -310,11 +310,11 @@ The root project Makefile contains several targets used to check code. You can r
     ```
 
 3. #### Getter/Setter Function Names
-    Google's [guidelines](https://google.github.io/styleguide/cppguide.html#Function_Names) specify that getter/setter functions may be named like variables (snake_case()) instead of the usual PascalCase(). We want to go a bit further clarifying what should be named this way and what should not so that the user can make certain assumptions about their operation.
-    - Snake-case getter/setters should always be defined within the class declaration. 
-    - Snake-case getter/setters should do nothing but assign to or return member variables and should have no side effects or checks when compiled in release mode. This means assert() or other such debug-mode-only checks are allowed, but things like BA_PRECONDITION() are not (since preconditions run in release mode).
-    - Snake-case getter/setters may themselves call getter/setter methods or operators of child objects, but only ones that resolve to a direct variable access with no pointer redirections or extra logic.
-    - Though this slightly blurs the 'no-logic' rule, we also allow camel-case for simple value comparisons; in particular returning whether a value is nullptr or not.
+    Google's [guidelines](https://google.github.io/styleguide/cppguide.html#Function_Names) specify that getter/setter functions may be named like variables (snake_case()) instead of the usual PascalCase(). We want to elaborate on exactly which class methods should be named in that manner and what purpose this alternate naming style serves.
+    - Snake-case methods should always be defined within the class declaration (allowing the compiler to optionally inline the code in all circumstances). 
+    - Snake-case methods should do nothing but assign to or return member variables and should have no side effects or checks when compiled in release mode. This means assert() or other such debug-mode-only checks are allowed, but things like BA_PRECONDITION() are not (since BA_PRECONDITION() runs in release mode).
+    - Snake-case methods may themselves call methods or operators of child objects, but only ones that meet all these same criteria (so that the entire nested function chain can be optimized down to a simple member variable access).
+    - Though this slightly blurs the 'no-logic' rule, we also allow snake_case for simple value comparisons; in particular returning whether a value is nullptr or not.
     - Functions that qualify for snake_case naming may still choose to use PascalCase if they are not performance sensitive; this way they don't need to be renamed in the future if checks or side effects are added.
 
     With these guidelines, a user calling a snake-case getter/setter can assume that the function call will be optimized away into a direct access of underlying class instance data, meaning such calls are inexpensive and need not be used sparingly.
