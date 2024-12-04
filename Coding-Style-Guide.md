@@ -317,7 +317,7 @@ The root project Makefile contains several targets used to check code. You can r
     - Though this slightly blurs the 'no-logic' rule, we also allow camel-case for simple constant value comparisons; in particular returning whether a value is nullptr or not.
     - Functions that qualify for snake_case naming may still choose to use PascalCase if they are not performance sensitive; this way they don't need to be renamed in the future if checks or side effects are added.
 
-    With these guidelines, a user calling a snake-case getter/setter can assume that the function call will be optimized away into a direct access of the underlying variable, meaning they can skip storing values to intermediate variables/etc.
+    With these guidelines, a user calling a snake-case getter/setter can assume that the function call will be optimized away into a direct access of underlying class instance data, meaning such calls are inexpensive and do not need to be used sparingly.
     ```c++
     class MyClass {
       public:
