@@ -358,9 +358,9 @@ The root project Makefile contains several targets used to check code. You can r
           eep2_ = val2;
         }
 
-        // Accessing snake_case method of a member which resolves
-        // to direct variable access (which we know because it is
-        // itself snake_case): can be snake_case.
+        // Accessing member method which resolves to direct
+        // member access (inferable here due to get() being
+        // snake_case): can be snake_case.
         auto foof() const -> Foof* {
           return foof_.get();
         }
@@ -376,7 +376,7 @@ The root project Makefile contains several targets used to check code. You can r
           return foof2_.subval;
         }
 
-        // Accessing operator * of a member which in this case
+        // Accessing operator* of a member which in this case
         // (Object::Ref) performs checks and may throw exceptions;
         // should not be snake_case.
         auto Foof() -> Foof {
