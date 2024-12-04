@@ -314,10 +314,10 @@ The root project Makefile contains several targets used to check code. You can r
     - Snake-case getter/setters should always be defined within the class declaration. 
     - Snake-case getter/setters should do nothing but assign to or return member variables and should have no side effects or checks when compiled in release mode. This means assert() or other such debug-mode-only checks are allowed, but things like BA_PRECONDITION() are not (since preconditions run in release mode).
     - Snake-case getter/setters may themselves call getter/setter methods or operators of child objects, but only ones that resolve to a direct variable access with no pointer redirections or extra logic.
-    - Though this slightly blurs the 'no-logic' rule, we also allow camel-case for simple constant value comparisons; in particular returning whether a value is nullptr or not.
+    - Though this slightly blurs the 'no-logic' rule, we also allow camel-case for simple value comparisons; in particular returning whether a value is nullptr or not.
     - Functions that qualify for snake_case naming may still choose to use PascalCase if they are not performance sensitive; this way they don't need to be renamed in the future if checks or side effects are added.
 
-    With these guidelines, a user calling a snake-case getter/setter can assume that the function call will be optimized away into a direct access of underlying class instance data, meaning such calls are inexpensive and do not need to be used sparingly.
+    With these guidelines, a user calling a snake-case getter/setter can assume that the function call will be optimized away into a direct access of underlying class instance data, meaning such calls are inexpensive and need not be used sparingly.
     ```c++
     class MyClass {
       public:
