@@ -330,8 +330,8 @@ The root project Makefile contains several targets used to check code. You can r
         auto FooNext() const { return foo_ + 1; }
 
         // Defined inline and simple assignment: can be snake_case
-        // (but may choose not to be if we don't want to guarantee 
-        // these constraints into the future).
+        // (but may choose not to be if we think we might add checks
+        // or side effects in the future).
         void set_foo(int val) { foo_ = val; }
 
         // Not defined inline; should not be snake_case.
