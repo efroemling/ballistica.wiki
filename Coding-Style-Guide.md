@@ -312,10 +312,12 @@ The root project Makefile contains several targets used to check code. You can r
     ```
 
 3. #### Getter/Setter Function Names
-    Google's [guidelines](https://google.github.io/styleguide/cppguide.html#Function_Names) specify that getter/setter functions may be named like variables (snake_case()) instead of the usual PascalCase(). We want to elaborate on exactly which class methods should be named in that manner and what purpose this alternate naming style serves.
-    - Snake-case methods should always be defined within the class declaration (allowing the compiler to optionally inline the code in all circumstances). 
+    Google's [guidelines](https://google.github.io/styleguide/cppguide.html#Function_Names) specify that getter/setter functions may be named like variables (snake_case()) instead of the usual PascalCase(). We want to elaborate on and slightly modify this convention. In a nutshell, snake_case functions should always resolve to a simple direct access of some contained object.
+    - Snake-case methods should always be defined within the class declaration (allowing the compiler to optionally inline the code in all circumstances).
+    - Virtual functions should never be snake_case, as they will never be inlined and involve looking up function pointers based on the class.
     - Snake-case methods should do nothing but assign to or return member variables and should contain no other logic or side effects or checks when compiled in release mode. This means assert() or other such debug-mode-only checks are allowed, but things like BA_PRECONDITION() are not (since BA_PRECONDITION() runs in release mode).
-    - Snake-case methods may themselves call methods or operators of child objects, but only ones that meet all these same criteria (so that the entire nested function chain can be optimized down to a simple member variable access). Note that this only applies to directly embedded objects; pointer dereferences count as extra logic and thus disqualify a method from being snake_case.
+    - Snake-case methods should only access values directly contained in themselves or in embedded child objects; pointer redirections count as logic and are disallowed. So a getter that returns `subobj_.pos.x` can be snake_case but one that returns `subobjptr_->pos.x` can not.
+    - Snake-case methods may themselves call methods or operators of child objects, but only ones that meet all this same simple-direct-access criteria (so that the entire nested function chain can be optimized down to a simple member variable access). Generally this means calling snake_case methods is ok, but calling operators depends on what the operator does.
     - Though this slightly blurs the 'no-logic' rule, we also allow snake_case for simple value comparisons; in particular returning whether a value is nullptr or not.
     - Functions that qualify for snake_case naming may still choose to use PascalCase if they are not performance sensitive; this way they don't need to be renamed in the future if checks or side effects are added.
 
