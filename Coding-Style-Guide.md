@@ -312,7 +312,7 @@ The root project Makefile contains several targets used to check code. You can r
     ```
 
 3. #### Getter/Setter Function Names
-    Google's [guidelines](https://google.github.io/styleguide/cppguide.html#Function_Names) specify that getter/setter functions may be named like variables (snake_case()) instead of the usual PascalCase(). We want to elaborate on and slightly modify this convention. In a nutshell, snake_case functions should always resolve to a simple direct access of some contained object.
+    Google's [guidelines](https://google.github.io/styleguide/cppguide.html#Function_Names) specify that getter/setter functions may be named like variables (snake_case()) instead of the usual PascalCase(). We want to elaborate on and slightly modify this convention. In a nutshell, a user should be able to assume that a snake_case function is conceptually equivalent to a simple direct access of some contained object/value (at least when compiled in release mode).
     - Snake-case methods should always be defined within the class declaration (allowing the compiler to optionally inline the code in all circumstances).
     - Virtual functions should never be snake_case, as they will never be inlined and involve looking up function pointers based on the class.
     - Snake-case methods should do nothing but assign to or return member variables and should contain no other logic or side effects or checks when compiled in release mode. This means assert() or other such debug-mode-only checks are allowed, but things like BA_PRECONDITION() are not (since BA_PRECONDITION() runs in release mode).
@@ -321,7 +321,6 @@ The root project Makefile contains several targets used to check code. You can r
     - Though this slightly blurs the 'no-logic' rule, we also allow snake_case for simple value comparisons; in particular returning whether a value is nullptr or not. A statements such as `foo.exists()` can be more convenient than `foo.get() != nullptr`.
     - Functions that qualify for snake_case naming may still choose to use PascalCase if they are not performance sensitive; this way they don't need to be renamed in the future if checks or side effects are added.
 
-    With these guidelines adhered to, a user calling a snake_case method can assume that the function call will be optimized away into a direct access of underlying class instance data, meaning that snake_case methods can be conceptualized simply as direct member variable access.
     ```c++
     // Some examples of methods that should and should not be snake_case:
     class MyClass {
