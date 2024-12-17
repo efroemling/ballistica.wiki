@@ -306,6 +306,8 @@ The root project Makefile contains several targets used to check code. You can r
     class MyClass {
       public:
         void MyPublicMethod() {}
+      private:
+        void MyPrivateMethod_() {}
     }
     ```
 
