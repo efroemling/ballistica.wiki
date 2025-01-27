@@ -6,6 +6,8 @@
 
 [[Contributing]]
 
+[Changelog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md)
+
 [[Roadmap]]
 
 ### Design Docs
@@ -31,5 +33,3 @@
 [[Meta Tag System]]
 
 [[Knowledge Nuggets]]
-
-[Changelog](https://github.com/efroemling/ballistica/blob/master/CHANGELOG.md)
