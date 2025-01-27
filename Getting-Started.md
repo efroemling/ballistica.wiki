@@ -1,6 +1,6 @@
 This repository contains not only sources for the game, but also an environment for automatically downloading and running prebuilt game binaries, type-checking and formatting code, and other handy functionality. This page helps you get started with all of that.
 
-**Note**: The engine now supports [[Workspaces]] which let you mod the game using nothing but a web-browser or text editor. This can be a nice place to start if you're new to Ballistica or don't feel like setting up a full development environment just yet.
+**Note**: The engine now supports [[Workspaces]] which lets you mod the game using nothing but a web-browser or text editor. This can be a nice place to start if you're new to Ballistica or don't feel like setting up a full development environment just yet.
 
 # Preparing Your Environment
 You will need an up-to-date Mac, Windows, or Linux machine to work with Ballistica. On Android, you will need a high speed phone with 3 gb of free space. You will also need a basic understanding of a Unix command line. Per-platform details as follows:
@@ -13,18 +13,18 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 
 * To install necessary dependencies, run `brew install libogg libvorbis sdl2 python@3.12 cmake`
 
+
 ### Linux
 * Linux prefab binaries are currently built on Ubuntu 22.04 for x86-64 and arm64, so you will probably need that or something newer/similar.
 * You will need Python 3.12 (specifically, `python3.12` needs to be in your PATH). This may be available by default on new Ubuntu versions, or you can get it on older Ubuntus by installing the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa). You can also build Python from source or try [pyenv](https://github.com/pyenv/pyenv).
 * To install necessary project dependencies on Ubuntu, run `sudo apt install python3-pip python3.12-dev python3.12-venv libopenal-dev libsdl2-dev libvorbis-dev cmake clang-format rsync`. Other Linux distros may vary. And if you only plan to work with script and not compile the low level binary then you can skip a few of those (sdl2, verbs, make).
 
 
-
 ### Windows
 * The workflow in Windows involves the same Unix tools as on Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) which is available in Windows 10 or newer. Follow the instructions to install WSL, and then install the Ubuntu 22.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
 * Note that as of Windows 10 build 2004 (released spring 2020) WSL version 2 is available which runs significantly faster for our purposes. Follow your instructions [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10) to upgrade your setup if you'd like (though everything should still work under WSL 1).
 * To install necessary dependencies, run `sudo apt install python3-pip python3.12 python3.12-venv cmake clang-format rsync`
-* Depending on your version of Ubuntu you may need to add the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) to get access to Python 3.12. See Linux notes above since this is essentially the same.
+* Depending on your version of Ubuntu you may need to add the [Deadsnakes PPA](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) to get access to Python 3.12. See Linux notes above since this is essentially the same.
 
 ### Android
 *Warning: I (Eric) have not tried this workflow; this info may be out of date.*
@@ -42,7 +42,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 ### Note about Python Virtual Environments
 Previously, working with the project involved installing a number of Python packages via `pip`, and there were instructions here for setting up a Python virtual environment to insulate these installations from the OS Python installation.
 As of the projects's upgrade to Python 3.12 in April 2024, this is no longer necessary. The project itself maintains a virtual environment (in `<project-root>/.venv`) and uses that for all its needs. This should make your life easier.  
-Note: running `make help` will create the .venv for you
+Note: Running `make help` will create the .venv for you.
 
 ### Wrapping Up
 * At this point, no matter the platform, you should have a working Unix terminal, and typing `which python3.12` should show you the path to a working Python binary.
