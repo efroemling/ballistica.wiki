@@ -12,4 +12,4 @@ Here you can learn about how to tweak the game or add your own mini-games, chara
 [[ Episode 3: Ninja Bomb Fight! | Modding Guide Episode 3: Ninja Bomb Fight! ]] <br>
 [[ Episode 4: Custom Powerups | Modding Guide Episode 4: Custom Powerups ]] <br>
 
-Once you've gone through this guide, you can hop on the official [Discord Server](https://ballistica.net/discord) to meet some fellow community members (and myself). It's a great place to learn and see fun stuff that people are making in the game.
+Once you've gone through this guide, you can visit other pages of the wiki or/and you can hop on the official [Discord Server](https://ballistica.net/discord) to meet some fellow community members (and myself). A place to learn and see stuff that people are making in the game.
