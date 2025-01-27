@@ -146,5 +146,5 @@ As mentioned in the [roadmap](https://github.com/efroemling/ballistica/wiki/Road
 Notes:
 - Update: generic Android test builds are also now available also (as of 1.5.6)
 - There is now open testing for the Google Play Android version. To opt-in to testing, go [here](https://play.google.com/apps/testing/net.froemling.bombsquad) or look for the 'Join beta' option in the Google Play store.
-- I will begin rolling these out slowly to Google Play, the Mac App Store, etc. soon in a staggered fashion.
+- I will begin rolling these out slowly to Google Play, the App Store, etc. soon in a staggered fashion.
 - These official BombSquad releases are basically identical to what you get if you run the current prefab Ballistica builds from here. The main difference is that things are named 'BombSquad' instead of 'BallisticaCore' and tournaments should be functional (tournament scores submitted from BallisticaCore builds are rejected).
