@@ -1,6 +1,6 @@
 If you'd like to contribute to the project, the following is a list of guidelines and potential ways to do so:
 
-## Bug Fixes:
+## Bugfixes:
 These are always welcome, and often the easiest way to get started contributing to the project. During normal operation, the app should print nothing to stdout/logs, so if you see stack traces or other messages showing up there it generally means something is wrong that can potentially be fixed.
 
 ## Code Cleanup:
@@ -20,7 +20,7 @@ There is lots that could be useful here. Some examples:
 
 # Things NOT to Contribute:
 While all forms of tinkering are fully encouraged in the Ballistica/BombSquad community, some things are better done externally (or with explicit approval beforehand):
-- ### MiniGames, Maps, and other Mods
+- ### Minigames, Maps, and other Mods
   When developing these, it is recommended to fork this repo so you can use the tools and pipelines contained here, but please don't submit them back upstream unless explicitly asked. I would like to keep this core repo somewhat small and maintainable with a 'proof of concept' set of games, maps, etc. This is mainly to keep the amount of code needing to be tested and updated during major revisions reasonable.
 - ### Gameplay Changes
-  Please do not submit PRs containing arbitrary gameplay changes without having a discussion first in the [issues](https://github.com/efroemling/ballistica/issues) section. Feel free to write plugins and mods experimenting with different ideas, or to add hooks to the game allowing for such experimentation. But when it comes to gameplay, people have many different opinions and ideas and it is best to hold a proper discussion and make sure there is a consensus and approval before proceeding to avoid 'too many cooks in the kitchen' scenarios.
+  Please do not submit PRs containing arbitrary gameplay changes without having a discussion first in the [issues](https://github.com/efroemling/ballistica/issues) section. Feel free to write plugins and mods experimenting with different ideas, or to add hooks to the game allowing for such experimentation. But when it comes to gameplay, people have many different opinions and ideas and it's best to hold a proper discussion and make sure there is a consensus and approval before proceeding to avoid 'too many cooks in the kitchen' scenarios.
