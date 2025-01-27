@@ -1,4 +1,4 @@
-[[Wiki Home]]
+[[Home]]
 
 [[Getting Started]]
 
