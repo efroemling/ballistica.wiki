@@ -16,6 +16,7 @@ docker run -it -e DISPLAY=$DISPLAY \
                  -e PULSE_SERVER=unix:/run/user/1000/pulse/native \
                  -v /tmp/.X11-unix:/tmp/.X11-unix \
                  -v /run/user/1000/pulse:/run/user/1000/pulse \
+                 -v ~/.ballisticakit/:/root/.ballisticakit \
                  --privileged=true --device /dev/snd:/dev/snd \
                  bombsquad_gui_release
 ```
