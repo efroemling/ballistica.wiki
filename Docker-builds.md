@@ -12,6 +12,13 @@ We can check the name of images with `docker images` and run them with `docker r
 We need to provide some env variables and volumes to the x11 server(this will also work with wayland)
 `xhost +local:docker` to allow docker to access the display and then
 ```
+BS_IMAGE_NAME=bombsquad_gui_debug \
+                 docker compose \
+                 -f config/docker/docker-compose.yml \
+                 run bombsquad_gui
+```
+> OR
+```
 docker run -it -e DISPLAY=$DISPLAY \
                  -e PULSE_SERVER=unix:/run/user/1000/pulse/native \
                  -v /tmp/.X11-unix:/tmp/.X11-unix \
