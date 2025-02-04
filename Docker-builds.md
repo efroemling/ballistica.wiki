@@ -38,3 +38,6 @@ docker run -it -e DISPLAY=$DISPLAY \
 | Manual | `docker build -t bombsquad_gui_debug -f config/docker/Dockerfile .` | Custom configurations |
 | Compose | `BS_IMAGE_NAME=bombsquad_gui_debug docker compose -f config/docker/docker-compose.yml build bombsquad_gui` | Simple preset configurations |
 
+## For multi arch builds
+`docker buildx create --name mybuilder --use`
+
