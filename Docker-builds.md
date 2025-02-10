@@ -1,7 +1,7 @@
 # Getting started
 
 ## Installing docker
-Install docker with your package manager like apt, brew, pacman, etc like `pacman -S docker`
+Install docker with your package manager like apt, brew, pacman, etc like `pacman -S docker docker-compose`
 
 ## Before You Begin
 - [ ] Install Docker Engine + CLI tools
