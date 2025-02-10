@@ -11,6 +11,11 @@ Install docker with your package manager like apt, brew, pacman, etc like `pacma
 ## Building images
 Use the docker make targets like `make docker-server-debug` for building docker images.This will build a image with name like _bombsquad_server_debug_.
 
+## Loading downloaded image
+- Download latest image [here](https://github.com/efroemling/ballistica/releases/latest)
+- Unzip to get the tar file
+- Load it with `docker load < bombsquad_docker_gui.tar`
+
 ## Running containers
 We can check the name of images with `docker images` and run them with `docker run -it bombsquad_server_debug`
 ### GUI builds 
