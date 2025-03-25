@@ -8,6 +8,10 @@ Install docker with your package manager like apt, brew, pacman, etc like `pacma
 - [ ] Enable [Linux permissions](https://docs.docker.com/engine/install/linux-postinstall/)
 - [ ] Allocate 4GB+ disk space for images
 
+## Getting official prebuilt images
+Get prebuilt [server_images](https://github.com/efroemling/ballistica/pkgs/container/ballistica%2Fbombsquad_server) or [gui images](https://github.com/efroemling/ballistica/pkgs/container/ballistica%2Fbombsquad_gui)
+like `docker pull ghcr.io/efroemling/ballistica/bombsquad_server:latest`
+
 ## Building images
 Use the docker make targets like `make docker-server-debug` for building docker images.This will build a image with name like _bombsquad_server_debug_.
 
