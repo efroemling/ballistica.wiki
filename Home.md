@@ -139,7 +139,7 @@ It's been a long process of bug fixing and polishing, but I'm happy to say that 
 ## BombSquad 1.5 is Here!!!!
 After several weeks of cleanup and testing, I'm happy to say that BombSquad 1.5, the first version of the game using this Ballistica codebase, is here.
 
-Grab test builds at https://files.ballistica.net/bombsquad/builds/
+Grab test builds at https://ballistica.net/downloads
 
 As mentioned in the [roadmap](https://github.com/efroemling/ballistica/wiki/Roadmap), the goal with 1.5 is to transition the existing game to the new architecture. Most of the exciting new features will be coming in the next few versions and building on this foundation. But for now, please holler if anything seems broken or functionally different from what it was in 1.4. The sooner we can work through any bugs the sooner we can move on to the fun stuff...
 
