@@ -28,7 +28,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 
 ### Android
 *Warning: I (Eric) have not tried this workflow; this info may be out of date.*
-* Download Termux from [GitHub](https://github.com/termux/termux-app/releases/latest) or F-Droid (Playstore builds for termux are deprecated). Open Termux and type `apt update && apt upgrade`. 
+* Download Termux from [GitHub](https://github.com/termux/termux-app/releases/latest), F-Droid or Playstore. Open Termux and type `apt update && apt upgrade`. 
 * For **Non-rooted** phones:
   * After this type `pkg install proot && pkg install proot-distro`, after this type `proot-distro install ubuntu`.
   * Now type `proot-distro login ubuntu`. This will be your workspace.
