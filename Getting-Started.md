@@ -11,20 +11,20 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
   * Use the instructions at https://brew.sh for a standard homebrew install; this will live at `/opt/homebrew` on Apple Silicon and `/usr/local` on Intel.
   * Make sure homebrew binaries are available in your PATH. (running `which brew` should show you a valid binary path).
 
-* To install necessary dependencies, run `brew install libogg libvorbis sdl2 python@3.12 cmake`
+* To install necessary dependencies, run `brew install libogg libvorbis sdl2 python@3.13 cmake`
 
 
 ### Linux
 * Linux prefab binaries are currently built on Ubuntu 22.04 for x86-64 and arm64, so you will probably need that or something newer/similar.
-* You will need Python 3.12 (specifically, `python3.12` needs to be in your PATH). This may be available by default on new Ubuntu versions, or you can get it on older Ubuntus by installing the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa). You can also build Python from source or try [pyenv](https://github.com/pyenv/pyenv).
-* To install necessary project dependencies on Ubuntu, run `sudo apt install python3-pip python3.12-dev python3.12-venv libopenal-dev libsdl2-dev libvorbis-dev cmake clang-format rsync`. Other Linux distros may vary. And if you only plan to work with script and not compile the low level binary then you can skip a few of those (sdl2, verbs, make).
+* You will need Python 3.13 (specifically, `python3.13` needs to be in your PATH). This may be available by default on new Ubuntu versions, or you can get it on older Ubuntus by installing the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa). You can also build Python from source or try [pyenv](https://github.com/pyenv/pyenv).
+* To install necessary project dependencies on Ubuntu, run `sudo apt install python3-pip python3.13-dev python3.13-venv libopenal-dev libsdl2-dev libvorbis-dev cmake clang-format rsync`. Other Linux distros may vary. And if you only plan to work with script and not compile the low level binary then you can skip a few of those (sdl2, verbs, make).
 
 
 ### Windows
 * The workflow in Windows involves the same Unix tools as on Mac & Linux, but run through [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about) which is available in Windows 10 or newer. Follow the instructions to install WSL, and then install the Ubuntu 22.04 LTS distro. You should now be able to bring up a Linux terminal from Windows and run Unix commands such as `ls`.
 * Note that as of Windows 10 build 2004 (released spring 2020) WSL version 2 is available which runs significantly faster for our purposes. Follow your instructions [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10) to upgrade your setup if you'd like (though everything should still work under WSL 1).
-* To install necessary dependencies, run `sudo apt install python3-pip python3.12 python3.12-venv cmake clang-format rsync`
-* Depending on your version of Ubuntu you may need to add the [Deadsnakes PPA](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) to get access to Python 3.12. See Linux notes above since this is essentially the same.
+* To install necessary dependencies, run `sudo apt install python3-pip python3.13 python3.13-venv cmake clang-format rsync`
+* Depending on your version of Ubuntu you may need to add the [Deadsnakes PPA](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) to get access to Python 3.13. See Linux notes above since this is essentially the same.
 
 ### Android
 *Warning: I (Eric) have not tried this workflow; this info may be out of date.*
@@ -45,7 +45,7 @@ As of the projects's upgrade to Python 3.12 in April 2024, this is no longer nec
 Note: Running `make help` will create the .venv for you.
 
 ### Wrapping Up
-* At this point, no matter the platform, you should have a working Unix terminal, and typing `which python3.12` should show you the path to a working Python binary.
+* At this point, no matter the platform, you should have a working Unix terminal, and typing `which python3.13` should show you the path to a working Python binary.
 * Clone the Ballistica repo: `git clone https://github.com/efroemling/ballistica.git` (or with ssh: `git clone git@github.com:efroemling/ballistica.git`)
 * Now `cd ballistica` to jump into the project root. Some tools and commands expect to be run from the project root, so it is generally a good idea to do so if you are unsure.
 * You should now be ready to go 👍.
