@@ -21,7 +21,7 @@ Here you can see the built-in error checking pointing out that a function-call d
 For using pylance in VSCode, we need to add our bombsquad/ba_data/python/ path in settings.json to `python.analysis.extraPaths` field. 
 Press `Ctrl + Shift + P` then click `Preferences:Open User settings (JSON)`
 
-```javascript
+```json
 {
     "security.workspace.trust.untrustedFiles": "open",
     "[python]": {
