@@ -10,6 +10,6 @@ Here you can learn about how to tweak the game or add your own mini-games, chara
 [[ Episode 1: Hello World | Modding Guide Episode 1: Hello World ]] <br>
 [[ Episode 2: Creating a Plugin | Modding Guide Episode 2: Creating a Plugin ]] <br>
 [[ Episode 3: Ninja Bomb Fight! | Modding Guide Episode 3: Ninja Bomb Fight! ]] <br>
-[[ Episode 4: Custom Powerups | Moddingg Guide Episode 4: Custom Powerups ]] <br>
+[[ Episode 4: Custom Powerups | Modding Guide Episode 4: Custom Powerups ]] <br>
 
 Once you've gone through this guide, you can visit other pages of the wiki or/and you can hop on the official [Discord Server](https://ballistica.net/discord) to meet some fellow community members (and myself). A place to learn and see stuff that people are making in the game.
