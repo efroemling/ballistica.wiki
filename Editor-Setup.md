@@ -23,13 +23,8 @@ Press `Ctrl + Shift + P` then click `Preferences:Open User settings (JSON)`
 
 ```json
 {
-    "security.workspace.trust.untrustedFiles": "open",
-    "[python]": {
-        "editor.formatOnType": true,
-        "editor.defaultFormatter": "ms-python.black-formatter"
-    },
-    "python.defaultInterpreterPath": "C:\\Users\\rover\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
     "python.analysis.extraPaths": ["C:\\Users\\rover\\Desktop\\games\\BombSquad_Windows_1.7.24\\ba_data\\python"],
+}
 ``` 
  
 ![2023-07-29-040834_1920x1080_scrot](https://github.com/efroemling/ballistica/assets/90267658/4d5c4f94-24be-47ee-ac3d-1333207b8a79)
