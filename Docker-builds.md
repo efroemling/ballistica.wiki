@@ -16,8 +16,8 @@ like `docker pull ghcr.io/efroemling/ballistica/bombsquad_server:latest`
 Use the docker make targets like `make docker-server-debug` for building docker images.This will build a image with name like _bombsquad_server_debug_.
 
 ## Getting images
-Get prebuilt [server_images](https://github.com/efroemling/ballistica/pkgs/container/ballistica%2Fbombsquad_server) or [gui images](https://github.com/efroemling/ballistica/pkgs/container/ballistica%2Fbombsquad_gui)
-like `docker pull ghcr.io/efroemling/ballistica/bombsquad_server:latest`
+Get prebuilt [server_images](https://github.com/efroemling/ballistica/pkgs/container/ballistica%2Fbombsquad_server) or [gui images](https://github.com/efroemling/ballistica/pkgs/container/ballistica%2Fbombsquad_gui) from
+[here](https://github.com/efroemling?tab=packages&repo_name=ballistica)
 
 ## Running containers
 We can check the name of images with `docker images` and run them with `docker run -it bombsquad_server_debug`
