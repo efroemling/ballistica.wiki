@@ -1,0 +1,49 @@
+# ba_meta require api 9
+# ba_meta export babase.Plugin
+
+import babase
+import bascenev1 as bs
+
+
+def red_scorpion_effect(pos):
+
+    # 💥 انفجار أحمر
+    bs.emitfx(
+        position=pos,
+        velocity=(0, 2, 0),
+        count=70,
+        scale=1.5,
+        emit_type='explosion'
+    )
+
+    # 🔴 طاقة حمراء
+    bs.emitfx(
+        position=pos,
+        velocity=(0, 4, 0),
+        count=100,
+        scale=2.0,
+        emit_type='fuse'
+    )
+
+    # ✨ شرارات
+    bs.emitfx(
+        position=pos,
+        velocity=(0, 6, 0),
+        count=50,
+        scale=1.2,
+        emit_type='spark'
+    )
+
+    # 🦂 تأثير إضافي
+    bs.emitfx(
+        position=pos,
+        velocity=(0, 3, 0),
+        count=60,
+        scale=1.6,
+        emit_type='tendrils'
+    )
+
+
+class RedScorpionPlugin(babase.Plugin):
+    def on_app_running(self) -> None:
+        print("Red Scorpion Plugin Loaded")
