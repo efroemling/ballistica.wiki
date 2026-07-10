@@ -17,7 +17,7 @@ You will need an up-to-date Mac, Windows, or Linux machine to work with Ballisti
 ### Linux
 * Linux prefab binaries are currently built on Ubuntu 22.04 for x86-64 and arm64, so you will probably need that or something newer/similar.
 * You will need Python 3.13 (specifically, `python3.13` needs to be in your PATH). This may be available by default on new Ubuntu versions, or you can get it on older Ubuntus by installing the [deadsnakes ppa](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa). You can also build Python from source or try [pyenv](https://github.com/pyenv/pyenv).
-* To install necessary project dependencies on Ubuntu, run `sudo apt install python3-pip python3.13-dev python3.13-venv libopenal-dev libsdl2-dev libvorbis-dev cmake clang-format rsync`. Other Linux distros may vary. And if you only plan to work with script and not compile the low level binary then you can skip a few of those (sdl2, verbs, make).
+* To install necessary project dependencies on Ubuntu, run `sudo apt install python3-pip python3.13-dev python3.13-venv libopenal-dev libsdl3-dev libvorbis-dev cmake clang-format rsync`. Other Linux distros may vary. And if you only plan to work with script and not compile the low level binary then you can skip a few of those (sdl2, verbs, make).
 
 
 ### Windows
